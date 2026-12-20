@@ -45,10 +45,43 @@ def atomic_json(path, value):
     os.replace(temporary, path)
 
 
-def find_dataset_paths():
-    dataset = load_config()['dataset']
-    return ((PROJECT_ROOT / dataset['image_dir']).resolve(),
-            (PROJECT_ROOT / dataset['mask_dir']).resolve())
+def _load_source_names(images, dataset_dir):
+    """Validate source IDs before assigning labels or reusing any cached vectors."""
+    # Sequential gallery numbers are for display. The MAT file uses the original IDs.
+    mapping_path = dataset_dir / 'filename_map.json'
+    original_names = {}
+    if mapping_path.is_file():
+        original_names = json.loads(mapping_path.read_text(encoding='utf-8'))
+        if (set(original_names) != {p.name for p in images}
+                or len(set(original_names.values())) != len(images)):
+            raise ValueError('filename_map.json must match the gallery one-to-one.')
+    elif any(p.stem.startswith('image ') for p in images):
+        raise FileNotFoundError(f'Missing original IDs for numbered images: {mapping_path}')
+    additions_path = dataset_dir / 'added_images.json'
+    additions = json.loads(additions_path.read_text(encoding='utf-8')) if additions_path.is_file() else {}
+    for name, entry in additions.items():
+        if original_names.get(name) != entry['original_filename']:
+            raise ValueError(f'Inconsistent supplemental image mapping: {name}')
+    # Reused numbers are not Oxford IDs, even if the source filename looks numeric.
+    retired_path = dataset_dir / 'excluded_images.json'
+    if retired_path.is_file():
+        retired = json.loads(retired_path.read_text(encoding='utf-8'))
+        reused_names = {n.removeprefix('retired ') for n in retired if n.startswith('retired ')}
+        if (reused_names & original_names.keys()) - additions.keys():
+            raise ValueError('Reused numbers require dataset/added_images.json to identify unlabeled sources.')
+    return original_names, additions
+
+
+def _cached_records(output_dir, version_id, labels_hash):
+    if not version_id:
+        return {}
+    previous = _load_version(output_dir / 'versions' / version_id, output_dir)
+    if previous['version_id'] != version_id:
+        raise ValueError('Unexpected previous index version.')
+    if previous['manifest']['signature']['labels_sha256'] != labels_hash:
+        return {}
+    return {row['filename']: (row, vector) for row, vector in
+            zip(previous['metadata'], previous['raw_features'])}
 
 
 def _load_version(directory, output_dir, expected_fingerprint=None):
@@ -76,7 +109,7 @@ def _load_version(directory, output_dir, expected_fingerprint=None):
 
 
 def build_or_load_index(output_dir=None, force_recompute=False, image_dir=None,
-                        mask_dir=None, expected_count=None):
+                        mask_dir=None, expected_count=None, reuse_version=None):
     """Use reviewed masks for known gallery images and predict missing masks.
 
     Existing RGB 384x384 images retain their published framing. Source images
@@ -84,34 +117,54 @@ def build_or_load_index(output_dir=None, force_recompute=False, image_dir=None,
     """
     config = load_config()
     output_dir = Path(output_dir) if output_dir else PROJECT_ROOT/'flower_cbir/data'
-    image_dir = Path(image_dir).resolve() if image_dir else find_dataset_paths()[0]
-    mask_dir = Path(mask_dir).resolve() if mask_dir else find_dataset_paths()[1]
-    expected_count = config['dataset']['expected_count'] if expected_count is None else expected_count
-    images = sorted(p for p in image_dir.iterdir() if p.suffix.lower() in {'.png', '.jpg', '.jpeg'})
+    dataset = config['dataset']
+    image_dir = Path(image_dir or PROJECT_ROOT / dataset['image_dir']).resolve()
+    mask_dir = Path(mask_dir or PROJECT_ROOT / dataset['mask_dir']).resolve()
+    expected_count = dataset['expected_count'] if expected_count is None else expected_count
+    images = [p for p in image_dir.iterdir() if p.suffix.lower() in {'.png', '.jpg', '.jpeg'}]
     if not images or (expected_count and len(images) != expected_count):
         raise ValueError(f'Expected {expected_count} source images, found {len(images)}.')
     if len({p.stem for p in images}) != len(images):
         raise ValueError('Image stems must be unique across file formats.')
+    original_names, additions = _load_source_names(images, image_dir.parent)
+    images.sort(key=lambda p: original_names.get(p.name, p.name))
+    if not mask_dir.is_dir():
+        raise FileNotFoundError(f'Missing reviewed mask directory: {mask_dir}')
+    for path in (images[0], mask_dir / images[0].name):
+        if path.is_file() and path.stat().st_size < 1024 and path.read_bytes().startswith(b'version https://git-lfs.'):
+            raise ValueError('Gallery images are Git LFS pointers. Run git lfs pull before indexing.')
     contract = extraction_contract()
     segmenter = get_segmenter()
     model_info = segmenter.info
-    if not mask_dir.is_dir():
-        raise FileNotFoundError(f'Missing reviewed mask directory: {mask_dir}')
 
-    labels_path = (PROJECT_ROOT/config['dataset']['labels_mat']).resolve()
-    labels = loadmat(labels_path)['labels'].ravel() if labels_path.is_file() else []
+    labels_path = PROJECT_ROOT / dataset['labels_mat']
+    labels_hash = file_sha256(labels_path) if labels_path.is_file() else None
+    labels = loadmat(labels_path)['labels'].ravel() if labels_hash else []
+    cached = {} if force_recompute else _cached_records(output_dir, reuse_version, labels_hash)
     metadata, timings = [], []
     for position, image_path in enumerate(images, 1):
-        with Image.open(image_path) as original_image:
-            if original_image.size!=(384,384) or image_path.suffix.lower()!='.png':
-                raise ValueError(f'{image_path.name}: catalog inputs must be PNG 384x384.')
-        rgb = load_image(image_path)
-        if rgb.shape != (384, 384, 3):
-            raise ValueError(f'{image_path.name}: batch images must already be RGB 384x384 as in the report.')
+        original_name = original_names.get(image_path.name, image_path.name)
+        supplemental = image_path.name in additions
+        label_source = 'unlabeled_anh_them' if supplemental else dataset['label_provenance']
         image_hash = file_sha256(image_path)
+        mask_path = mask_dir / image_path.name
+        prior = cached.get(image_path.name)
+        if prior:
+            row, _ = prior
+            if (row['original_filename'] == original_name and row['label_provenance'] == label_source
+                    and Path(row['image_path']) == image_path and Path(row['mask_path']) == mask_path
+                    and row['image_sha256'] == image_hash and mask_path.is_file()
+                    and row['mask_sha256'] == file_sha256(mask_path)):
+                metadata.append({**row, 'image_path': relative_project_path(image_path),
+                                 'mask_path': relative_project_path(mask_path)})
+                continue
+            del cached[image_path.name]
+
+        if image_path.suffix.lower() != '.png':
+            raise ValueError(f'{image_path.name}: catalog inputs must be PNG 384x384.')
+        rgb = load_image(image_path)
         pixel_hash = hashlib.sha256(rgb.tobytes()).hexdigest()
         start = time.perf_counter()
-        mask_path = mask_dir / image_path.name
         if not mask_path.is_file():
             save_predicted_mask(mask_path, segmenter.predict(rgb))
         with Image.open(mask_path) as stored_mask:
@@ -119,30 +172,40 @@ def build_or_load_index(output_dir=None, force_recompute=False, image_dir=None,
         mask_sha = file_sha256(mask_path)
         timings.append((time.perf_counter()-start)*1000)
         try:
-            source_id = int(image_path.stem.split('_')[-1])
+            source_id = int(Path(original_name).stem.split('_')[-1])
         except ValueError:
+            if original_names:
+                raise ValueError(f'Invalid original filename: {original_name}')
             source_id = position
-        metadata.append({'image_id': source_id, 'source_id': source_id, 'filename': image_path.name,
+        metadata.append({'image_id': 100000 + source_id if supplemental else source_id,
+            'source_id': source_id, 'filename': image_path.name,
+            'original_filename': original_name,
             'image_path': relative_project_path(image_path), 'mask_path': relative_project_path(mask_path),
             'image_sha256': image_hash, 'mask_sha256': mask_sha,
             'pixel_sha256': pixel_hash, 'mask_provenance': provenance,
-            'label': int(labels[source_id-1]) if 1 <= source_id <= len(labels) else None,
-            'label_provenance': config['dataset']['label_provenance']})
+            'label': int(labels[source_id-1]) if not supplemental and 1 <= source_id <= len(labels) else None,
+            'label_provenance': label_source})
         if position % 100 == 0 or position == len(images):
             print(f'Gallery masks selected: {position}/{len(images)}', flush=True)
     signature = {'records': metadata, 'contract': contract, 'model_runtime': model_info,
-                 'labels_sha256': file_sha256(labels_path) if labels_path.is_file() else None}
+                 'labels_sha256': labels_hash}
     identity = fingerprint(signature)
     version_id = contract['extractor_version']+'-'+identity[:20]
     directory = output_dir/'versions'/version_id
-    if (directory/'manifest.json').is_file() and not force_recompute:
-        return _load_version(directory, output_dir, identity)
-    original = _load_version(directory, output_dir, identity) if (directory/'manifest.json').is_file() else None
+    original = _load_version(directory, output_dir, identity) if (directory / 'manifest.json').is_file() else None
+    if original is not None and not force_recompute:
+        return original
     raw_vectors, areas = [], []
+    reused = 0
     started = time.perf_counter()
     for position, item in enumerate(metadata, 1):
         with Image.open(PROJECT_ROOT / item['mask_path']) as mask_image:
             mask = np.asarray(mask_image.convert('L'))
+        if item['filename'] in cached:
+            raw_vectors.append(cached[item['filename']][1])
+            areas.append(float((mask > 0).mean()))
+            reused += 1
+            continue
         extracted = extract_image(PROJECT_ROOT / item['image_path'], supplied_mask=mask)
         raw_vectors.append(extracted['raw_vector'])
         areas.append(float((extracted['mask_binary']>0).mean()))
@@ -163,6 +226,7 @@ def build_or_load_index(output_dir=None, force_recompute=False, image_dir=None,
     atomic_json(directory/'normalizer.json', normalizer.to_dict())
     elapsed = time.perf_counter()-started
     summary = {'total_images': len(metadata), 'feature_dims': 163, 'failed_count': 0,
+               'reused_vectors': reused, 'extracted_vectors': len(metadata) - reused,
                'extraction_time_s': elapsed, 'avg_ms_per_image': elapsed*1000/len(metadata),
                'segmentation_ms_sum': sum(timings),
                'area_fraction_percentiles': np.percentile(areas,[0,25,50,75,100]).tolist()}

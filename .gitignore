@@ -1,9 +1,9 @@
 # Machine-specific configuration and credentials
-database.local.json
 *.local.json
 .env
 .env.*
 !.env.example
+.streamlit/secrets.toml
 
 # Local environments, IDE state and Python caches
 .venv/
@@ -24,6 +24,7 @@ dist/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+.ipynb_checkpoints/
 
 # Test and coverage output
 .coverage
@@ -39,10 +40,37 @@ htmlcov/
 /BAO_CAO_*.md
 /flower_cbir/data/
 /.playwright-mcp/
+/playwright-report/
+/test-results/
+
+# Local import sources. Selected images and metadata live in dataset/.
+/anh_them/
+/anh_them.zip
+
+# Reports, defense materials and local figure generation
 /*.pdf
+/*.docx
+/*.pptx
+/docs/*.docx
+/docs/*.pdf
+/docs/*.pptx
+/docs/kiem_tra_anh_moi.html
+/tools/make_feature_figures.py
+
+# Database dumps and temporary files
 *.backup
+/database/*.dump
+/database/*.sql.gz
+/database/*.json.gz
 *.log
 *.tmp
 *.bak
+
+# Editor lock files and OS metadata
+~$*
+.~lock.*#
+*.swp
+*.swo
 .DS_Store
 Thumbs.db
+Desktop.ini

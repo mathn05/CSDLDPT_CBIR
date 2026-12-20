@@ -31,7 +31,10 @@ def show_segmentation(query):
     st.header("1. Phân đoạn hoa")
     mask = query["mask_binary"]
     seg = query["segmentation"]
-    source = "final_segmentation_v2" if seg["method"] == "final_segmentation_v2" else "DeepLabV3+"
+    source = {
+        "final_segmentation_v2": "Mask gốc v2",
+        "manual_review": "Đã chỉnh thủ công",
+    }.get(seg["method"], "DeepLabV3+")
     match = f" · Khớp ảnh trong kho {seg['filename']}" if "filename" in seg else " · Dự đoán trên ảnh truy vấn"
     st.write(f"Nguồn mask **{source}**{match}")
     images = (query["image_rgb"], mask, query["overlay"])
@@ -42,7 +45,8 @@ def show_segmentation(query):
 
 def show_features(query, normalizer):
     st.header("2. Trích 163 đặc trưng")
-    geom = query["explanation"]["geometry"]
+    explanation = query["explanation"]
+    geom = explanation["geometry"]
     tabs = st.tabs(GROUPS)
     raw = query["raw_vector"]
     with tabs[0]:
@@ -54,25 +58,26 @@ def show_features(query, normalizer):
         palette = np.array([[250, 209, 99], [71, 175, 155], [99, 118, 213]], dtype=np.uint8)
         rings = np.where(geom["m_bool"][:, :, None], palette[geom["f2_ring_map"]], 0)
         left.image(rings, caption="Vành trong, giữa và ngoài")
-        right.dataframe(pd.DataFrame(query["explanation"]["f2"]["ring_stats"]).rename(
+        right.dataframe(pd.DataFrame(explanation["f2"]["ring_stats"]).rename(
             columns={"ring": "Vành (0–2)", "count": "Số pixel"}), hide_index=True)
     with tabs[2]:
         st.caption("Hai histogram mẫu nhị phân cục bộ, tính trên pixel thuộc mask hoa.")
         for col, part, label in zip(st.columns(2), (slice(96, 106), slice(106, 124)), ("8 điểm · bán kính 1", "16 điểm · bán kính 2")):
             col.bar_chart(pd.Series(raw[part], name=label))
     with tabs[3]:
+        shape = explanation["f4"]
         left, right = st.columns([1, 2])
         left.image(geom["m_int_binary"], caption="Mask bên trong sau co biên, dùng đo cấu trúc")
-        right.dataframe(pd.Series(query["explanation"]["f4"]["scalars"], name="Giá trị"))
-        right.bar_chart(pd.Series(query["explanation"]["f4"]["radial_spectrum"], name="Phổ bán kính"))
+        right.dataframe(pd.Series(shape["scalars"], name="Giá trị"))
+        right.bar_chart(pd.Series(shape["radial_spectrum"], name="Phổ bán kính"))
 
         angles, edges = st.columns(2)
         angles.caption("Phân bố hướng gradient theo 4 vành (IAP)")
-        angles.dataframe(pd.DataFrame(query["explanation"]["f4"]["iap_matrix"],
+        angles.dataframe(pd.DataFrame(shape["iap_matrix"],
                                       index=["Vành 1", "Vành 2", "Vành 3", "Vành 4"],
                                       columns=["Hướng 1", "Hướng 2", "Hướng 3", "Hướng 4"]))
         edges.caption("Mật độ cạnh theo 5 vành (IEP)")
-        edges.bar_chart(pd.Series(query["explanation"]["f4"]["d_vals"],
+        edges.bar_chart(pd.Series(shape["d_vals"],
                                   index=range(1, 6), name="Mật độ cạnh"))
 
     st.header("3. Chuẩn hóa vector truy vấn")

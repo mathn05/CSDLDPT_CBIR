@@ -10,10 +10,7 @@ from psycopg.types.json import Jsonb
 
 from flower_cbir.core.contract import file_sha256, verify_contract
 from flower_cbir.core.schema import GROUP_SLICES, feature_columns, validate_features
-from flower_cbir.services.database import (
-    relative_image_path,
-    require_grouped_normalization,
-)
+from flower_cbir.services.database import require_grouped_normalization
 from flower_cbir.settings import PROJECT_ROOT, load_config, relative_project_path
 
 
@@ -80,6 +77,58 @@ def ensure_schema(connection):
     connection.execute('ALTER TABLE retrieval_history ADD COLUMN IF NOT EXISTS query_context JSONB')
 
 
+def _gallery_names(metadata, dataset_dir):
+    """Keep historical IDs only for explicitly retired image pairs."""
+    active = {m['filename']: m.get('original_filename', m['filename']) for m in metadata}
+    retired_path = dataset_dir / 'excluded_images.json'
+    if not retired_path.is_file():
+        return active, {}
+    retired = json.loads(retired_path.read_text(encoding='utf-8'))
+    mapped = json.loads((dataset_dir / 'filename_map.json').read_text(encoding='utf-8'))
+    if (not isinstance(retired, dict) or active != mapped or active.keys() & retired.keys()
+            or len(set(active.values()) | set(retired.values())) != len(active) + len(retired)):
+        raise ValueError('Active and excluded image mappings must be disjoint and one-to-one.')
+    return active, retired
+
+
+def _restore_numbered_ids(connection, existing_names, active, retired, dataset_dir):
+    """Move retired rows out of reused slots before renaming the additions."""
+    slots = {n.removeprefix('retired '): n for n in retired if n.startswith('retired ')}
+    if not slots or not existing_names:
+        return
+    additions = json.loads((dataset_dir / 'added_images.json').read_text(encoding='utf-8'))
+    sources = dict(connection.execute("""
+        SELECT DISTINCT ON (i.filename) i.filename, e.metadata->>'original_filename'
+        FROM flower_images i JOIN cbir_index_entries e USING (image_id)
+        JOIN cbir_index_versions v USING (version_id)
+        WHERE e.metadata->>'original_filename' IS NOT NULL
+        ORDER BY i.filename, v.created_at DESC
+    """).fetchall())
+    for slot, archived in slots.items():
+        if slot not in active:
+            continue
+        previous = additions[slot]['previous_filename']
+        if slot in existing_names and sources.get(slot) == active[slot]:
+            continue
+        if slot in existing_names:
+            if archived in existing_names or sources.get(slot) != retired[archived]:
+                raise ValueError(f'Cannot identify the previous owner of {slot}.')
+            connection.execute("""
+                UPDATE flower_images SET filename = %s, image_path = %s, mask_path = %s
+                WHERE filename = %s
+            """, (archived, 'output/angle_review/removed/images/' + slot,
+                  'output/angle_review/removed/masks/' + slot, slot))
+            existing_names.remove(slot)
+            existing_names.add(archived)
+        if previous in existing_names:
+            if sources.get(previous) != active[slot] or previous in active:
+                raise ValueError(f'Cannot verify the source of {previous}.')
+            connection.execute('UPDATE flower_images SET filename = %s WHERE filename = %s',
+                               (slot, previous))
+            existing_names.remove(previous)
+            existing_names.add(slot)
+
+
 def publish_index(repository, data):
     contract = verify_contract(data['contract'])
     raw = np.asarray(data['raw_features'], dtype=np.float32)
@@ -91,20 +140,25 @@ def publish_index(repository, data):
     if len({m['filename'] for m in metadata}) != len(metadata):
         raise ValueError('Duplicate filenames in the publication batch.')
 
-    mask_dir = (PROJECT_ROOT / load_config()['dataset']['mask_dir']).resolve()
+    dataset = load_config()['dataset']
+    image_dir = (PROJECT_ROOT / dataset['image_dir']).resolve()
+    mask_dir = (PROJECT_ROOT / dataset['mask_dir']).resolve()
     for item in metadata:
+        if Path(item['filename']).name != item['filename']:
+            raise ValueError('Gallery filenames must not include directory components.')
         for kind in ('image', 'mask'):
             file_path = Path(item[kind + '_path'])
             if not file_path.is_file() or file_sha256(file_path) != item[kind + '_sha256']:
                 raise ValueError(f'Source changed or missing since extraction: {item["filename"]}, {kind}')
-        canonical_image = (PROJECT_ROOT / relative_image_path(item['filename'])).resolve()
+        canonical_image = image_dir / item['filename']
         if not canonical_image.is_file() or file_sha256(canonical_image) != item['image_sha256']:
             raise ValueError(f'Configured image_dir does not contain the indexed image: {item["filename"]}')
         if Path(item['mask_path']).resolve() != mask_dir / item['filename']:
             raise ValueError(f'Gallery mask must use its image filename in {mask_dir}: {item["filename"]}')
-        if item['mask_provenance'] not in ('final_segmentation_v2', 'deeplabv3plus_v2_postprocessed'):
+        if item['mask_provenance'] not in ('final_segmentation_v2', 'deeplabv3plus_v2_postprocessed', 'manual_review'):
             raise ValueError(f"Unknown mask source for {item['filename']}")
 
+    active, retired = _gallery_names(metadata, mask_dir.parent)
     if repository.active_version() == data['version_id']:
         existing = repository.load_index()
         by_name = {m['filename']: i for i, m in enumerate(existing['metadata'])}
@@ -121,17 +175,29 @@ def publish_index(repository, data):
     with repository.lock, connection.transaction():
         connection.execute("SELECT pg_advisory_xact_lock(hashtext('cbir_publish_index'))")
         ensure_schema(connection)
-        columns = set(connection.execute(
-            'SELECT table_name, column_name FROM information_schema.columns WHERE table_schema = %s',
-            (repository.schema,)
-        ).fetchall())
-        require_grouped_normalization(columns)
+        require_grouped_normalization(connection, repository.schema)
 
         connection.execute(
             'LOCK TABLE flower_images, flower_features, feature_normalization, normalized_features IN SHARE ROW EXCLUSIVE MODE'
         )
         existing_names = {row[0] for row in connection.execute('SELECT filename FROM flower_images').fetchall()}
-        if existing_names - {m['filename'] for m in metadata}:
+        _restore_numbered_ids(connection, existing_names, active, retired, mask_dir.parent)
+        # Preserve primary keys when upgrading the full legacy gallery to numbered files.
+        # An older backup can include retired IDs referenced by previous versions.
+        gallery = active | retired
+        # A pre-import backup has no rows for supplemental images yet.
+        legacy_names = {m['original_filename'] for m in metadata
+                        if m.get('label_provenance') != 'unlabeled_anh_them' and 'original_filename' in m}
+        legacy_names.update(retired.values())
+        if existing_names and existing_names in (set(gallery.values()), legacy_names) and existing_names.isdisjoint(gallery):
+            for filename, original in gallery.items():
+                if original not in existing_names:
+                    continue
+                connection.execute('''
+                    UPDATE flower_images SET filename = %s WHERE filename = %s
+                ''', (filename, original))
+            existing_names = {name for name, original in gallery.items() if original in existing_names}
+        if existing_names - gallery.keys():
             raise ValueError('Publication must include every existing gallery image; partial replacement is rejected.')
 
         existing = connection.execute(
@@ -168,7 +234,7 @@ def publish_index(repository, data):
             ))
 
         for index, item in enumerate(metadata):
-            stored_img_path = relative_image_path(item['filename'])
+            stored_img_path = relative_project_path(image_dir / item['filename'])
             stored_msk_path = relative_project_path(item['mask_path'])
             img_format = Path(item['filename']).suffix.lstrip('.').upper()
 
@@ -204,6 +270,14 @@ def publish_index(repository, data):
                     iap = EXCLUDED.iap,
                     iep = EXCLUDED.iep,
                     extracted_at = CURRENT_TIMESTAMP
+                WHERE (flower_features.hs_histogram, flower_features.v_histogram,
+                       flower_features.lab_mean, flower_features.lab_std, flower_features.lbp_histogram,
+                       flower_features.circularity, flower_features.solidity, flower_features.aspect_ratio,
+                       flower_features.rotated_extent, flower_features.radial_spectrum, flower_features.iap, flower_features.iep)
+                   IS DISTINCT FROM
+                      (EXCLUDED.hs_histogram, EXCLUDED.v_histogram, EXCLUDED.lab_mean, EXCLUDED.lab_std,
+                       EXCLUDED.lbp_histogram, EXCLUDED.circularity, EXCLUDED.solidity, EXCLUDED.aspect_ratio,
+                       EXCLUDED.rotated_extent, EXCLUDED.radial_spectrum, EXCLUDED.iap, EXCLUDED.iep)
             ''', (identity, *feature_columns(raw[index])))
 
             f1_vec, f2_vec, f3_vec, f4_vec = [normalized[index, part].tolist() for part in GROUP_SLICES]

@@ -1,8 +1,9 @@
 """Launch the flower retrieval app, query an image, or rebuild its gallery."""
 import argparse
-from pathlib import Path
 import subprocess
 import sys
+from contextlib import closing
+from pathlib import Path
 
 
 def main():
@@ -18,11 +19,8 @@ def main():
         from flower_cbir.services.index_dataset import build_or_load_index
 
         data = build_or_load_index()
-        database = FlowerDatabase()
-        try:
+        with closing(FlowerDatabase()) as database:
             print(database.publish_index(data))
-        finally:
-            database.close()
     elif args.search:
         from flower_cbir.services.search import FlowerSearchEngine
 

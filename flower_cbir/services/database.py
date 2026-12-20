@@ -73,34 +73,20 @@ def connect_database(config=None):
     return connection, schema
 
 
-def relative_image_path(filename: str) -> str:
-    """Path to a gallery image stored in PostgreSQL, relative to PROJECT_ROOT."""
-    name = Path(filename).name
-    if name != filename:
-        raise ValueError('Gallery filenames must not include directory components.')
-    image_dir = (PROJECT_ROOT / load_config()['dataset']['image_dir']).resolve()
-    return relative_project_path(image_dir / name)
-
-
-def resolve_dataset_path(stored_path: str, filename: str, directory_key: str) -> str:
+def resolve_dataset_path(stored_path, filename, directory):
+    """Resolve stored relative paths and support galleries moved from another machine."""
     if stored_path:
-        candidate_stored = Path(stored_path)
-        path = candidate_stored.resolve() if candidate_stored.is_absolute() else (PROJECT_ROOT / candidate_stored).resolve()
-        if path.is_file():
-            return str(path)
-    directory = (PROJECT_ROOT / load_config()['dataset'][directory_key]).resolve()
-    candidate = (directory / Path(filename).name).resolve()
-    return str(candidate) if candidate.is_file() else str((PROJECT_ROOT / Path(stored_path or filename)).resolve())
+        stored = (PROJECT_ROOT / stored_path).resolve()
+        if stored.is_file():
+            return str(stored)
+    return str((directory / Path(filename).name).resolve())
 
 
-def _schema_columns(connection, schema):
-    return set(connection.execute(
+def require_grouped_normalization(connection, schema):
+    columns = set(connection.execute(
         'SELECT table_name, column_name FROM information_schema.columns WHERE table_schema=%s',
         (schema,)
     ).fetchall())
-
-
-def require_grouped_normalization(columns):
     expected = {
         ('feature_normalization', f'f{group}_{stat}')
         for group in range(1, 5) for stat in ('means', 'stds')
@@ -166,8 +152,7 @@ class FlowerDatabase:
             raise ValueError('PostgreSQL has no verified extraction contract. Run python main.py --index to synchronize it.')
         with self.lock, self.conn.transaction():
             self.conn.execute('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY')
-            columns = _schema_columns(self.conn, self.schema)
-            require_grouped_normalization(columns)
+            require_grouped_normalization(self.conn, self.schema)
 
             version_id, normalization_id, contract, manifest, normalization = self.conn.execute('''
                 SELECT version_id, normalization_id, contract, manifest, normalizer
@@ -219,14 +204,17 @@ class FlowerDatabase:
         if not np.array_equal(normalizer.transform(raw), normalized):
             raise ValueError('Normalizer does not reproduce PostgreSQL vectors exactly.')
 
+        dataset = load_config()['dataset']
+        image_dir = PROJECT_ROOT / dataset['image_dir']
+        mask_dir = PROJECT_ROOT / dataset['mask_dir']
         metadata = []
         for row in rows:
             identity, filename, image_path, mask_path = row[:4]
             entry_meta = row[19]
             if entry_meta['filename'] != filename:
                 raise ValueError('Image metadata differs from the immutable extraction version.')
-            resolved_img = resolve_dataset_path(image_path, filename, 'image_dir')
-            resolved_msk = resolve_dataset_path(mask_path, Path(filename).stem + '.png', 'mask_dir')
+            resolved_img = resolve_dataset_path(image_path, filename, image_dir)
+            resolved_msk = resolve_dataset_path(mask_path, Path(filename).stem + '.png', mask_dir)
             record = {
                 **entry_meta,
                 'image_id': identity,
