@@ -8,33 +8,28 @@ from pathlib import Path
 
 import numpy as np
 from PIL import Image
-from PIL.PngImagePlugin import PngInfo
-from scipy.io import loadmat
 
 from flower_cbir.core.contract import extraction_contract, file_sha256, fingerprint, verify_contract
 from flower_cbir.core.deeplab import get_segmenter
 from flower_cbir.core.normalization import SelectiveNormalizer
 from flower_cbir.core.pipeline import extract_image
-from flower_cbir.core.preprocess import load_image
+from flower_cbir.core.segmentation import clean_mask
 from flower_cbir.core.schema import validate_features
+from flower_cbir.services.gallery import load_gallery_metadata
 from flower_cbir.settings import PROJECT_ROOT, load_config, relative_project_path
 
-PREDICTED_SOURCE = 'deeplabv3plus_v2_postprocessed'
 
-
-def save_predicted_mask(path, mask):
-    """Publish a complete PNG, without replacing a mask supplied concurrently."""
-    info = PngInfo()
-    info.add_text('mask_source', PREDICTED_SOURCE)
-    temporary = path.with_name(f'.{path.stem}.{uuid.uuid4().hex}.tmp')
-    try:
-        Image.fromarray(mask).save(temporary, format='PNG', pnginfo=info)
-        try:
-            os.link(temporary, path)
-        except FileExistsError:
-            pass
-    finally:
-        temporary.unlink(missing_ok=True)
+def validate_pair(image_path, mask_path):
+    with Image.open(image_path) as image, Image.open(mask_path) as stored_mask:
+        if (image.format != "PNG" or image.mode != "RGBA" or image.size != (384, 384)
+                or stored_mask.format != "PNG" or stored_mask.mode != "L"
+                or stored_mask.size != image.size):
+            raise ValueError(f"{image_path.name}: expected a 384x384 RGBA PNG and L mask.")
+        rgba, mask = np.asarray(image), np.asarray(stored_mask)
+        if (mask.all() or not np.array_equal(mask, clean_mask(mask))
+                or not np.array_equal(mask, rgba[:, :, 3]) or np.any(rgba[mask == 0, :3])):
+            raise ValueError(f"{image_path.name}: invalid mask, mismatched alpha or nonzero RGB background.")
+        return rgba[:, :, :3], stored_mask.info.get('mask_source', 'final_segmentation_v2')
 
 
 def atomic_json(path, value):
@@ -43,33 +38,6 @@ def atomic_json(path, value):
     temporary = path.with_name(path.name + '.' + uuid.uuid4().hex + '.tmp')
     temporary.write_text(json.dumps(value, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
     os.replace(temporary, path)
-
-
-def _load_source_names(images, dataset_dir):
-    """Validate source IDs before assigning labels or reusing any cached vectors."""
-    # Sequential gallery numbers are for display. The MAT file uses the original IDs.
-    mapping_path = dataset_dir / 'filename_map.json'
-    original_names = {}
-    if mapping_path.is_file():
-        original_names = json.loads(mapping_path.read_text(encoding='utf-8'))
-        if (set(original_names) != {p.name for p in images}
-                or len(set(original_names.values())) != len(images)):
-            raise ValueError('filename_map.json must match the gallery one-to-one.')
-    elif any(p.stem.startswith('image ') for p in images):
-        raise FileNotFoundError(f'Missing original IDs for numbered images: {mapping_path}')
-    additions_path = dataset_dir / 'added_images.json'
-    additions = json.loads(additions_path.read_text(encoding='utf-8')) if additions_path.is_file() else {}
-    for name, entry in additions.items():
-        if original_names.get(name) != entry['original_filename']:
-            raise ValueError(f'Inconsistent supplemental image mapping: {name}')
-    # Reused numbers are not Oxford IDs, even if the source filename looks numeric.
-    retired_path = dataset_dir / 'excluded_images.json'
-    if retired_path.is_file():
-        retired = json.loads(retired_path.read_text(encoding='utf-8'))
-        reused_names = {n.removeprefix('retired ') for n in retired if n.startswith('retired ')}
-        if (reused_names & original_names.keys()) - additions.keys():
-            raise ValueError('Reused numbers require dataset/added_images.json to identify unlabeled sources.')
-    return original_names, additions
 
 
 def _cached_records(output_dir, version_id, labels_hash):
@@ -110,11 +78,7 @@ def _load_version(directory, output_dir, expected_fingerprint=None):
 
 def build_or_load_index(output_dir=None, force_recompute=False, image_dir=None,
                         mask_dir=None, expected_count=None, reuse_version=None):
-    """Use reviewed masks for known gallery images and predict missing masks.
-
-    Existing RGB 384x384 images retain their published framing. Source images
-    are never modified. All tools call extract_image for the feature vector.
-    """
+    """Index aligned RGBA + mask pairs. Never infer a missing gallery mask."""
     config = load_config()
     output_dir = Path(output_dir) if output_dir else PROJECT_ROOT/'flower_cbir/data'
     dataset = config['dataset']
@@ -126,10 +90,12 @@ def build_or_load_index(output_dir=None, force_recompute=False, image_dir=None,
         raise ValueError(f'Expected {expected_count} source images, found {len(images)}.')
     if len({p.stem for p in images}) != len(images):
         raise ValueError('Image stems must be unique across file formats.')
-    original_names, additions = _load_source_names(images, image_dir.parent)
-    images.sort(key=lambda p: original_names.get(p.name, p.name))
+    labels_hash, sources = load_gallery_metadata(image_dir.parent, [p.name for p in images])
     if not mask_dir.is_dir():
         raise FileNotFoundError(f'Missing reviewed mask directory: {mask_dir}')
+    if {p.name for p in mask_dir.glob('*.png')} != {p.name for p in images}:
+        raise ValueError(f'Gallery file names differ in {mask_dir}')
+    images.sort(key=lambda p: sources[p.name]['original_filename'])
     for path in (images[0], mask_dir / images[0].name):
         if path.is_file() and path.stat().st_size < 1024 and path.read_bytes().startswith(b'version https://git-lfs.'):
             raise ValueError('Gallery images are Git LFS pointers. Run git lfs pull before indexing.')
@@ -137,21 +103,16 @@ def build_or_load_index(output_dir=None, force_recompute=False, image_dir=None,
     segmenter = get_segmenter()
     model_info = segmenter.info
 
-    labels_path = PROJECT_ROOT / dataset['labels_mat']
-    labels_hash = file_sha256(labels_path) if labels_path.is_file() else None
-    labels = loadmat(labels_path)['labels'].ravel() if labels_hash else []
     cached = {} if force_recompute else _cached_records(output_dir, reuse_version, labels_hash)
     metadata, timings = [], []
     for position, image_path in enumerate(images, 1):
-        original_name = original_names.get(image_path.name, image_path.name)
-        supplemental = image_path.name in additions
-        label_source = 'unlabeled_anh_them' if supplemental else dataset['label_provenance']
+        source = sources[image_path.name]
         image_hash = file_sha256(image_path)
         mask_path = mask_dir / image_path.name
         prior = cached.get(image_path.name)
         if prior:
             row, _ = prior
-            if (row['original_filename'] == original_name and row['label_provenance'] == label_source
+            if (all(row.get(key) == value for key, value in source.items())
                     and Path(row['image_path']) == image_path and Path(row['mask_path']) == mask_path
                     and row['image_sha256'] == image_hash and mask_path.is_file()
                     and row['mask_sha256'] == file_sha256(mask_path)):
@@ -162,29 +123,15 @@ def build_or_load_index(output_dir=None, force_recompute=False, image_dir=None,
 
         if image_path.suffix.lower() != '.png':
             raise ValueError(f'{image_path.name}: catalog inputs must be PNG 384x384.')
-        rgb = load_image(image_path)
-        pixel_hash = hashlib.sha256(rgb.tobytes()).hexdigest()
         start = time.perf_counter()
-        if not mask_path.is_file():
-            save_predicted_mask(mask_path, segmenter.predict(rgb))
-        with Image.open(mask_path) as stored_mask:
-            provenance = stored_mask.info.get('mask_source', 'final_segmentation_v2')
+        rgb, provenance = validate_pair(image_path, mask_path)
+        pixel_hash = hashlib.sha256(rgb.tobytes()).hexdigest()
         mask_sha = file_sha256(mask_path)
         timings.append((time.perf_counter()-start)*1000)
-        try:
-            source_id = int(Path(original_name).stem.split('_')[-1])
-        except ValueError:
-            if original_names:
-                raise ValueError(f'Invalid original filename: {original_name}')
-            source_id = position
-        metadata.append({'image_id': 100000 + source_id if supplemental else source_id,
-            'source_id': source_id, 'filename': image_path.name,
-            'original_filename': original_name,
+        metadata.append({**source, 'filename': image_path.name,
             'image_path': relative_project_path(image_path), 'mask_path': relative_project_path(mask_path),
             'image_sha256': image_hash, 'mask_sha256': mask_sha,
-            'pixel_sha256': pixel_hash, 'mask_provenance': provenance,
-            'label': int(labels[source_id-1]) if not supplemental and 1 <= source_id <= len(labels) else None,
-            'label_provenance': label_source})
+            'pixel_sha256': pixel_hash, 'mask_provenance': provenance})
         if position % 100 == 0 or position == len(images):
             print(f'Gallery masks selected: {position}/{len(images)}', flush=True)
     signature = {'records': metadata, 'contract': contract, 'model_runtime': model_info,

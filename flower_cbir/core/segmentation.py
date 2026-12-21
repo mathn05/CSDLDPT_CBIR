@@ -28,3 +28,16 @@ def create_mask_overlay(image_rgb: np.ndarray, mask_binary: np.ndarray) -> np.nd
     contours, _ = cv2.findContours(mask_binary, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
     cv2.drawContours(combined, contours, -1, (0, 255, 0), 2)
     return combined
+
+
+def make_cutout(rgb, mask):
+    """Use a cleaned 0/255 mask as alpha and erase hidden background color."""
+    if rgb.dtype != np.uint8 or rgb.shape != (*mask.shape, 3):
+        raise ValueError("Expected an RGB uint8 image aligned with its mask.")
+    if mask.dtype != np.uint8 or not np.all((mask == 0) | (mask == 255)):
+        raise ValueError("Expected a uint8 mask with values 0 and 255.")
+    if not mask.any() or mask.all():
+        raise ValueError("Mask must contain both flower and background.")
+    rgba = np.dstack((rgb, mask))
+    rgba[mask == 0] = 0
+    return rgba

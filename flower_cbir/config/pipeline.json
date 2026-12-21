@@ -1,7 +1,7 @@
 {
-  "pipeline_version": "3.3.0-reviewed-v2",
+  "pipeline_version": "4.0.0-rgba",
   "name": "flower_cbir_163d",
-  "description": "Reviewed gallery masks with DeepLabV3+ for missing masks and new queries",
+  "description": "RGBA gallery with zero background, binary alpha and DeepLabV3+ for new RGB queries",
   "image_size": [
     384,
     384
@@ -10,9 +10,7 @@
     "image_dir": "dataset/images",
     "mask_dir": "dataset/masks",
     "expected_count": 1000,
-    "labels_mat": "dataset/imagelabels.mat",
-    "label_provenance": "provisional_filename_mapping",
-    "mask_source": "final_segmentation_v2_or_deeplab"
+    "mask_source": "binary_alpha_matching_mask_zero_rgb"
   },
   "segmentation": {
     "method": "deeplabv3plus_v2",

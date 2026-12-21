@@ -11,6 +11,7 @@ from psycopg.types.json import Jsonb
 from flower_cbir.core.contract import file_sha256, verify_contract
 from flower_cbir.core.schema import GROUP_SLICES, feature_columns, validate_features
 from flower_cbir.services.database import require_grouped_normalization
+from flower_cbir.services.gallery import load_gallery_metadata
 from flower_cbir.settings import PROJECT_ROOT, load_config, relative_project_path
 
 
@@ -77,58 +78,6 @@ def ensure_schema(connection):
     connection.execute('ALTER TABLE retrieval_history ADD COLUMN IF NOT EXISTS query_context JSONB')
 
 
-def _gallery_names(metadata, dataset_dir):
-    """Keep historical IDs only for explicitly retired image pairs."""
-    active = {m['filename']: m.get('original_filename', m['filename']) for m in metadata}
-    retired_path = dataset_dir / 'excluded_images.json'
-    if not retired_path.is_file():
-        return active, {}
-    retired = json.loads(retired_path.read_text(encoding='utf-8'))
-    mapped = json.loads((dataset_dir / 'filename_map.json').read_text(encoding='utf-8'))
-    if (not isinstance(retired, dict) or active != mapped or active.keys() & retired.keys()
-            or len(set(active.values()) | set(retired.values())) != len(active) + len(retired)):
-        raise ValueError('Active and excluded image mappings must be disjoint and one-to-one.')
-    return active, retired
-
-
-def _restore_numbered_ids(connection, existing_names, active, retired, dataset_dir):
-    """Move retired rows out of reused slots before renaming the additions."""
-    slots = {n.removeprefix('retired '): n for n in retired if n.startswith('retired ')}
-    if not slots or not existing_names:
-        return
-    additions = json.loads((dataset_dir / 'added_images.json').read_text(encoding='utf-8'))
-    sources = dict(connection.execute("""
-        SELECT DISTINCT ON (i.filename) i.filename, e.metadata->>'original_filename'
-        FROM flower_images i JOIN cbir_index_entries e USING (image_id)
-        JOIN cbir_index_versions v USING (version_id)
-        WHERE e.metadata->>'original_filename' IS NOT NULL
-        ORDER BY i.filename, v.created_at DESC
-    """).fetchall())
-    for slot, archived in slots.items():
-        if slot not in active:
-            continue
-        previous = additions[slot]['previous_filename']
-        if slot in existing_names and sources.get(slot) == active[slot]:
-            continue
-        if slot in existing_names:
-            if archived in existing_names or sources.get(slot) != retired[archived]:
-                raise ValueError(f'Cannot identify the previous owner of {slot}.')
-            connection.execute("""
-                UPDATE flower_images SET filename = %s, image_path = %s, mask_path = %s
-                WHERE filename = %s
-            """, (archived, 'output/angle_review/removed/images/' + slot,
-                  'output/angle_review/removed/masks/' + slot, slot))
-            existing_names.remove(slot)
-            existing_names.add(archived)
-        if previous in existing_names:
-            if sources.get(previous) != active[slot] or previous in active:
-                raise ValueError(f'Cannot verify the source of {previous}.')
-            connection.execute('UPDATE flower_images SET filename = %s WHERE filename = %s',
-                               (slot, previous))
-            existing_names.remove(previous)
-            existing_names.add(slot)
-
-
 def publish_index(repository, data):
     contract = verify_contract(data['contract'])
     raw = np.asarray(data['raw_features'], dtype=np.float32)
@@ -155,10 +104,18 @@ def publish_index(repository, data):
             raise ValueError(f'Configured image_dir does not contain the indexed image: {item["filename"]}')
         if Path(item['mask_path']).resolve() != mask_dir / item['filename']:
             raise ValueError(f'Gallery mask must use its image filename in {mask_dir}: {item["filename"]}')
-        if item['mask_provenance'] not in ('final_segmentation_v2', 'deeplabv3plus_v2_postprocessed', 'manual_review'):
+        if item['mask_provenance'] not in ('final_segmentation_v2', 'deeplabv3plus_v2_postprocessed', 'manual_review', 'replacement_ce049a3'):
             raise ValueError(f"Unknown mask source for {item['filename']}")
 
-    active, retired = _gallery_names(metadata, mask_dir.parent)
+    names = {item['filename'] for item in metadata}
+    if len(names) != dataset['expected_count']:
+        raise ValueError('Publication must include the entire gallery.')
+    digest, sources = load_gallery_metadata(image_dir.parent, names)
+    if digest != data['manifest']['signature']['labels_sha256'] or any(
+        item.get(key) != value for item in metadata
+        for key, value in sources[item['filename']].items() if key != 'image_id'
+    ):
+        raise ValueError('Gallery metadata changed since extraction. Rebuild the index.')
     if repository.active_version() == data['version_id']:
         existing = repository.load_index()
         by_name = {m['filename']: i for i, m in enumerate(existing['metadata'])}
@@ -181,23 +138,7 @@ def publish_index(repository, data):
             'LOCK TABLE flower_images, flower_features, feature_normalization, normalized_features IN SHARE ROW EXCLUSIVE MODE'
         )
         existing_names = {row[0] for row in connection.execute('SELECT filename FROM flower_images').fetchall()}
-        _restore_numbered_ids(connection, existing_names, active, retired, mask_dir.parent)
-        # Preserve primary keys when upgrading the full legacy gallery to numbered files.
-        # An older backup can include retired IDs referenced by previous versions.
-        gallery = active | retired
-        # A pre-import backup has no rows for supplemental images yet.
-        legacy_names = {m['original_filename'] for m in metadata
-                        if m.get('label_provenance') != 'unlabeled_anh_them' and 'original_filename' in m}
-        legacy_names.update(retired.values())
-        if existing_names and existing_names in (set(gallery.values()), legacy_names) and existing_names.isdisjoint(gallery):
-            for filename, original in gallery.items():
-                if original not in existing_names:
-                    continue
-                connection.execute('''
-                    UPDATE flower_images SET filename = %s WHERE filename = %s
-                ''', (filename, original))
-            existing_names = {name for name, original in gallery.items() if original in existing_names}
-        if existing_names - gallery.keys():
+        if existing_names - names:
             raise ValueError('Publication must include every existing gallery image; partial replacement is rejected.')
 
         existing = connection.execute(

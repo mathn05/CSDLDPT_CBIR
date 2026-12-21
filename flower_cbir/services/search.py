@@ -8,7 +8,7 @@ from PIL import Image
 from flower_cbir.core.contract import file_sha256, verify_contract
 from flower_cbir.core.distance import compute_overall_distance
 from flower_cbir.core.pipeline import extract_image
-from flower_cbir.core.preprocess import load_image
+from flower_cbir.core.preprocess import decode_image
 from flower_cbir.settings import default_weights, validate_weights
 
 
@@ -42,6 +42,8 @@ class FlowerSearchEngine:
             raise ValueError('Index contains nonfinite values.')
         self.image_ids = np.array([item['image_id'] for item in self.metadata])
         self.pixel_lookup = {item['pixel_sha256']: item for item in self.metadata if 'pixel_sha256' in item}
+        self.pixel_lookup.update({item['source_pixel_sha256']: item for item in self.metadata
+                                  if item.get('source_pixel_sha256')})
 
     def match_source(self, image):
         if image.shape != (384, 384, 3):
@@ -120,7 +122,7 @@ class FlowerSearchEngine:
             verify_contract(self.contract)
         weights = default_weights() if weights is None else validate_weights(weights)
         total_start = time.perf_counter()
-        rgb = load_image(query_source)
+        rgb, alpha = decode_image(query_source)
         record = self.match_source(rgb)
         decode_ms = (time.perf_counter() - total_start) * 1000
         mask_start = time.perf_counter()
@@ -131,9 +133,16 @@ class FlowerSearchEngine:
             with Image.open(record['mask_path']) as image:
                 mask = np.asarray(image.convert('L'))
         mask_read_ms = (time.perf_counter() - mask_start) * 1000
-        query_info = extract_image(rgb, supplied_mask=mask)
+        if record is not None:
+            if alpha is not None and not np.array_equal(alpha, mask):
+                record = None  # An explicitly different cutout is a new query.
+            elif hashlib.sha256(np.where(mask[:, :, None] > 0, rgb, 0).tobytes()).hexdigest() != record['pixel_sha256']:
+                raise ValueError('Original RGB content does not match the indexed flower.')
+        query_info = extract_image(rgb, supplied_mask=mask if record is not None else alpha)
         if record is not None:
             query_info['segmentation'] = {'method': record['mask_provenance'], 'filename': record['filename']}
+        elif alpha is not None:
+            query_info['segmentation'] = {'method': 'png_alpha'}
         elif self.contract:
             runtime = self.manifest['model_runtime']
             if any(query_info['segmentation'].get(key) != value for key, value in runtime.items()):

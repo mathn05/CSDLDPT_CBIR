@@ -1,3 +1,2 @@
 /dataset/images/*.png filter=lfs diff=lfs merge=lfs -text
 /dataset/masks/*.png filter=lfs diff=lfs merge=lfs -text
-"/dataset/ảnh tách nền/*.png" filter=lfs diff=lfs merge=lfs -text

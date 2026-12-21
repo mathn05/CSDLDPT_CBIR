@@ -1,7 +1,7 @@
 """Fixed, report-defined feature order. Shared by queries, CSV and PostgreSQL."""
 import numpy as np
 
-EXTRACTOR_VERSION = 'report1-163-v3'
+EXTRACTOR_VERSION = 'report1-163-v4-rgba'
 GROUP_LENGTHS = (78, 18, 28, 39)
 GROUP_SLICES = (slice(0, 78), slice(78, 96), slice(96, 124), slice(124, 163))
 F1_NAMES = [f'hs_h{h:02d}_s{s:02d}' for h in range(12) for s in range(6)] + [f'v_{v:02d}' for v in range(6)]

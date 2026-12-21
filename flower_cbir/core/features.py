@@ -180,7 +180,7 @@ def extract_f4(image_rgb: np.ndarray, geom: dict, epsilon: float = 1e-12, gray=N
         radial_spectrum = np.zeros(12, dtype=np.float32)
 
     # --- 3. Internal Angular Pattern (IAP - 16 dims) ---
-    # Sobel on original grayscale image (without mask to avoid artificial edge at mask border)
+    # Sobel uses the zero-background grayscale cutout. Only the eroded interior contributes to IAP.
     gray = cv2.cvtColor(image_rgb, cv2.COLOR_RGB2GRAY) if gray is None else gray
     gx = cv2.Sobel(gray, cv2.CV_64F, 1, 0, ksize=3, borderType=cv2.BORDER_REFLECT_101)
     gy = cv2.Sobel(gray, cv2.CV_64F, 0, 1, ksize=3, borderType=cv2.BORDER_REFLECT_101)
@@ -273,6 +273,9 @@ def extract_all_features(image_rgb: np.ndarray, mask_binary: np.ndarray, epsilon
     if image_rgb.shape[:2] != mask_binary.shape:
         raise ValueError('Image and mask must share the same coordinate system and shape.')
     geom = compute_geometry(mask_binary, epsilon=epsilon)
+    # Also protect direct callers from hidden RGB values in transparent pixels.
+    if np.any(image_rgb[~geom["m_bool"]]):
+        image_rgb = np.where(geom["m_bool"][:, :, None], image_rgb, 0)
     gray = cv2.cvtColor(image_rgb, cv2.COLOR_RGB2GRAY)
 
     f1, exp_f1 = extract_f1(image_rgb, geom, epsilon=epsilon)
