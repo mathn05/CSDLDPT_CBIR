@@ -52,14 +52,15 @@ Mỗi khoảng cách RMS được đổi thành `r / (1 + r)`. Mặc định b�
 
 ## Dữ liệu
 
-Kho duy nhất mà ứng dụng và bộ lập chỉ mục sử dụng là `CBIR/dataset`. Hai thư mục dưới đây lưu bằng Git LFS, cùng dãy tên từ `image 1.png` đến `image 1000.png`.
+Kho duy nhất mà ứng dụng và bộ lập chỉ mục sử dụng là `CBIR/dataset`. Ba thư mục dưới đây được cấu hình cho Git LFS, cùng dãy tên từ `image 1.png` đến `image 1000.png`.
 
 | Thư mục | Nội dung |
 |---|---|
+| `dataset/originals/` | PNG RGB 384 × 384 trước phân đoạn, dùng để kiểm định và hiệu chỉnh |
 | `dataset/images/` | PNG RGBA 384 × 384 chính thức để hiển thị và trích đặc trưng. Nền là (0, 0, 0, 0) |
 | `dataset/masks/` | Mask một kênh, nền 0 và hoa 255 |
 
-Kênh alpha khớp từng pixel với mask PNG một kênh. Màu RGB của vùng hoa được giữ nguyên. PostgreSQL lưu đường dẫn tương đối đến `images/` và `masks/` cùng đặc trưng, tham số chuẩn hóa và thông tin phiên bản. Chỉ lấy các bản ghi của phiên bản có `cbir_index_versions.active = TRUE` khi đếm hoặc truy vấn kho hiện hành. Sau khi dọn dữ liệu, PostgreSQL còn 1.000 ảnh, một phiên bản chỉ mục và một bộ tham số chuẩn hóa. Bản sao lưu trước khi dọn nằm ngoài Git, trong `output/backups/`.
+Kênh alpha khớp từng pixel với mask PNG một kênh. Màu RGB của vùng hoa được giữ nguyên. PostgreSQL lưu đường dẫn tương đối đến `images/` và `masks/` cùng đặc trưng, tham số chuẩn hóa và thông tin phiên bản. Chỉ lấy các bản ghi của phiên bản có `cbir_index_versions.active = TRUE` khi đếm hoặc truy vấn kho hiện hành. Mỗi bản ghi của `cbir_index_entries` có `metadata.original_path` trỏ tới bản RGB. Tệp nguồn dùng để kiểm tra, giao diện kho vẫn chỉ hiển thị ảnh tách nền.
 
 ### Siêu dữ liệu
 
@@ -68,16 +69,23 @@ Kênh alpha khớp từng pixel với mask PNG một kênh. Màu RGB của vùng
 | Trường | Ý nghĩa |
 |---|---|
 | `original_filename` | Tên nguồn hoặc mã nội bộ khi chưa xác minh được tên gốc |
-| `label` | Mã loài tạm từ 1 đến 102 hoặc `null` khi chưa có nhãn |
-| `label_provenance` | Phân biệt ảnh có ánh xạ nguồn, ảnh bổ sung và ảnh thay thế |
-| `source_pixel_sha256` | SHA-256 của chuỗi byte RGB 384 × 384 trước khi tách nền, dùng để nhận lại ảnh gốc |
-| `visual_group`, `visual_rank` | Nhóm màu và thứ tự thị giác của 66 ảnh bổ sung |
+| `source_group` | Nhóm xuất xứ để phân biệt các mã tệp trùng số |
+| `label`, `label_name`, `taxon` | Mã tra cứu, tên Việt và tên phân loại tham chiếu. Một chi có thể gồm nhiều loài |
+| `label_provenance` | `oxford_image_match` khi đối chiếu được ảnh, `visual_review` khi nhận định từ hình |
+| `oxford_id`, `oxford_category` | Số ảnh nguồn và tên lớp nguyên bản của Oxford |
+| `match_inliers`, `match_correlation` | Số điểm SIFT khớp hình học và tương quan mức xám sau căn chỉnh |
+| `confidence`, `label_note` | Mức bằng chứng và ghi chú nhận diện. `source` chỉ xác nhận lớp ảnh nguồn |
+| `model_suggestions` | Gợi ý tham khảo cho các ảnh nhận diện từ hình. Không dùng làm đáp án chấm CBIR |
+| `gbif_usage_key` | Mã tên tra được trên GBIF nếu có. Không xác minh loài từ ảnh |
+| `source_pixel_sha256` | SHA-256 của RGB 384 × 384 trước tách nền |
 
-Có 842 ảnh có nhãn tạm. 158 ảnh chưa có nhãn gồm 66 ảnh bổ sung, 90 ảnh thay thế và 2 ảnh có mã nguồn nằm ngoài bảng nhãn. Nhãn loài không tham gia tính khoảng cách. Trường `labels_sha256` ở cấp ngoài cùng ghi mã băm của bảng nhãn nguồn khi chuyển đổi. Chỉ mục tính cả giá trị nhãn của từng ảnh vào mã nhận diện phiên bản.
+Cả 1.000 ảnh có tên tra cứu. Có 840 ảnh khớp 67 lớp của [Oxford Flowers 102](https://www.robots.ox.ac.uk/~vgg/data/flowers/102/). Mỗi cặp được đối chiếu nội dung bằng SIFT và RANSAC, tối thiểu 9 điểm khớp và tương quan mức xám từ 0,85. Trường `labels_sha256` là mã băm của `imagelabels.mat`. Chỉ chấm truy vấn theo nhãn trên nhóm này. Sau khi loại ảnh tự khớp có 838 lượt hỏi hợp lệ.
+
+160 ảnh có mã nội bộ từ 1001, gồm 50 ứng viên tương đối rõ và 110 nhận định cần kiểm tra thêm (47 ứng viên loài và 63 nhận định đến chi). Tên chứa `sp.` chưa xác định loài cụ thể. Cùng mã đến chi không có nghĩa là cùng loài. [BioCLIP 2](https://huggingface.co/imageomics/bioclip-2) và [Pl@ntNet](https://huggingface.co/PlantNet/mobilenetv4-hybrid-m-plantclef2024) hỗ trợ rà soát ngoại tuyến. Hệ thống truy vấn không phụ thuộc hai mô hình này. Nhãn không tham gia tính khoảng cách.
 
 ### Cập nhật dữ liệu
 
-Khi sửa mask, tạo lại ảnh PNG RGBA trong `dataset/images/` từ ảnh RGB trước tách nền bằng `make_cutout(rgb, clean_mask(mask))`. Phải dùng bản RGB gốc nếu muốn mở rộng vùng hoa vì pixel nền trong PNG đã bị xóa. Cập nhật dấu vân tay nguồn nếu thay ảnh. Lệnh lập chỉ mục sẽ dừng nếu thiếu cặp, alpha khác mask hoặc nền còn màu.
+Khi sửa mask, tạo lại ảnh PNG RGBA trong `dataset/images/` từ ảnh RGB trước tách nền bằng `make_cutout(rgb, clean_mask(mask))`. Phải dùng bản RGB gốc nếu muốn mở rộng vùng hoa vì pixel nền trong PNG đã bị xóa. Cập nhật dấu vân tay nguồn nếu thay ảnh. Lệnh lập chỉ mục sẽ dừng nếu thiếu thành phần trong bộ ba, sai mã băm RGB, sai pixel vùng hoa, alpha khác mask hoặc nền còn màu.
 
 ```powershell
 .venv\Scripts\python.exe main.py --index

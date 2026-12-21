@@ -1,4 +1,5 @@
 """Run with python -m unittest discover -s tests. No database or model required."""
+import hashlib
 import tempfile
 import unittest
 from pathlib import Path
@@ -10,7 +11,7 @@ from PIL import Image
 from flower_cbir.core.features import extract_all_features
 from flower_cbir.core.pipeline import extract_image, segment_image
 from flower_cbir.core.segmentation import make_cutout
-from flower_cbir.services.index_dataset import validate_pair
+from flower_cbir.services.index_dataset import validate_pair, validate_triplet
 
 
 class RgbaContractTests(unittest.TestCase):
@@ -59,3 +60,18 @@ class RgbaContractTests(unittest.TestCase):
                 Image.fromarray(invalid).save(image)
                 with self.assertRaises(ValueError):
                     validate_pair(image, mask)
+
+    def test_rgb_source_must_reproduce_cutout_and_match_fingerprint(self):
+        with tempfile.TemporaryDirectory() as folder:
+            image, mask, original = (Path(folder) / f"{kind}.png" for kind in ("image", "mask", "original"))
+            Image.fromarray(self.rgba).save(image)
+            Image.fromarray(self.mask).save(mask)
+            Image.fromarray(self.rgb).save(original)
+            digest = hashlib.sha256(self.rgb.tobytes()).hexdigest()
+            validate_triplet(image, mask, original, digest)
+            self.rgb[192, 192] ^= 1
+            Image.fromarray(self.rgb).save(original)
+            with self.assertRaisesRegex(ValueError, "fingerprint"):
+                validate_triplet(image, mask, original, digest)
+            with self.assertRaisesRegex(ValueError, "reproduce"):
+                validate_triplet(image, mask, original, hashlib.sha256(self.rgb.tobytes()).hexdigest())

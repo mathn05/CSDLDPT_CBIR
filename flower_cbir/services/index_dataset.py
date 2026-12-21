@@ -32,6 +32,19 @@ def validate_pair(image_path, mask_path):
         return rgba[:, :, :3], stored_mask.info.get('mask_source', 'final_segmentation_v2')
 
 
+def validate_triplet(image_path, mask_path, original_path, source_hash):
+    """The RGB source must reproduce the entire cutout under this exact mask."""
+    rgb, provenance = validate_pair(image_path, mask_path)
+    with Image.open(original_path) as original, Image.open(mask_path) as mask:
+        if original.format != "PNG" or original.mode != "RGB" or original.size != mask.size:
+            raise ValueError(f"{original_path.name}: expected a 384x384 RGB source PNG.")
+        if hashlib.sha256(original.tobytes()).hexdigest() != source_hash:
+            raise ValueError(f"{original_path.name}: source RGB fingerprint differs from metadata.")
+        if not np.array_equal(np.where(np.asarray(mask)[:, :, None] > 0, np.asarray(original), 0), rgb):
+            raise ValueError(f"{image_path.name}: cutout does not reproduce the source flower.")
+    return rgb, provenance
+
+
 def atomic_json(path, value):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -78,7 +91,7 @@ def _load_version(directory, output_dir, expected_fingerprint=None):
 
 def build_or_load_index(output_dir=None, force_recompute=False, image_dir=None,
                         mask_dir=None, expected_count=None, reuse_version=None):
-    """Index aligned RGBA + mask pairs. Never infer a missing gallery mask."""
+    """Index verified RGB, RGBA and mask triplets. Extract features only from cutouts."""
     config = load_config()
     output_dir = Path(output_dir) if output_dir else PROJECT_ROOT/'flower_cbir/data'
     dataset = config['dataset']
@@ -91,6 +104,9 @@ def build_or_load_index(output_dir=None, force_recompute=False, image_dir=None,
     if len({p.stem for p in images}) != len(images):
         raise ValueError('Image stems must be unique across file formats.')
     labels_hash, sources = load_gallery_metadata(image_dir.parent, [p.name for p in images])
+    original_dir = image_dir.parent / 'originals'
+    if {p.name for p in original_dir.glob('*.png')} != set(sources):
+        raise ValueError(f'Gallery originals differ in {original_dir}')
     if not mask_dir.is_dir():
         raise FileNotFoundError(f'Missing reviewed mask directory: {mask_dir}')
     if {p.name for p in mask_dir.glob('*.png')} != {p.name for p in images}:
@@ -106,9 +122,13 @@ def build_or_load_index(output_dir=None, force_recompute=False, image_dir=None,
     cached = {} if force_recompute else _cached_records(output_dir, reuse_version, labels_hash)
     metadata, timings = [], []
     for position, image_path in enumerate(images, 1):
+        start = time.perf_counter()
         source = sources[image_path.name]
         image_hash = file_sha256(image_path)
         mask_path = mask_dir / image_path.name
+        original_path = original_dir / image_path.name
+        rgb, provenance = validate_triplet(image_path, mask_path, original_path, source['source_pixel_sha256'])
+        source['original_path'] = relative_project_path(original_path)
         prior = cached.get(image_path.name)
         if prior:
             row, _ = prior
@@ -123,8 +143,6 @@ def build_or_load_index(output_dir=None, force_recompute=False, image_dir=None,
 
         if image_path.suffix.lower() != '.png':
             raise ValueError(f'{image_path.name}: catalog inputs must be PNG 384x384.')
-        start = time.perf_counter()
-        rgb, provenance = validate_pair(image_path, mask_path)
         pixel_hash = hashlib.sha256(rgb.tobytes()).hexdigest()
         mask_sha = file_sha256(mask_path)
         timings.append((time.perf_counter()-start)*1000)
