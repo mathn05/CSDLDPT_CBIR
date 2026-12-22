@@ -9452,6 +9452,118 @@
       "identification_confidence": "source_category",
       "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR."
     },
+    "de_vuong_006.png": {
+      "original_filename": "replacement_dev_1042.png",
+      "source_group": "replacement",
+      "source_pixel_sha256": "c765029580619551872a01b479b74d8e47a89c1206de98cb963ec8d30c8d31ca",
+      "label": 1129,
+      "label_name": "Đế vương",
+      "taxon": "Protea cynaroides",
+      "label_provenance": "visual_review",
+      "confidence": "likely",
+      "label_note": "Ảnh thay thế từ Flower_8_anh_de_vuong_CBIR_384x384.zip (image 1042.png). Hoa đế vương (Protea cynaroides) tròn lớn với vòng lá bắc nhọn bao quanh nhụy xốp.",
+      "previous_filename": "image 221.png",
+      "identification_confidence": "likely",
+      "gbif_usage_key": 5637947
+    },
+    "de_vuong_007.png": {
+      "original_filename": "replacement_dev_1043.png",
+      "source_group": "replacement",
+      "source_pixel_sha256": "dbdd803d27652ce5d6adb34ad6beee423bad31a45287348fc49caadc5fe3255b",
+      "label": 1129,
+      "label_name": "Đế vương",
+      "taxon": "Protea cynaroides",
+      "label_provenance": "visual_review",
+      "confidence": "likely",
+      "label_note": "Ảnh thay thế từ Flower_8_anh_de_vuong_CBIR_384x384.zip (image 1043.png). Hoa đế vương (Protea cynaroides) tròn lớn với vòng lá bắc nhọn bao quanh nhụy xốp.",
+      "previous_filename": "image 972.png",
+      "identification_confidence": "likely",
+      "gbif_usage_key": 5637947
+    },
+    "de_vuong_008.png": {
+      "original_filename": "replacement_dev_1044.png",
+      "source_group": "replacement",
+      "source_pixel_sha256": "14a913a674f38f65a8250b250de6799287347f20164e0b54b26208c5c98fa0ea",
+      "label": 1129,
+      "label_name": "Đế vương",
+      "taxon": "Protea cynaroides",
+      "label_provenance": "visual_review",
+      "confidence": "likely",
+      "label_note": "Ảnh thay thế từ Flower_8_anh_de_vuong_CBIR_384x384.zip (image 1044.png). Hoa đế vương (Protea cynaroides) tròn lớn với vòng lá bắc nhọn bao quanh nhụy xốp.",
+      "previous_filename": "image 938.png",
+      "identification_confidence": "likely",
+      "gbif_usage_key": 5637947
+    },
+    "de_vuong_009.png": {
+      "original_filename": "replacement_dev_1045.png",
+      "source_group": "replacement",
+      "source_pixel_sha256": "2abb4a37450a6bc6db5f474251893ee1c56ed4934177feb489a8690e5d2af576",
+      "label": 1129,
+      "label_name": "Đế vương",
+      "taxon": "Protea cynaroides",
+      "label_provenance": "visual_review",
+      "confidence": "likely",
+      "label_note": "Ảnh thay thế từ Flower_8_anh_de_vuong_CBIR_384x384.zip (image 1045.png). Hoa đế vương (Protea cynaroides) tròn lớn với vòng lá bắc nhọn bao quanh nhụy xốp.",
+      "previous_filename": "image 939.png",
+      "identification_confidence": "likely",
+      "gbif_usage_key": 5637947
+    },
+    "de_vuong_010.png": {
+      "original_filename": "replacement_dev_1046.png",
+      "source_group": "replacement",
+      "source_pixel_sha256": "526ed5dc6fbad65055610b2147efd3850bd59840199afdf12ab59c1bd23342a6",
+      "label": 1129,
+      "label_name": "Đế vương",
+      "taxon": "Protea cynaroides",
+      "label_provenance": "visual_review",
+      "confidence": "likely",
+      "label_note": "Ảnh thay thế từ Flower_8_anh_de_vuong_CBIR_384x384.zip (image 1046.png). Hoa đế vương (Protea cynaroides) tròn lớn với vòng lá bắc nhọn bao quanh nhụy xốp.",
+      "previous_filename": "image 4.png",
+      "identification_confidence": "likely",
+      "gbif_usage_key": 5637947
+    },
+    "de_vuong_011.png": {
+      "original_filename": "replacement_dev_1047.png",
+      "source_group": "replacement",
+      "source_pixel_sha256": "b4e676037ce839bf54ae336706ca837d2469f187726d13239427f480f6eee59e",
+      "label": 1129,
+      "label_name": "Đế vương",
+      "taxon": "Protea cynaroides",
+      "label_provenance": "visual_review",
+      "confidence": "likely",
+      "label_note": "Ảnh thay thế từ Flower_8_anh_de_vuong_CBIR_384x384.zip (image 1047.png). Hoa đế vương (Protea cynaroides) tròn lớn với vòng lá bắc nhọn bao quanh nhụy xốp.",
+      "previous_filename": "image 259.png",
+      "identification_confidence": "likely",
+      "gbif_usage_key": 5637947
+    },
+    "de_vuong_012.png": {
+      "original_filename": "replacement_dev_1048.png",
+      "source_group": "replacement",
+      "source_pixel_sha256": "41f22e9b626b272db35c39b8676205cfb774ff906e8a7c82fb464b23e24dc1c3",
+      "label": 1129,
+      "label_name": "Đế vương",
+      "taxon": "Protea cynaroides",
+      "label_provenance": "visual_review",
+      "confidence": "likely",
+      "label_note": "Ảnh thay thế từ Flower_8_anh_de_vuong_CBIR_384x384.zip (image 1048.png). Hoa đế vương (Protea cynaroides) tròn lớn với vòng lá bắc nhọn bao quanh nhụy xốp.",
+      "previous_filename": "image 813.png",
+      "identification_confidence": "likely",
+      "gbif_usage_key": 5637947
+    },
+    "de_vuong_013.png": {
+      "original_filename": "replacement_dev_1049.png",
+      "source_group": "replacement",
+      "source_pixel_sha256": "5672ed5eeb42e0e78e65c5284b3fbbca233469e94f211a590de4cdd6ec4f8f46",
+      "label": 1129,
+      "label_name": "Đế vương",
+      "taxon": "Protea cynaroides",
+      "label_provenance": "visual_review",
+      "confidence": "likely",
+      "label_note": "Ảnh thay thế từ Flower_8_anh_de_vuong_CBIR_384x384.zip (image 1049.png). Hoa đế vương (Protea cynaroides) tròn lớn với vòng lá bắc nhọn bao quanh nhụy xốp.",
+      "previous_filename": "image 133.png",
+      "identification_confidence": "likely",
+      "gbif_usage_key": 5637947
+    },
     "do_quyen_001.png": {
       "original_filename": "image_03553.png",
       "source_group": "numbered",
@@ -9559,6 +9671,174 @@
       "confidence": "source",
       "identification_confidence": "source_category",
       "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR."
+    },
+    "do_quyen_006.png": {
+      "original_filename": "replacement_doq_1064.png",
+      "source_group": "replacement",
+      "source_pixel_sha256": "f18e58bd4931e9eea66e81816a93f76236b2caa0140fc8ae52d747d5af3220f4",
+      "label": 1087,
+      "label_name": "Đỗ quyên",
+      "taxon": "Rhododendron sp.",
+      "label_provenance": "visual_review",
+      "confidence": "likely",
+      "label_note": "Ảnh thay thế từ Flower_12_anh_do_quyen_CBIR_384x384.zip (image 1064.png). Hoa đỗ quyên 5 cánh mềm dạng phễu mở, cánh trên có đốm đậm và nhị mảnh.",
+      "previous_filename": "image 660.png",
+      "identification_confidence": "likely",
+      "gbif_usage_key": 2883026
+    },
+    "do_quyen_007.png": {
+      "original_filename": "replacement_doq_1065.png",
+      "source_group": "replacement",
+      "source_pixel_sha256": "d0fdfb21f2ccac81876a2a54ffa50c97f8ad2b55ec7f4cb246e68fc8b48fa621",
+      "label": 1087,
+      "label_name": "Đỗ quyên",
+      "taxon": "Rhododendron sp.",
+      "label_provenance": "visual_review",
+      "confidence": "likely",
+      "label_note": "Ảnh thay thế từ Flower_12_anh_do_quyen_CBIR_384x384.zip (image 1065.png). Hoa đỗ quyên 5 cánh mềm dạng phễu mở, cánh trên có đốm đậm và nhị mảnh.",
+      "previous_filename": "image 704.png",
+      "identification_confidence": "likely",
+      "gbif_usage_key": 2883026
+    },
+    "do_quyen_008.png": {
+      "original_filename": "replacement_doq_1066.png",
+      "source_group": "replacement",
+      "source_pixel_sha256": "5f9e6212ed490314baa77bbdc52a783c8b5cd269d73a7d0c6c637b6f65d3d359",
+      "label": 1087,
+      "label_name": "Đỗ quyên",
+      "taxon": "Rhododendron sp.",
+      "label_provenance": "visual_review",
+      "confidence": "likely",
+      "label_note": "Ảnh thay thế từ Flower_12_anh_do_quyen_CBIR_384x384.zip (image 1066.png). Hoa đỗ quyên 5 cánh mềm dạng phễu mở, cánh trên có đốm đậm và nhị mảnh.",
+      "previous_filename": "image 867.png",
+      "identification_confidence": "likely",
+      "gbif_usage_key": 2883026
+    },
+    "do_quyen_009.png": {
+      "original_filename": "replacement_doq_1067.png",
+      "source_group": "replacement",
+      "source_pixel_sha256": "4698708ff39615be52911bbe23519d8c769af2104519d256588453b36543ee08",
+      "label": 1087,
+      "label_name": "Đỗ quyên",
+      "taxon": "Rhododendron sp.",
+      "label_provenance": "visual_review",
+      "confidence": "likely",
+      "label_note": "Ảnh thay thế từ Flower_12_anh_do_quyen_CBIR_384x384.zip (image 1067.png). Hoa đỗ quyên 5 cánh mềm dạng phễu mở, cánh trên có đốm đậm và nhị mảnh.",
+      "previous_filename": "image 318.png",
+      "identification_confidence": "likely",
+      "gbif_usage_key": 2883026
+    },
+    "do_quyen_010.png": {
+      "original_filename": "replacement_doq_1068.png",
+      "source_group": "replacement",
+      "source_pixel_sha256": "b4ef2d7dc5a2c1bc227005bc3dcf3ca0f5766cdd37a0bbe13a1ebf2ab5fef2f1",
+      "label": 1087,
+      "label_name": "Đỗ quyên",
+      "taxon": "Rhododendron sp.",
+      "label_provenance": "visual_review",
+      "confidence": "likely",
+      "label_note": "Ảnh thay thế từ Flower_12_anh_do_quyen_CBIR_384x384.zip (image 1068.png). Hoa đỗ quyên 5 cánh mềm dạng phễu mở, cánh trên có đốm đậm và nhị mảnh.",
+      "previous_filename": "image 308.png",
+      "identification_confidence": "likely",
+      "gbif_usage_key": 2883026
+    },
+    "do_quyen_011.png": {
+      "original_filename": "replacement_doq_1069.png",
+      "source_group": "replacement",
+      "source_pixel_sha256": "2f1ebae78f6b072ea769ec503094a01a857c79cc10d9b35cbc32e35298eba95b",
+      "label": 1087,
+      "label_name": "Đỗ quyên",
+      "taxon": "Rhododendron sp.",
+      "label_provenance": "visual_review",
+      "confidence": "likely",
+      "label_note": "Ảnh thay thế từ Flower_12_anh_do_quyen_CBIR_384x384.zip (image 1069.png). Hoa đỗ quyên 5 cánh mềm dạng phễu mở, cánh trên có đốm đậm và nhị mảnh.",
+      "previous_filename": "image 907.png",
+      "identification_confidence": "likely",
+      "gbif_usage_key": 2883026
+    },
+    "do_quyen_012.png": {
+      "original_filename": "replacement_doq_1070.png",
+      "source_group": "replacement",
+      "source_pixel_sha256": "6a8464fc0c68b81cab7e2c22b4b1da53f9adfb3af458eda4c0176f5b37b59c39",
+      "label": 1087,
+      "label_name": "Đỗ quyên",
+      "taxon": "Rhododendron sp.",
+      "label_provenance": "visual_review",
+      "confidence": "likely",
+      "label_note": "Ảnh thay thế từ Flower_12_anh_do_quyen_CBIR_384x384.zip (image 1070.png). Hoa đỗ quyên 5 cánh mềm dạng phễu mở, cánh trên có đốm đậm và nhị mảnh.",
+      "previous_filename": "image 894.png",
+      "identification_confidence": "likely",
+      "gbif_usage_key": 2883026
+    },
+    "do_quyen_013.png": {
+      "original_filename": "replacement_doq_1071.png",
+      "source_group": "replacement",
+      "source_pixel_sha256": "2c607b11d4bda156a65f61137bc3db23d24a1a64fd68235eef2fd76cb7739ef5",
+      "label": 1087,
+      "label_name": "Đỗ quyên",
+      "taxon": "Rhododendron sp.",
+      "label_provenance": "visual_review",
+      "confidence": "likely",
+      "label_note": "Ảnh thay thế từ Flower_12_anh_do_quyen_CBIR_384x384.zip (image 1071.png). Hoa đỗ quyên 5 cánh mềm dạng phễu mở, cánh trên có đốm đậm và nhị mảnh.",
+      "previous_filename": "image 197.png",
+      "identification_confidence": "likely",
+      "gbif_usage_key": 2883026
+    },
+    "do_quyen_014.png": {
+      "original_filename": "replacement_doq_1072.png",
+      "source_group": "replacement",
+      "source_pixel_sha256": "536022db421317b025b3d86d703865f870b2c3ce3530f569314d1c022003cca6",
+      "label": 1087,
+      "label_name": "Đỗ quyên",
+      "taxon": "Rhododendron sp.",
+      "label_provenance": "visual_review",
+      "confidence": "likely",
+      "label_note": "Ảnh thay thế từ Flower_12_anh_do_quyen_CBIR_384x384.zip (image 1072.png). Hoa đỗ quyên 5 cánh mềm dạng phễu mở, cánh trên có đốm đậm và nhị mảnh.",
+      "previous_filename": "image 927.png",
+      "identification_confidence": "likely",
+      "gbif_usage_key": 2883026
+    },
+    "do_quyen_015.png": {
+      "original_filename": "replacement_doq_1073.png",
+      "source_group": "replacement",
+      "source_pixel_sha256": "c7d9f4ed62f84988e5d2952b0c73ab7d46fa1ad719df44b0066da91784e81589",
+      "label": 1087,
+      "label_name": "Đỗ quyên",
+      "taxon": "Rhododendron sp.",
+      "label_provenance": "visual_review",
+      "confidence": "likely",
+      "label_note": "Ảnh thay thế từ Flower_12_anh_do_quyen_CBIR_384x384.zip (image 1073.png). Hoa đỗ quyên 5 cánh mềm dạng phễu mở, cánh trên có đốm đậm và nhị mảnh.",
+      "previous_filename": "image 364.png",
+      "identification_confidence": "likely",
+      "gbif_usage_key": 2883026
+    },
+    "do_quyen_016.png": {
+      "original_filename": "replacement_doq_1074.png",
+      "source_group": "replacement",
+      "source_pixel_sha256": "770ba29b083ed7393c10f069fc2bda7a533399cb0631ab16320288dfd6d925b6",
+      "label": 1087,
+      "label_name": "Đỗ quyên",
+      "taxon": "Rhododendron sp.",
+      "label_provenance": "visual_review",
+      "confidence": "likely",
+      "label_note": "Ảnh thay thế từ Flower_12_anh_do_quyen_CBIR_384x384.zip (image 1074.png). Hoa đỗ quyên 5 cánh mềm dạng phễu mở, cánh trên có đốm đậm và nhị mảnh.",
+      "previous_filename": "image 701.png",
+      "identification_confidence": "likely",
+      "gbif_usage_key": 2883026
+    },
+    "do_quyen_017.png": {
+      "original_filename": "replacement_doq_1075.png",
+      "source_group": "replacement",
+      "source_pixel_sha256": "fced315006e564d26fd1bc556f02aa07635fa7c8e488b6ee3bc3e5d98f479899",
+      "label": 1087,
+      "label_name": "Đỗ quyên",
+      "taxon": "Rhododendron sp.",
+      "label_provenance": "visual_review",
+      "confidence": "likely",
+      "label_note": "Ảnh thay thế từ Flower_12_anh_do_quyen_CBIR_384x384.zip (image 1075.png). Hoa đỗ quyên 5 cánh mềm dạng phễu mở, cánh trên có đốm đậm và nhị mảnh.",
+      "previous_filename": "image 709.png",
+      "identification_confidence": "likely",
+      "gbif_usage_key": 2883026
     },
     "dong_tien_001.png": {
       "original_filename": "image_02254.png",
@@ -10212,107 +10492,6 @@
       "previous_filename": "image 946.png",
       "identification_confidence": "source_category"
     },
-    "geum_001.png": {
-      "original_filename": "replacement_ce049a3_0327.png",
-      "source_group": "replacement",
-      "source_pixel_sha256": "eb19e92c7f64cb489b51c7309220f09c43da81830bf6cdd82db76e3b2cb7b564",
-      "label": 1045,
-      "label_name": "Geum",
-      "taxon": "Geum sp.",
-      "label_provenance": "visual_review",
-      "confidence": "uncertain",
-      "label_note": "Đài có lông, vòng nhị dày.",
-      "model_suggestions": {
-        "bioclip2": [
-          "Geum uniflorum",
-          "Geum calthifolium",
-          "Geum alpinum"
-        ],
-        "plantnet": [
-          "Geum pyrenaicum",
-          "Geum sylvaticum"
-        ]
-      },
-      "gbif_usage_key": 3024294,
-      "previous_filename": "image 327.png",
-      "identification_confidence": "uncertain"
-    },
-    "geum_002.png": {
-      "original_filename": "image_72491.png",
-      "source_group": "secondary",
-      "source_pixel_sha256": "2a4ebdcbc6dd6a87686a711bae4959df9bae4040324b8d48c49dd81ab28324e0",
-      "label": 1045,
-      "label_name": "Geum",
-      "taxon": "Geum sp.",
-      "label_provenance": "visual_review",
-      "confidence": "uncertain",
-      "label_note": "Cánh đỏ gợn, cụm nhị vàng.",
-      "model_suggestions": {
-        "bioclip2": [
-          "Geum quellyon",
-          "Geum coccineum",
-          "Potentilla nepalensis"
-        ],
-        "plantnet": [
-          "Papaver pinnatifidum"
-        ]
-      },
-      "gbif_usage_key": 3024294,
-      "visual_group": "Đỏ",
-      "visual_rank": 35,
-      "previous_filename": "image 897.png",
-      "identification_confidence": "uncertain"
-    },
-    "geum_do_cam_001.png": {
-      "original_filename": "replacement_ce049a3_0311.png",
-      "source_group": "replacement",
-      "source_pixel_sha256": "8d510b4261ef4c9f4b231eb078dd09d6c8fabebb56660b874e55765da7e16f5c",
-      "label": 1044,
-      "label_name": "Geum đỏ cam",
-      "taxon": "Geum coccineum",
-      "label_provenance": "visual_review",
-      "confidence": "uncertain",
-      "label_note": "Cánh tròn cam, cụm nhị dày.",
-      "model_suggestions": {
-        "bioclip2": [
-          "Geum coccineum",
-          "Geum quellyon",
-          "Caiophora lateritia"
-        ],
-        "plantnet": [
-          "Geum sylvaticum",
-          "Geum pyrenaicum"
-        ]
-      },
-      "gbif_usage_key": 5369695,
-      "previous_filename": "image 311.png",
-      "identification_confidence": "uncertain"
-    },
-    "hai_quy_gan_001.png": {
-      "original_filename": "replacement_ce049a3_0250.png",
-      "source_group": "replacement",
-      "source_pixel_sha256": "fcf9ee655754d25ac630356b6ffe8a8a18a84c79eedebd2e3a356be1db3c33c7",
-      "label": 1049,
-      "label_name": "Hải quỳ gan",
-      "taxon": "Hepatica nobilis",
-      "label_provenance": "visual_review",
-      "confidence": "likely",
-      "label_note": "Nhiều phiến trắng, nhị mảnh nhạt.",
-      "model_suggestions": {
-        "bioclip2": [
-          "Anemone trifolia",
-          "Hepatica media",
-          "Hepatica nobilis"
-        ],
-        "plantnet": [
-          "Hepatica nobilis",
-          "Anemonoides trifolia"
-        ]
-      },
-      "gbif_usage_key": 5371699,
-      "previous_filename": "image 250.png",
-      "identification_confidence": "likely"
-    },
     "hai_quy_rung_001.png": {
       "original_filename": "image_10232.png",
       "source_group": "secondary",
@@ -10806,31 +10985,6 @@
       "previous_filename": "image 668.png",
       "identification_confidence": "likely"
     },
-    "hibbertia_vang_001.png": {
-      "original_filename": "replacement_ce049a3_0616.png",
-      "source_group": "replacement",
-      "source_pixel_sha256": "8d826358645c5552776cd12d5a6de9e2ee2735474d35212a50944c520b077cbd",
-      "label": 1050,
-      "label_name": "Hibbertia vàng",
-      "taxon": "Hibbertia sp.",
-      "label_provenance": "visual_review",
-      "confidence": "uncertain",
-      "label_note": "Cánh vàng tròn, cụm nhị dày một phía.",
-      "model_suggestions": {
-        "bioclip2": [
-          "Hibbertia scandens",
-          "Hibbertia dentata",
-          "Hibbertia cunninghamii"
-        ],
-        "plantnet": [
-          "Hypericum calycinum",
-          "Argentina anserina"
-        ]
-      },
-      "gbif_usage_key": 3234609,
-      "previous_filename": "image 616.png",
-      "identification_confidence": "uncertain"
-    },
     "hoa_cau_vang_001.png": {
       "original_filename": "image_06686.png",
       "source_group": "numbered",
@@ -10920,80 +11074,6 @@
       "gbif_usage_key": 3033288,
       "previous_filename": "image 787.png",
       "identification_confidence": "source_category"
-    },
-    "hoa_cau_vang_nhat_001.png": {
-      "original_filename": "replacement_ce049a3_0958.png",
-      "source_group": "replacement",
-      "source_pixel_sha256": "de610ac332cf27d829cd41fd802352f16a39967f72330b7c290933e86598bce1",
-      "label": 1108,
-      "label_name": "Hoa cầu vàng nhạt",
-      "taxon": "Trollius laxus",
-      "label_provenance": "visual_review",
-      "confidence": "uncertain",
-      "label_note": "Năm lá đài màu kem mở rộng, nhiều nhị vàng quanh cụm lá noãn. Gợi T. laxus, chưa có đủ ảnh lá và quả.",
-      "model_suggestions": {
-        "bioclip2": [
-          "Trollius laxus",
-          "Trollius americanus",
-          "Trollius aconitifolius"
-        ],
-        "plantnet": [
-          "Callianthemum coriandrifolium",
-          "Ranunculus breyninus"
-        ]
-      },
-      "previous_filename": "image 958.png",
-      "identification_confidence": "uncertain"
-    },
-    "hoa_chen_tim_001.png": {
-      "original_filename": "replacement_ce049a3_0943.png",
-      "source_group": "replacement",
-      "source_pixel_sha256": "6a3287c5593508aea5d3549333f891e27da7578ff4e32809a86d63f4c9338c28",
-      "label": 1069,
-      "label_name": "Hoa chén tím",
-      "taxon": "Nierembergia sp.",
-      "label_provenance": "visual_review",
-      "confidence": "uncertain",
-      "label_note": "Tràng tím hình sao, tim vàng.",
-      "model_suggestions": {
-        "bioclip2": [
-          "Nierembergia pulchella",
-          "Nierembergia andina",
-          "Nierembergia tandilensis"
-        ],
-        "plantnet": [
-          "Solanum bonariense",
-          "Erodium botrys"
-        ]
-      },
-      "gbif_usage_key": 2928990,
-      "previous_filename": "image 943.png",
-      "identification_confidence": "uncertain"
-    },
-    "hoa_chuong_xoe_001.png": {
-      "original_filename": "replacement_ce049a3_0127.png",
-      "source_group": "replacement",
-      "source_pixel_sha256": "097354c7a35bed243b0be4b071d4a11b492c47a5b67a5baca5de7b23919d9769",
-      "label": 1014,
-      "label_name": "Hoa chuông xòe",
-      "taxon": "Campanula patula",
-      "label_provenance": "visual_review",
-      "confidence": "uncertain",
-      "label_note": "Năm thùy nhọn, vòi nhụy chẻ.",
-      "model_suggestions": {
-        "bioclip2": [
-          "Campanula patula",
-          "Campanula spatulata",
-          "Campanula ramosissima"
-        ],
-        "plantnet": [
-          "Campanula dieckii",
-          "Campanula patula"
-        ]
-      },
-      "gbif_usage_key": 5410564,
-      "previous_filename": "image 127.png",
-      "identification_confidence": "uncertain"
     },
     "hoa_dai_001.png": {
       "original_filename": "image_00909.png",
@@ -11481,107 +11561,6 @@
       "previous_filename": "image 569.png",
       "identification_confidence": "source_category"
     },
-    "hoa_phan_001.png": {
-      "original_filename": "image_16428.png",
-      "source_group": "secondary",
-      "source_pixel_sha256": "ac3a325204ce6f4399bdcae19fe09a11e19e37eba91eaf258314d288d0cf9a8b",
-      "label": 1066,
-      "label_name": "Hoa phấn",
-      "taxon": "Mirabilis jalapa",
-      "label_provenance": "visual_review",
-      "confidence": "uncertain",
-      "label_note": "Tràng hồng liền, gân tỏa từ ống.",
-      "model_suggestions": {
-        "bioclip2": [
-          "Mirabilis jalapa",
-          "Mirabilis grandiflora",
-          "Petunia atkinsiana"
-        ],
-        "plantnet": [
-          "Lycianthes rantonnetii"
-        ]
-      },
-      "gbif_usage_key": 3086240,
-      "visual_group": "Hồng",
-      "visual_rank": 41,
-      "previous_filename": "image 916.png",
-      "identification_confidence": "uncertain"
-    },
-    "hoa_sao_cham_001.png": {
-      "original_filename": "replacement_ce049a3_0647.png",
-      "source_group": "replacement",
-      "source_pixel_sha256": "e39f01f80b5c915950b0776b30ef1a5d54897731001524aed61be3e03f50d51b",
-      "label": 1053,
-      "label_name": "Hoa sao chấm",
-      "taxon": "Langloisia setosissima",
-      "label_provenance": "visual_review",
-      "confidence": "uncertain",
-      "label_note": "Năm thùy trắng chấm tím đối xứng.",
-      "model_suggestions": {
-        "bioclip2": [
-          "Langloisia setosissima",
-          "Alstroemeria andina",
-          "Navarretia eriocephala"
-        ],
-        "plantnet": [
-          "Ornithogalum arabicum",
-          "Ononis baetica"
-        ]
-      },
-      "gbif_usage_key": 2928021,
-      "previous_filename": "image 647.png",
-      "identification_confidence": "uncertain"
-    },
-    "hoa_sao_hong_nam_tia_001.png": {
-      "original_filename": "replacement_ce049a3_0878.png",
-      "source_group": "replacement",
-      "source_pixel_sha256": "6c228b79cefd8625b959f509b992ef73a72391ff829eff79c605ee688259ab72",
-      "label": 1060,
-      "label_name": "Hoa sao hồng năm tia",
-      "taxon": "Lithotoma sp.",
-      "label_provenance": "visual_review",
-      "confidence": "uncertain",
-      "label_note": "Năm thùy dài, ống tâm nhỏ.",
-      "model_suggestions": {
-        "bioclip2": [
-          "Lithotoma axillaris",
-          "Lithotoma petraea",
-          "Chironia schinzii"
-        ],
-        "plantnet": [
-          "Centaurium quadrifolium",
-          "Campanula lusitanica"
-        ]
-      },
-      "gbif_usage_key": 9297787,
-      "previous_filename": "image 878.png",
-      "identification_confidence": "uncertain"
-    },
-    "hoa_sao_lam_001.png": {
-      "original_filename": "replacement_ce049a3_0893.png",
-      "source_group": "replacement",
-      "source_pixel_sha256": "912689a6da675c40ed881fb32855d8c76d8ca547e259622ae29082dfba2e6036",
-      "label": 1061,
-      "label_name": "Hoa sao lam",
-      "taxon": "Lobelia pedunculata",
-      "label_provenance": "visual_review",
-      "confidence": "uncertain",
-      "label_note": "Năm thùy lam nhạt, tâm vàng lục.",
-      "model_suggestions": {
-        "bioclip2": [
-          "Lobelia pedunculata",
-          "Lobelia cuneifolia",
-          "Wahlenbergia rhytidosperma"
-        ],
-        "plantnet": [
-          "Ipheion uniflorum",
-          "Sisyrinchium angustifolium"
-        ]
-      },
-      "gbif_usage_key": 5408682,
-      "previous_filename": "image 893.png",
-      "identification_confidence": "uncertain"
-    },
     "hoa_sao_lon_001.png": {
       "original_filename": "image_05800.png",
       "source_group": "numbered",
@@ -11635,56 +11614,6 @@
       "gbif_usage_key": 3034915,
       "previous_filename": "image 639.png",
       "identification_confidence": "source_category"
-    },
-    "hoa_song_cua_001.png": {
-      "original_filename": "replacement_ce049a3_0644.png",
-      "source_group": "replacement",
-      "source_pixel_sha256": "df46170922fc5af221f4409affc5519897abc4797a18f82f7477f0b80c771193",
-      "label": 1028,
-      "label_name": "Hoa song cựa",
-      "taxon": "Diascia sp.",
-      "label_provenance": "visual_review",
-      "confidence": "uncertain",
-      "label_note": "Tràng hồng hai môi, cửa họng vàng.",
-      "model_suggestions": {
-        "bioclip2": [
-          "Diascia capsularis",
-          "Diascia cordata",
-          "Diascia vigilis"
-        ],
-        "plantnet": [
-          "Geranium berteroanum",
-          "Kosteletzkya pentacarpos"
-        ]
-      },
-      "gbif_usage_key": 3233414,
-      "previous_filename": "image 644.png",
-      "identification_confidence": "uncertain"
-    },
-    "hoa_trung_op_la_001.png": {
-      "original_filename": "replacement_ce049a3_0005.png",
-      "source_group": "replacement",
-      "source_pixel_sha256": "a89cff3509ed7dc84d334a5c46950a30f6224187265b06a74bb581f9cf0e1fc1",
-      "label": 1057,
-      "label_name": "Hoa trứng ốp la",
-      "taxon": "Limnanthes douglasii",
-      "label_provenance": "visual_review",
-      "confidence": "likely",
-      "label_note": "Năm cánh trắng có gốc vàng rõ.",
-      "model_suggestions": {
-        "bioclip2": [
-          "Limnanthes douglasii",
-          "Limnanthes vinculans",
-          "Limnanthes bakeri"
-        ],
-        "plantnet": [
-          "Ranunculus circinatus",
-          "Sagittaria montevidensis"
-        ]
-      },
-      "gbif_usage_key": 5334527,
-      "previous_filename": "image 5.png",
-      "identification_confidence": "likely"
     },
     "hong_001.png": {
       "original_filename": "image_01261.png",
@@ -11861,108 +11790,6 @@
       "gbif_usage_key": 8395064,
       "previous_filename": "image 78.png",
       "identification_confidence": "source_category"
-    },
-    "hong_da_tim_001.png": {
-      "original_filename": "replacement_ce049a3_0254.png",
-      "source_group": "replacement",
-      "source_pixel_sha256": "6156e75390ef6ada9658357f1c8fd889db565253947206ca97e8467cab6833b7",
-      "label": 1019,
-      "label_name": "Hồng đá tím",
-      "taxon": "Cistus crispus",
-      "label_provenance": "visual_review",
-      "confidence": "likely",
-      "label_note": "Năm cánh nhăn như giấy, nhị vàng.",
-      "model_suggestions": {
-        "bioclip2": [
-          "Cistus crispus",
-          "Cistus osbaeckifolius",
-          "Cistus ocreatus"
-        ],
-        "plantnet": [
-          "Cistus crispus"
-        ]
-      },
-      "gbif_usage_key": 3595767,
-      "previous_filename": "image 254.png",
-      "identification_confidence": "likely"
-    },
-    "hong_da_tim_002.png": {
-      "original_filename": "image_67294.png",
-      "source_group": "secondary",
-      "source_pixel_sha256": "c236965300650e996735f9dd8cd5e224e316b4f32ee617679bea3f488d74d96f",
-      "label": 1021,
-      "label_name": "Hồng đá tím",
-      "taxon": "Cistus sp.",
-      "label_provenance": "visual_review",
-      "confidence": "uncertain",
-      "label_note": "Cánh nhăn, nhị vàng, lá có lông.",
-      "model_suggestions": {
-        "bioclip2": [
-          "Cistus creticus",
-          "Cistus tauricus",
-          "Cistus heterophyllus"
-        ],
-        "plantnet": [
-          "Cytinus ruber"
-        ]
-      },
-      "gbif_usage_key": 2874026,
-      "visual_group": "Tím",
-      "visual_rank": 51,
-      "previous_filename": "image 949.png",
-      "identification_confidence": "uncertain"
-    },
-    "hong_da_trang_001.png": {
-      "original_filename": "image_92647.png",
-      "source_group": "secondary",
-      "source_pixel_sha256": "85da889504dde78cfdc26760ef0683bf7c1496fd536ce9a62219b9f8ebbf5b36",
-      "label": 1020,
-      "label_name": "Hồng đá trắng",
-      "taxon": "Cistus salviifolius",
-      "label_provenance": "visual_review",
-      "confidence": "uncertain",
-      "label_note": "Năm cánh trắng nhăn, tâm vàng.",
-      "model_suggestions": {
-        "bioclip2": [
-          "Cistus salviifolius",
-          "Cistus grancanariae",
-          "Cistus obtusifolius"
-        ],
-        "plantnet": [
-          "Cistus inflatus",
-          "Cistus salviifolius"
-        ]
-      },
-      "gbif_usage_key": 2874027,
-      "visual_group": "Trắng và kem",
-      "visual_rank": 14,
-      "previous_filename": "image 672.png",
-      "identification_confidence": "uncertain"
-    },
-    "hong_da_vang_001.png": {
-      "original_filename": "replacement_ce049a3_0128.png",
-      "source_group": "replacement",
-      "source_pixel_sha256": "2409ab2683be8e759db103108175444ec9fc5db74f11e40747e066d1ef8338ec",
-      "label": 1046,
-      "label_name": "Hồng đá vàng",
-      "taxon": "Helianthemum nummularium",
-      "label_provenance": "visual_review",
-      "confidence": "uncertain",
-      "label_note": "Cánh tròn nhăn, nhiều nhị vàng.",
-      "model_suggestions": {
-        "bioclip2": [
-          "Helianthemum nummularium",
-          "Helianthemum vulgare",
-          "Helianthemum croceum"
-        ],
-        "plantnet": [
-          "Tuberaria lignosa",
-          "Helianthemum nummularium"
-        ]
-      },
-      "gbif_usage_key": 8890062,
-      "previous_filename": "image 128.png",
-      "identification_confidence": "uncertain"
     },
     "hong_giang_sinh_lai_001.png": {
       "original_filename": "image_04574.png",
@@ -12303,32 +12130,6 @@
       "label_note": "Khớp ảnh Oxford và mã tra trực tiếp từ imagelabels.mat.",
       "previous_filename": "image 466.png",
       "identification_confidence": "source_category"
-    },
-    "hong_giang_sinh_trang_001.png": {
-      "original_filename": "image_80915.png",
-      "source_group": "secondary",
-      "source_pixel_sha256": "94b0a32cdcae627b2694153ab982857777ac7561b09608c9733a84aa5c1bfc0e",
-      "label": 1048,
-      "label_name": "Hồng Giáng sinh trắng",
-      "taxon": "Helleborus sp.",
-      "label_provenance": "visual_review",
-      "confidence": "uncertain",
-      "label_note": "Bao hoa năm phiến, nhị và lá noãn rõ.",
-      "model_suggestions": {
-        "bioclip2": [
-          "Helleborus ericsmithii",
-          "Helleborus hybridus",
-          "Helleborus thibetanus"
-        ],
-        "plantnet": [
-          "Helleborus viridis",
-          "Helleborus orientalis"
-        ]
-      },
-      "visual_group": "Trắng và kem",
-      "visual_rank": 2,
-      "previous_filename": "image 214.png",
-      "identification_confidence": "uncertain"
     },
     "hong_mon_001.png": {
       "original_filename": "image_02047.png",
@@ -12707,107 +12508,6 @@
       "gbif_usage_key": 2872218,
       "previous_filename": "image 154.png",
       "identification_confidence": "source_category"
-    },
-    "hue_mariposa_001.png": {
-      "original_filename": "replacement_ce049a3_0295.png",
-      "source_group": "replacement",
-      "source_pixel_sha256": "b6e11fb7eec622ee058c89b5f263ed273066800fdaf4f01c598d0452190ffed7",
-      "label": 1011,
-      "label_name": "Huệ mariposa",
-      "taxon": "Calochortus splendens",
-      "label_provenance": "visual_review",
-      "confidence": "uncertain",
-      "label_note": "Ba cánh rộng màu hoa cà, nhị sẫm.",
-      "model_suggestions": {
-        "bioclip2": [
-          "Calochortus splendens",
-          "Calochortus palmeri",
-          "Clarkia cylindrica"
-        ],
-        "plantnet": [
-          "Ipomoea sagittata",
-          "Papaver lecoqii"
-        ]
-      },
-      "gbif_usage_key": 2750882,
-      "previous_filename": "image 295.png",
-      "identification_confidence": "uncertain"
-    },
-    "hue_mariposa_002.png": {
-      "original_filename": "replacement_ce049a3_0581.png",
-      "source_group": "replacement",
-      "source_pixel_sha256": "4b072a4c75d9ea84dc7c1d1f900c0007af0fc91b1fbe29d99d46ab10b34eeff1",
-      "label": 1011,
-      "label_name": "Huệ mariposa",
-      "taxon": "Calochortus splendens",
-      "label_provenance": "visual_review",
-      "confidence": "uncertain",
-      "label_note": "Ba cánh tím dạng chén, nhị đen.",
-      "model_suggestions": {
-        "bioclip2": [
-          "Calochortus splendens",
-          "Calochortus palmeri",
-          "Clarkia imbricata"
-        ],
-        "plantnet": [
-          "Eudianthe coeli-rosa",
-          "Papaver somniferum"
-        ]
-      },
-      "gbif_usage_key": 2750882,
-      "previous_filename": "image 581.png",
-      "identification_confidence": "uncertain"
-    },
-    "hue_mua_hong_001.png": {
-      "original_filename": "replacement_ce049a3_0263.png",
-      "source_group": "replacement",
-      "source_pixel_sha256": "1bd7b053ed6f2b0dd87191eefbafac67dd771964e0fc2214c89d1f2c58cd0ce6",
-      "label": 1116,
-      "label_name": "Huệ mưa hồng",
-      "taxon": "Zephyranthes sp.",
-      "label_provenance": "visual_review",
-      "confidence": "uncertain",
-      "label_note": "Sáu phiến hồng, họng xanh và vòi nhụy dài. Chưa đủ căn cứ tách Z. rosea khỏi các loài huệ mưa hồng khác.",
-      "model_suggestions": {
-        "bioclip2": [
-          "Zephyranthes moctezumae",
-          "Zephyranthes miradorensis",
-          "Zephyranthes rosea"
-        ],
-        "plantnet": [
-          "Romulea rosea",
-          "Colchicum cupanii"
-        ]
-      },
-      "previous_filename": "image 263.png",
-      "identification_confidence": "uncertain"
-    },
-    "hue_mua_trang_001.png": {
-      "original_filename": "image_69382.png",
-      "source_group": "secondary",
-      "source_pixel_sha256": "0242761032d685845acff79a8f2f33114256841117b60b65d2faecccd49647e3",
-      "label": 1115,
-      "label_name": "Huệ mưa trắng",
-      "taxon": "Zephyranthes candida",
-      "label_provenance": "visual_review",
-      "confidence": "likely",
-      "label_note": "Sáu phiến trắng, nhị vàng cam.",
-      "model_suggestions": {
-        "bioclip2": [
-          "Zephyranthes candida",
-          "Tristagma bivalve",
-          "Tristagma berteroi"
-        ],
-        "plantnet": [
-          "Ornithogalum baeticum",
-          "Tulipa clusiana"
-        ]
-      },
-      "gbif_usage_key": 2859976,
-      "visual_group": "Trắng và kem",
-      "visual_rank": 15,
-      "previous_filename": "image 675.png",
-      "identification_confidence": "likely"
     },
     "huong_duong_001.png": {
       "original_filename": "image_05435.png",
@@ -13354,60 +13054,6 @@
       "match_correlation": 0.9987,
       "label_note": "Oxford ghi orange dahlia. Tia cam một vòng, đĩa vàng, lá bắc nhọn và lá rộng ráp ở nhóm này phù hợp hơn với Tithonia rotundifolia. Cần kiểm tra thêm cuống và lá.",
       "previous_filename": "image 524.png",
-      "identification_confidence": "uncertain"
-    },
-    "huyet_can_001.png": {
-      "original_filename": "image_45376.png",
-      "source_group": "secondary",
-      "source_pixel_sha256": "e8ab8a572fa612c3e56654cd6e54e7fe4c2106b1e779bfdec7298504d3c67ba3",
-      "label": 1091,
-      "label_name": "Huyết căn",
-      "taxon": "Sanguinaria canadensis",
-      "label_provenance": "visual_review",
-      "confidence": "uncertain",
-      "label_note": "Phiến trắng hẹp nhiều lớp, nhị vàng.",
-      "model_suggestions": {
-        "bioclip2": [
-          "Sanguinaria canadensis",
-          "Anemone caroliniana",
-          "Anemone isopyroides"
-        ],
-        "plantnet": [
-          "Dichodon cerastoides",
-          "Crocus nevadensis"
-        ]
-      },
-      "gbif_usage_key": 5334192,
-      "visual_group": "Trắng và kem",
-      "visual_rank": 8,
-      "previous_filename": "image 645.png",
-      "identification_confidence": "uncertain"
-    },
-    "huyet_can_002.png": {
-      "original_filename": "image_39671.png",
-      "source_group": "secondary",
-      "source_pixel_sha256": "e03a7ccafbfd331d61c32f17d114a4aa880dc8eaec5440a343d4197c67b27f60",
-      "label": 1091,
-      "label_name": "Huyết căn",
-      "taxon": "Sanguinaria canadensis",
-      "label_provenance": "visual_review",
-      "confidence": "uncertain",
-      "label_note": "Tám phiến trắng, nhị vàng dài.",
-      "model_suggestions": {
-        "bioclip2": [
-          "Sanguinaria canadensis",
-          "Jeffersonia diphylla",
-          "Galax urceolata"
-        ],
-        "plantnet": [
-          "Ornithogalum broteroi",
-          "Colchicum alpinum"
-        ]
-      },
-      "gbif_usage_key": 5334192,
-      "visual_group": "Trắng và kem",
-      "visual_rank": 9,
-      "previous_filename": "image 649.png",
       "identification_confidence": "uncertain"
     },
     "khoan_dong_001.png": {
@@ -14022,32 +13668,187 @@
       "previous_filename": "image 515.png",
       "identification_confidence": "source_category"
     },
-    "lanh_vang_001.png": {
-      "original_filename": "image_49271.png",
-      "source_group": "secondary",
-      "source_pixel_sha256": "0b3cc596bb377f3d9d7af4d6399868a9772793db47a3732cc8f1a033157b00a6",
-      "label": 1059,
-      "label_name": "Lanh vàng",
-      "taxon": "Linum sp.",
+    "lan_hue_004.png": {
+      "original_filename": "replacement_lan_1076.png",
+      "source_group": "replacement",
+      "source_pixel_sha256": "2093210df6c678d42897d688105466e86cb257c1dc7ed51b32679856f266f4a3",
+      "label": 1131,
+      "label_name": "Lan huệ",
+      "taxon": "Hippeastrum",
       "label_provenance": "visual_review",
-      "confidence": "uncertain",
-      "label_note": "Năm cánh vàng mỏng có sọc.",
-      "model_suggestions": {
-        "bioclip2": [
-          "Linum basarabicum",
-          "Linum tauricum",
-          "Linum thracicum"
-        ],
-        "plantnet": [
-          "Linum campanulatum",
-          "Linum nodiflorum"
-        ]
-      },
-      "gbif_usage_key": 2873855,
-      "visual_group": "Vàng",
-      "visual_rank": 26,
-      "previous_filename": "image 822.png",
-      "identification_confidence": "uncertain"
+      "confidence": "likely",
+      "label_note": "Ảnh thay thế từ Flower_13_anh_lan_hue_CBIR_384x384.zip (image 1076.png). Hoa lan huệ (Hippeastrum) 6 cánh lớn xếp sao đối xứng, họng sâu và nhị dài.",
+      "previous_filename": "image 132.png",
+      "identification_confidence": "likely",
+      "gbif_usage_key": 2854235
+    },
+    "lan_hue_005.png": {
+      "original_filename": "replacement_lan_1077.png",
+      "source_group": "replacement",
+      "source_pixel_sha256": "86dbe9e4a36b94f828d026fd98dee56644994d04553ec40d3a8a7e2f72a954ad",
+      "label": 1131,
+      "label_name": "Lan huệ",
+      "taxon": "Hippeastrum",
+      "label_provenance": "visual_review",
+      "confidence": "likely",
+      "label_note": "Ảnh thay thế từ Flower_13_anh_lan_hue_CBIR_384x384.zip (image 1077.png). Hoa lan huệ (Hippeastrum) 6 cánh lớn xếp sao đối xứng, họng sâu và nhị dài.",
+      "previous_filename": "image 971.png",
+      "identification_confidence": "likely",
+      "gbif_usage_key": 2854235
+    },
+    "lan_hue_006.png": {
+      "original_filename": "replacement_lan_1078.png",
+      "source_group": "replacement",
+      "source_pixel_sha256": "119c96f4f18bd74a67766bb4775b022eaed04f2a058a5e5db529ba2b1dd4d2dd",
+      "label": 1131,
+      "label_name": "Lan huệ",
+      "taxon": "Hippeastrum",
+      "label_provenance": "visual_review",
+      "confidence": "likely",
+      "label_note": "Ảnh thay thế từ Flower_13_anh_lan_hue_CBIR_384x384.zip (image 1078.png). Hoa lan huệ (Hippeastrum) 6 cánh lớn xếp sao đối xứng, họng sâu và nhị dài.",
+      "previous_filename": "image 246.png",
+      "identification_confidence": "likely",
+      "gbif_usage_key": 2854235
+    },
+    "lan_hue_007.png": {
+      "original_filename": "replacement_lan_1079.png",
+      "source_group": "replacement",
+      "source_pixel_sha256": "bcbce9918dd3afe9a4267ce84ef562e8fbb1f1334b85d51b3debc3f8d1089f8f",
+      "label": 1131,
+      "label_name": "Lan huệ",
+      "taxon": "Hippeastrum",
+      "label_provenance": "visual_review",
+      "confidence": "likely",
+      "label_note": "Ảnh thay thế từ Flower_13_anh_lan_hue_CBIR_384x384.zip (image 1079.png). Hoa lan huệ (Hippeastrum) 6 cánh lớn xếp sao đối xứng, họng sâu và nhị dài.",
+      "previous_filename": "image 827.png",
+      "identification_confidence": "likely",
+      "gbif_usage_key": 2854235
+    },
+    "lan_hue_008.png": {
+      "original_filename": "replacement_lan_1080.png",
+      "source_group": "replacement",
+      "source_pixel_sha256": "475da7707a58545831b5f01b7c8bed4b2c9d63fddcfce0506e7a35ab4936ab93",
+      "label": 1131,
+      "label_name": "Lan huệ",
+      "taxon": "Hippeastrum",
+      "label_provenance": "visual_review",
+      "confidence": "likely",
+      "label_note": "Ảnh thay thế từ Flower_13_anh_lan_hue_CBIR_384x384.zip (image 1080.png). Hoa lan huệ (Hippeastrum) 6 cánh lớn xếp sao đối xứng, họng sâu và nhị dài.",
+      "previous_filename": "image 992.png",
+      "identification_confidence": "likely",
+      "gbif_usage_key": 2854235
+    },
+    "lan_hue_009.png": {
+      "original_filename": "replacement_lan_1081.png",
+      "source_group": "replacement",
+      "source_pixel_sha256": "26ba41badcac7cbe176957441a275a310784383931260de7c74c89e48c7e1778",
+      "label": 1131,
+      "label_name": "Lan huệ",
+      "taxon": "Hippeastrum",
+      "label_provenance": "visual_review",
+      "confidence": "likely",
+      "label_note": "Ảnh thay thế từ Flower_13_anh_lan_hue_CBIR_384x384.zip (image 1081.png). Hoa lan huệ (Hippeastrum) 6 cánh lớn xếp sao đối xứng, họng sâu và nhị dài.",
+      "previous_filename": "image 726.png",
+      "identification_confidence": "likely",
+      "gbif_usage_key": 2854235
+    },
+    "lan_hue_010.png": {
+      "original_filename": "replacement_lan_1082.png",
+      "source_group": "replacement",
+      "source_pixel_sha256": "a00fee995b5707cab64f93e6120ec4f586e7d037936c5e19d1954e42d5ccb098",
+      "label": 1131,
+      "label_name": "Lan huệ",
+      "taxon": "Hippeastrum",
+      "label_provenance": "visual_review",
+      "confidence": "likely",
+      "label_note": "Ảnh thay thế từ Flower_13_anh_lan_hue_CBIR_384x384.zip (image 1082.png). Hoa lan huệ (Hippeastrum) 6 cánh lớn xếp sao đối xứng, họng sâu và nhị dài.",
+      "previous_filename": "image 993.png",
+      "identification_confidence": "likely",
+      "gbif_usage_key": 2854235
+    },
+    "lan_hue_011.png": {
+      "original_filename": "replacement_lan_1083.png",
+      "source_group": "replacement",
+      "source_pixel_sha256": "641f3e9c6fa077424e8cb89e2cb5b5828e88a5eec411c163ffc77c8da55c51e1",
+      "label": 1131,
+      "label_name": "Lan huệ",
+      "taxon": "Hippeastrum",
+      "label_provenance": "visual_review",
+      "confidence": "likely",
+      "label_note": "Ảnh thay thế từ Flower_13_anh_lan_hue_CBIR_384x384.zip (image 1083.png). Hoa lan huệ (Hippeastrum) 6 cánh lớn xếp sao đối xứng, họng sâu và nhị dài.",
+      "previous_filename": "image 6.png",
+      "identification_confidence": "likely",
+      "gbif_usage_key": 2854235
+    },
+    "lan_hue_012.png": {
+      "original_filename": "replacement_lan_1084.png",
+      "source_group": "replacement",
+      "source_pixel_sha256": "9164521ab85938589529022f01b2a01cd63c069824ec8baa7f83ceb11ef302e2",
+      "label": 1131,
+      "label_name": "Lan huệ",
+      "taxon": "Hippeastrum",
+      "label_provenance": "visual_review",
+      "confidence": "likely",
+      "label_note": "Ảnh thay thế từ Flower_13_anh_lan_hue_CBIR_384x384.zip (image 1084.png). Hoa lan huệ (Hippeastrum) 6 cánh lớn xếp sao đối xứng, họng sâu và nhị dài.",
+      "previous_filename": "image 755.png",
+      "identification_confidence": "likely",
+      "gbif_usage_key": 2854235
+    },
+    "lan_hue_013.png": {
+      "original_filename": "replacement_lan_1085.png",
+      "source_group": "replacement",
+      "source_pixel_sha256": "62f7fb086c06988c29857326e31bcce8051fb21a4627934f80efea7578808019",
+      "label": 1131,
+      "label_name": "Lan huệ",
+      "taxon": "Hippeastrum",
+      "label_provenance": "visual_review",
+      "confidence": "likely",
+      "label_note": "Ảnh thay thế từ Flower_13_anh_lan_hue_CBIR_384x384.zip (image 1085.png). Hoa lan huệ (Hippeastrum) 6 cánh lớn xếp sao đối xứng, họng sâu và nhị dài.",
+      "previous_filename": "image 298.png",
+      "identification_confidence": "likely",
+      "gbif_usage_key": 2854235
+    },
+    "lan_hue_014.png": {
+      "original_filename": "replacement_lan_1086.png",
+      "source_group": "replacement",
+      "source_pixel_sha256": "15563b40c3060dd030530424e0ea41b89c91a25c21eb2319bc3adb8edaf89e2a",
+      "label": 1131,
+      "label_name": "Lan huệ",
+      "taxon": "Hippeastrum",
+      "label_provenance": "visual_review",
+      "confidence": "likely",
+      "label_note": "Ảnh thay thế từ Flower_13_anh_lan_hue_CBIR_384x384.zip (image 1086.png). Hoa lan huệ (Hippeastrum) 6 cánh lớn xếp sao đối xứng, họng sâu và nhị dài.",
+      "previous_filename": "image 320.png",
+      "identification_confidence": "likely",
+      "gbif_usage_key": 2854235
+    },
+    "lan_hue_015.png": {
+      "original_filename": "replacement_lan_1087.png",
+      "source_group": "replacement",
+      "source_pixel_sha256": "de137cd80e01922c72bc01f017b9571e62e00e431c94bef63fb987cbef7962b0",
+      "label": 1131,
+      "label_name": "Lan huệ",
+      "taxon": "Hippeastrum",
+      "label_provenance": "visual_review",
+      "confidence": "likely",
+      "label_note": "Ảnh thay thế từ Flower_13_anh_lan_hue_CBIR_384x384.zip (image 1087.png). Hoa lan huệ (Hippeastrum) 6 cánh lớn xếp sao đối xứng, họng sâu và nhị dài.",
+      "previous_filename": "image 661.png",
+      "identification_confidence": "likely",
+      "gbif_usage_key": 2854235
+    },
+    "lan_hue_016.png": {
+      "original_filename": "replacement_lan_1088.png",
+      "source_group": "replacement",
+      "source_pixel_sha256": "0dc6f191b47ed63fc6bc6bba7dbac9d4fca1f5c33b70b078bdd9d1bfb4a4c75c",
+      "label": 1131,
+      "label_name": "Lan huệ",
+      "taxon": "Hippeastrum",
+      "label_provenance": "visual_review",
+      "confidence": "likely",
+      "label_note": "Ảnh thay thế từ Flower_13_anh_lan_hue_CBIR_384x384.zip (image 1088.png). Hoa lan huệ (Hippeastrum) 6 cánh lớn xếp sao đối xứng, họng sâu và nhị dài.",
+      "previous_filename": "image 284.png",
+      "identification_confidence": "likely",
+      "gbif_usage_key": 2854235
     },
     "lanh_xanh_001.png": {
       "original_filename": "image_57710.png",
@@ -14443,133 +14244,6 @@
       "previous_filename": "image 560.png",
       "identification_confidence": "source_category"
     },
-    "long_dom_tua_001.png": {
-      "original_filename": "replacement_ce049a3_0901.png",
-      "source_group": "replacement",
-      "source_pixel_sha256": "44407cfada54a3f49add5b2e4f64f4471c8bc3b74e377fa900c4df4762f4f846",
-      "label": 1041,
-      "label_name": "Long đởm tua",
-      "taxon": "Gentianopsis ciliata",
-      "label_provenance": "visual_review",
-      "confidence": "likely",
-      "label_note": "Bốn thùy lam, rìa mang tua dài.",
-      "model_suggestions": {
-        "bioclip2": [
-          "Gentianopsis ciliata",
-          "Gentianopsis barbellata",
-          "Gentianopsis virgata"
-        ],
-        "plantnet": [
-          "Gentianopsis ciliata",
-          "Dianthus broteri"
-        ]
-      },
-      "gbif_usage_key": 7270648,
-      "previous_filename": "image 901.png",
-      "identification_confidence": "likely"
-    },
-    "long_dom_xuan_001.png": {
-      "original_filename": "image_90352.png",
-      "source_group": "secondary",
-      "source_pixel_sha256": "7d55ea58bde8362c96d9ab885c801df12c638d9177895edcaf1ddcc5d796a7be",
-      "label": 1040,
-      "label_name": "Long đởm xuân",
-      "taxon": "Gentiana verna",
-      "label_provenance": "visual_review",
-      "confidence": "likely",
-      "label_note": "Năm thùy lam, nếp trắng giữa thùy.",
-      "model_suggestions": {
-        "bioclip2": [
-          "Gentiana verna",
-          "Gentiana uniflora",
-          "Gentiana orbicularis"
-        ],
-        "plantnet": [
-          "Gentiana pumila",
-          "Gentiana verna"
-        ]
-      },
-      "gbif_usage_key": 8232412,
-      "visual_group": "Xanh lam và tím xanh",
-      "visual_rank": 62,
-      "previous_filename": "image 987.png",
-      "identification_confidence": "likely"
-    },
-    "ly_peru_vang_001.png": {
-      "original_filename": "replacement_ce049a3_0957.png",
-      "source_group": "replacement",
-      "source_pixel_sha256": "db3ab8594a55aefd828aaa64cb9d5758c1518e543acb5f60ad134390454596e0",
-      "label": 1002,
-      "label_name": "Ly Peru vàng",
-      "taxon": "Alstroemeria sp.",
-      "label_provenance": "visual_review",
-      "confidence": "uncertain",
-      "label_note": "Phiến trong có vệt nâu dọc.",
-      "model_suggestions": {
-        "bioclip2": [
-          "Alstroemeria patagonica",
-          "Alstroemeria pseudospathulata",
-          "Alstroemeria chilensis"
-        ],
-        "plantnet": [
-          "Hypericum coris",
-          "Lilium bulbiferum"
-        ]
-      },
-      "gbif_usage_key": 2753642,
-      "previous_filename": "image 957.png",
-      "identification_confidence": "uncertain"
-    },
-    "lysimachia_hoa_lam_001.png": {
-      "original_filename": "replacement_ce049a3_0098.png",
-      "source_group": "replacement",
-      "source_pixel_sha256": "491b90530fda6bb91e89642111542c911748914c2d3788700b33329a7215a214",
-      "label": 1063,
-      "label_name": "Lysimachia hoa lam",
-      "taxon": "Lysimachia foemina",
-      "label_provenance": "visual_review",
-      "confidence": "likely",
-      "label_note": "Năm thùy lam, nhị vàng trên họng tím.",
-      "model_suggestions": {
-        "bioclip2": [
-          "Lysimachia loeflingii",
-          "Lysimachia foemina",
-          "Lysimachia monelli"
-        ],
-        "plantnet": [
-          "Lysimachia foemina",
-          "Lysimachia arvensis"
-        ]
-      },
-      "gbif_usage_key": 8368021,
-      "previous_filename": "image 98.png",
-      "identification_confidence": "likely"
-    },
-    "lysimachia_hoa_lam_002.png": {
-      "original_filename": "replacement_ce049a3_0365.png",
-      "source_group": "replacement",
-      "source_pixel_sha256": "0b2544299c799a79746bf5cb893229630c1cbaeb9254012edb1d4bd04a75872d",
-      "label": 1063,
-      "label_name": "Lysimachia hoa lam",
-      "taxon": "Lysimachia foemina",
-      "label_provenance": "visual_review",
-      "confidence": "likely",
-      "label_note": "Tràng lam, cụm nhị vàng và hồng.",
-      "model_suggestions": {
-        "bioclip2": [
-          "Lysimachia loeflingii",
-          "Lysimachia foemina",
-          "Lysimachia monelli"
-        ],
-        "plantnet": [
-          "Lysimachia foemina",
-          "Lysimachia arvensis"
-        ]
-      },
-      "gbif_usage_key": 8368021,
-      "previous_filename": "image 365.png",
-      "identification_confidence": "likely"
-    },
     "mao_luong_001.png": {
       "original_filename": "image_04683.png",
       "source_group": "numbered",
@@ -14930,189 +14604,6 @@
       "previous_filename": "image 489.png",
       "identification_confidence": "source_category"
     },
-    "mao_luong_bang_001.png": {
-      "original_filename": "replacement_ce049a3_0172.png",
-      "source_group": "replacement",
-      "source_pixel_sha256": "0571345639579a02a315715d0bc87e833a5fcd9c9cc5dd88e3e4ca60e85a2b36",
-      "label": 1084,
-      "label_name": "Mao lương băng",
-      "taxon": "Ranunculus glacialis",
-      "label_provenance": "visual_review",
-      "confidence": "uncertain",
-      "label_note": "Cánh trắng nhăn, tâm xanh nổi.",
-      "model_suggestions": {
-        "bioclip2": [
-          "Ranunculus glacialis",
-          "Ranunculus buchananii",
-          "Ranunculus acraeus"
-        ],
-        "plantnet": [
-          "Ranunculus glacialis",
-          "Callianthemum coriandrifolium"
-        ]
-      },
-      "gbif_usage_key": 3033461,
-      "previous_filename": "image 172.png",
-      "identification_confidence": "uncertain"
-    },
-    "mao_luong_trang_001.png": {
-      "original_filename": "image_21515.png",
-      "source_group": "secondary",
-      "source_pixel_sha256": "16477ee749ee958124bb38c5fca3d3af3a9e221d1f4c4f9f510a72d5f34af0cd",
-      "label": 1085,
-      "label_name": "Mao lương trắng",
-      "taxon": "Ranunculus sp.",
-      "label_provenance": "visual_review",
-      "confidence": "uncertain",
-      "label_note": "Năm cánh trắng, nhị bao tâm xanh.",
-      "model_suggestions": {
-        "bioclip2": [
-          "Ranunculus ashibetsuensis",
-          "Ranunculus schmalhausenii",
-          "Baldellia repens"
-        ],
-        "plantnet": [
-          "Ranunculus amplexicaulis",
-          "Ranunculus seguieri"
-        ]
-      },
-      "gbif_usage_key": 3033294,
-      "visual_group": "Trắng và kem",
-      "visual_rank": 3,
-      "previous_filename": "image 221.png",
-      "identification_confidence": "uncertain"
-    },
-    "mat_biec_001.png": {
-      "original_filename": "image_97134.png",
-      "source_group": "secondary",
-      "source_pixel_sha256": "3fed61d2b747e5ec98b41739dfc92dd0a771227ea0e5a7b165f205d65e3b476b",
-      "label": 1068,
-      "label_name": "Mắt biếc",
-      "taxon": "Nemophila menziesii",
-      "label_provenance": "visual_review",
-      "confidence": "likely",
-      "label_note": "Tràng lam, họng trắng chấm đen.",
-      "model_suggestions": {
-        "bioclip2": [
-          "Nemophila menziesii",
-          "Nemophila pedunculata",
-          "Nemophila hoplandensis"
-        ],
-        "plantnet": [
-          "Lathyrus sativus",
-          "Linum usitatissimum"
-        ]
-      },
-      "gbif_usage_key": 2928026,
-      "visual_group": "Xanh lam và tím xanh",
-      "visual_rank": 57,
-      "previous_filename": "image 972.png",
-      "identification_confidence": "likely"
-    },
-    "mau_don_than_thao_001.png": {
-      "original_filename": "image_18779.png",
-      "source_group": "secondary",
-      "source_pixel_sha256": "9547eed78f4403ced01ced0a0777f43df8ae178cc21d319dcb0ec5c33a601e46",
-      "label": 1072,
-      "label_name": "Mẫu đơn thân thảo",
-      "taxon": "Paeonia lactiflora",
-      "label_provenance": "visual_review",
-      "confidence": "uncertain",
-      "label_note": "Cánh hồng xếp lớp, nhị vàng.",
-      "model_suggestions": {
-        "bioclip2": [
-          "Paeonia lactiflora",
-          "Paeonia obovata",
-          "Paeonia ostii"
-        ],
-        "plantnet": [
-          "Paeonia corsica",
-          "Paeonia coriacea"
-        ]
-      },
-      "gbif_usage_key": 3083486,
-      "visual_group": "Hồng",
-      "visual_rank": 46,
-      "previous_filename": "image 938.png",
-      "identification_confidence": "uncertain"
-    },
-    "mau_don_than_thao_002.png": {
-      "original_filename": "image_11127.png",
-      "source_group": "secondary",
-      "source_pixel_sha256": "c55300d6949d37fe9c705e5f7b56d78c0871ec813b8e33a6b0b5ddb2a227d584",
-      "label": 1072,
-      "label_name": "Mẫu đơn thân thảo",
-      "taxon": "Paeonia lactiflora",
-      "label_provenance": "visual_review",
-      "confidence": "uncertain",
-      "label_note": "Cánh kép lớn, tâm còn lộ nhị.",
-      "model_suggestions": {
-        "bioclip2": [
-          "Paeonia lactiflora",
-          "Paeonia obovata",
-          "Paeonia officinalis"
-        ],
-        "plantnet": [
-          "Paeonia officinalis",
-          "Paeonia mascula"
-        ]
-      },
-      "gbif_usage_key": 3083486,
-      "visual_group": "Hồng",
-      "visual_rank": 47,
-      "previous_filename": "image 939.png",
-      "identification_confidence": "uncertain"
-    },
-    "mo_hac_001.png": {
-      "original_filename": "replacement_ce049a3_0004.png",
-      "source_group": "replacement",
-      "source_pixel_sha256": "e10df8ae007fe73fae20f800294e36d0171a50b85f54d348b8e291b4348187cb",
-      "label": 1033,
-      "label_name": "Mỏ hạc",
-      "taxon": "Erodium sp.",
-      "label_provenance": "visual_review",
-      "confidence": "uncertain",
-      "label_note": "Gân lưới đậm trên năm cánh hồng.",
-      "model_suggestions": {
-        "bioclip2": [
-          "Erodium ruthenicum",
-          "Geranium viscosissimum",
-          "Geranium caespitosum"
-        ],
-        "plantnet": [
-          "Erodium manescavi",
-          "Erodium glandulosum"
-        ]
-      },
-      "gbif_usage_key": 2891616,
-      "previous_filename": "image 4.png",
-      "identification_confidence": "uncertain"
-    },
-    "mo_hac_trang_001.png": {
-      "original_filename": "replacement_ce049a3_0259.png",
-      "source_group": "replacement",
-      "source_pixel_sha256": "d733893d8c3b1f830651a99dc221973ea6222de14aef6f5a6dcdf4ac1894016a",
-      "label": 1032,
-      "label_name": "Mỏ hạc trắng",
-      "taxon": "Erodium reichardii",
-      "label_provenance": "visual_review",
-      "confidence": "likely",
-      "label_note": "Gân tím trên cánh trắng tròn.",
-      "model_suggestions": {
-        "bioclip2": [
-          "Erodium reichardii",
-          "Erodium saxatile",
-          "Geranium humboldtii"
-        ],
-        "plantnet": [
-          "Erodium reichardii",
-          "Erodium corsicum"
-        ]
-      },
-      "gbif_usage_key": 4934109,
-      "previous_filename": "image 259.png",
-      "identification_confidence": "likely"
-    },
     "mo_seu_001.png": {
       "original_filename": "replacement_ce049a3_0360.png",
       "source_group": "replacement",
@@ -15252,158 +14743,6 @@
       "gbif_usage_key": 2888195,
       "previous_filename": "image 608.png",
       "identification_confidence": "source_category"
-    },
-    "mua_hong_001.png": {
-      "original_filename": "replacement_ce049a3_0813.png",
-      "source_group": "replacement",
-      "source_pixel_sha256": "727d086baf9806725f55c3df23ec54a9728d32fa785e76588bb949d662ea67b0",
-      "label": 1086,
-      "label_name": "Mua hồng",
-      "taxon": "Rhexia sp.",
-      "label_provenance": "visual_review",
-      "confidence": "uncertain",
-      "label_note": "Bốn cánh hồng, bao phấn dài cong.",
-      "model_suggestions": {
-        "bioclip2": [
-          "Rhexia virginica",
-          "Osbeckia octandra",
-          "Rhexia mariana"
-        ],
-        "plantnet": [
-          "Zygophyllum creticum",
-          "Tuberaria globulariifolia"
-        ]
-      },
-      "gbif_usage_key": 7793133,
-      "previous_filename": "image 813.png",
-      "identification_confidence": "uncertain"
-    },
-    "muoi_gio_001.png": {
-      "original_filename": "replacement_ce049a3_0133.png",
-      "source_group": "replacement",
-      "source_pixel_sha256": "a856302695753d55f932adee46e1117efb210613609507ea825548ca3b9e6ed5",
-      "label": 1078,
-      "label_name": "Mười giờ",
-      "taxon": "Portulaca grandiflora",
-      "label_provenance": "visual_review",
-      "confidence": "uncertain",
-      "label_note": "Cánh đỏ cam xòe, tâm nhiều nhị.",
-      "model_suggestions": {
-        "bioclip2": [
-          "Papaver cyprium",
-          "Portulaca grandiflora",
-          "Papaver paphium"
-        ],
-        "plantnet": [
-          "Portulaca oleracea",
-          "Tritonia crocata"
-        ]
-      },
-      "gbif_usage_key": 3084700,
-      "previous_filename": "image 133.png",
-      "identification_confidence": "uncertain"
-    },
-    "muoi_gio_002.png": {
-      "original_filename": "image_26394.png",
-      "source_group": "secondary",
-      "source_pixel_sha256": "37f6f7ed6321f2b6ad18f69ecf75754025e87be39205aede36d41296d3dfbfe2",
-      "label": 1078,
-      "label_name": "Mười giờ",
-      "taxon": "Portulaca grandiflora",
-      "label_provenance": "visual_review",
-      "confidence": "likely",
-      "label_note": "Cánh hồng kép, nhiều nhị vàng.",
-      "model_suggestions": {
-        "bioclip2": [
-          "Portulaca grandiflora",
-          "Portulaca gilliesii",
-          "Portulaca perennis"
-        ],
-        "plantnet": [
-          "Portulaca oleracea",
-          "Rosa gallica"
-        ]
-      },
-      "gbif_usage_key": 3084700,
-      "visual_group": "Hồng",
-      "visual_rank": 40,
-      "previous_filename": "image 915.png",
-      "identification_confidence": "likely"
-    },
-    "muong_bien_on_doi_001.png": {
-      "original_filename": "replacement_ce049a3_0307.png",
-      "source_group": "replacement",
-      "source_pixel_sha256": "12214d4bc1b195800ffc3d3d11d234040dd6a2ed1017a92fc272b3caecc059d2",
-      "label": 1013,
-      "label_name": "Muống biển ôn đới",
-      "taxon": "Calystegia soldanella",
-      "label_provenance": "visual_review",
-      "confidence": "likely",
-      "label_note": "Tràng phễu hồng với năm dải trắng.",
-      "model_suggestions": {
-        "bioclip2": [
-          "Calystegia soldanella",
-          "Calystegia purpurata",
-          "Ipomoea eggersiana"
-        ],
-        "plantnet": [
-          "Calystegia soldanella",
-          "Ipomoea imperati"
-        ]
-      },
-      "gbif_usage_key": 7646357,
-      "previous_filename": "image 307.png",
-      "identification_confidence": "likely"
-    },
-    "ngoc_but_001.png": {
-      "original_filename": "image_08564.png",
-      "source_group": "numbered",
-      "source_pixel_sha256": "1b612a0fac84b87697d011f81c05ba221cd52b56d20ab27c1288d1b31190ac82",
-      "label": 1103,
-      "label_name": "Ngọc bút",
-      "taxon": "Tabernaemontana divaricata",
-      "label_provenance": "visual_review",
-      "confidence": "uncertain",
-      "label_note": "Năm thùy trắng xoắn kiểu chong chóng.",
-      "model_suggestions": {
-        "bioclip2": [
-          "Tabernaemontana divaricata",
-          "Mandevilla sanderi",
-          "Cerbera manghas"
-        ],
-        "plantnet": [
-          "Jasminum officinale",
-          "Myoporum insulare"
-        ]
-      },
-      "gbif_usage_key": 3169625,
-      "previous_filename": "image 1000.png",
-      "identification_confidence": "uncertain"
-    },
-    "ngu_diep_hong_001.png": {
-      "original_filename": "replacement_ce049a3_0306.png",
-      "source_group": "replacement",
-      "source_pixel_sha256": "5a7e01c528039ca62d298b1bf893f0a12c89efbf78d32b83ac32f3a176601fc1",
-      "label": 1079,
-      "label_name": "Ngũ diệp hồng",
-      "taxon": "Potentilla nepalensis",
-      "label_provenance": "visual_review",
-      "confidence": "uncertain",
-      "label_note": "Cánh hồng, mắt đỏ với nhị vòng.",
-      "model_suggestions": {
-        "bioclip2": [
-          "Potentilla nepalensis",
-          "Comagaria rosea",
-          "Fragaria bucharica"
-        ],
-        "plantnet": [
-          "Modiola caroliniana",
-          "Rosa serafinii"
-        ]
-      },
-      "gbif_usage_key": 5367214,
-      "previous_filename": "image 306.png",
-      "identification_confidence": "uncertain"
     },
     "ngu_diep_vang_001.png": {
       "original_filename": "replacement_ce049a3_0283.png",
@@ -15959,138 +15298,6 @@
       "previous_filename": "image 418.png",
       "identification_confidence": "source_category"
     },
-    "phacelia_lam_001.png": {
-      "original_filename": "image_71962.png",
-      "source_group": "secondary",
-      "source_pixel_sha256": "e01c88d367a344816eacf9226380907e4e50f241cdf1c4661d10bef480c97315",
-      "label": 1076,
-      "label_name": "Phacelia lam",
-      "taxon": "Phacelia sp.",
-      "label_provenance": "visual_review",
-      "confidence": "uncertain",
-      "label_note": "Tràng lam tròn, nhị dài màu kem.",
-      "model_suggestions": {
-        "bioclip2": [
-          "Phacelia nashiana",
-          "Delphinium staminosum",
-          "Primula wollastonii"
-        ],
-        "plantnet": [
-          "Omphalodes nitida",
-          "Anchusa azurea"
-        ]
-      },
-      "gbif_usage_key": 8988077,
-      "visual_group": "Xanh lam và tím xanh",
-      "visual_rank": 63,
-      "previous_filename": "image 989.png",
-      "identification_confidence": "uncertain"
-    },
-    "phacelia_lam_002.png": {
-      "original_filename": "image_36248.png",
-      "source_group": "secondary",
-      "source_pixel_sha256": "0facee7bd1e959559fb574d3eb071d430c45b0c9ae68e89ca379b8763a241126",
-      "label": 1076,
-      "label_name": "Phacelia lam",
-      "taxon": "Phacelia sp.",
-      "label_provenance": "visual_review",
-      "confidence": "uncertain",
-      "label_note": "Thùy lam đậm, bao phấn trắng.",
-      "model_suggestions": {
-        "bioclip2": [
-          "Phacelia nashiana",
-          "Phacelia campanularia",
-          "Nolana elegans"
-        ],
-        "plantnet": [
-          "Anchusa azurea",
-          "Omphalodes nitida"
-        ]
-      },
-      "gbif_usage_key": 8988077,
-      "visual_group": "Xanh lam và tím xanh",
-      "visual_rank": 64,
-      "previous_filename": "image 991.png",
-      "identification_confidence": "uncertain"
-    },
-    "phlox_hong_001.png": {
-      "original_filename": "image_84712.png",
-      "source_group": "secondary",
-      "source_pixel_sha256": "a008a91061e66f67ff42f1a6482069df04772e1aad611c6054769af4670d9d47",
-      "label": 1077,
-      "label_name": "Phlox hồng",
-      "taxon": "Phlox sp.",
-      "label_provenance": "visual_review",
-      "confidence": "uncertain",
-      "label_note": "Năm thùy có khía, mắt tím đậm.",
-      "model_suggestions": {
-        "bioclip2": [
-          "Silene ungeri",
-          "Phlox rosea",
-          "Primula pulchra"
-        ],
-        "plantnet": [
-          "Eudianthe coeli-rosa"
-        ]
-      },
-      "gbif_usage_key": 2927698,
-      "visual_group": "Hồng",
-      "visual_rank": 48,
-      "previous_filename": "image 941.png",
-      "identification_confidence": "uncertain"
-    },
-    "phuc_tho_do_001.png": {
-      "original_filename": "replacement_ce049a3_0096.png",
-      "source_group": "replacement",
-      "source_pixel_sha256": "523a9baef27523928ea51d3ae561dcfff02db7201a24950b7baa412fb90b4d39",
-      "label": 1001,
-      "label_name": "Phúc thọ đỏ",
-      "taxon": "Adonis aestivalis",
-      "label_provenance": "visual_review",
-      "confidence": "uncertain",
-      "label_note": "Cánh đỏ hẹp, chân cánh sẫm.",
-      "model_suggestions": {
-        "bioclip2": [
-          "Adonis palaestina",
-          "Adonis aestivalis",
-          "Adonis flammea"
-        ],
-        "plantnet": [
-          "Adonis flammea",
-          "Adonis aestivalis"
-        ]
-      },
-      "gbif_usage_key": 5371707,
-      "previous_filename": "image 96.png",
-      "identification_confidence": "uncertain"
-    },
-    "rau_diep_xoan_001.png": {
-      "original_filename": "image_68215.png",
-      "source_group": "secondary",
-      "source_pixel_sha256": "0096a1e8cb51ad3b17f039c144218d72057c85990514b731bb487f8d98844167",
-      "label": 1018,
-      "label_name": "Rau diếp xoăn",
-      "taxon": "Cichorium intybus",
-      "label_provenance": "visual_review",
-      "confidence": "likely",
-      "label_note": "Hoa lưỡi lam có răng, vòi nhụy chẻ.",
-      "model_suggestions": {
-        "bioclip2": [
-          "Cichorium intybus",
-          "Cichorium endivia",
-          "Lactuca tatarica"
-        ],
-        "plantnet": [
-          "Cichorium pumilum",
-          "Cichorium intybus"
-        ]
-      },
-      "gbif_usage_key": 5392252,
-      "visual_group": "Xanh lam và tím xanh",
-      "visual_rank": 58,
-      "previous_filename": "image 973.png",
-      "identification_confidence": "likely"
-    },
     "re_quat_001.png": {
       "original_filename": "image_08034.png",
       "source_group": "numbered",
@@ -16126,82 +15333,6 @@
       "gbif_usage_key": 5298546,
       "previous_filename": "image 977.png",
       "identification_confidence": "source_category"
-    },
-    "romulea_hong_001.png": {
-      "original_filename": "replacement_ce049a3_0631.png",
-      "source_group": "replacement",
-      "source_pixel_sha256": "f05c306874f4ff807b5d67a69a592c6df13e8bf5e968fb71445e2f69084d9a9f",
-      "label": 1088,
-      "label_name": "Romulea hồng",
-      "taxon": "Romulea rosea",
-      "label_provenance": "visual_review",
-      "confidence": "likely",
-      "label_note": "Sáu phiến hồng, họng vàng tươi.",
-      "model_suggestions": {
-        "bioclip2": [
-          "Romulea rosea",
-          "Romulea autumnalis",
-          "Romulea saxatilis"
-        ],
-        "plantnet": [
-          "Romulea rosea",
-          "Sisyrinchium rosulatum"
-        ]
-      },
-      "gbif_usage_key": 2743935,
-      "previous_filename": "image 631.png",
-      "identification_confidence": "likely"
-    },
-    "sao_hong_rhodohypoxis_001.png": {
-      "original_filename": "replacement_ce049a3_0170.png",
-      "source_group": "replacement",
-      "source_pixel_sha256": "285f27bed1564de327fa92d373dc372d954d7a12fa0dd593ee4d763e54e8944d",
-      "label": 1120,
-      "label_name": "Sao hồng Rhodohypoxis",
-      "taxon": "Rhodohypoxis baurii",
-      "label_provenance": "visual_review",
-      "confidence": "likely",
-      "label_note": "Sáu phiến hồng xếp hai vòng, họng khép che nhị, lá có lông. Phù hợp với Rhodohypoxis baurii (tên cũ Hypoxis baurii).",
-      "model_suggestions": {
-        "bioclip2": [
-          "Barleria humilis",
-          "Hypoxis baurii",
-          "Barleria her"
-        ],
-        "plantnet": [
-          "Centaurium littorale",
-          "Daphne cneorum"
-        ]
-      },
-      "previous_filename": "image 170.png",
-      "identification_confidence": "likely"
-    },
-    "sao_hong_sabatia_001.png": {
-      "original_filename": "image_58124.png",
-      "source_group": "secondary",
-      "source_pixel_sha256": "c830241f311777f0dd788c91d587797add2420b82a9c2add33a3ad11207e9d72",
-      "label": 1090,
-      "label_name": "Sao hồng Sabatia",
-      "taxon": "Sabatia sp.",
-      "label_provenance": "visual_review",
-      "confidence": "uncertain",
-      "label_note": "Năm thùy hồng, vòi nhụy vàng.",
-      "model_suggestions": {
-        "bioclip2": [
-          "Sabatia angularis",
-          "Sabatia brachiata",
-          "Sabatia campestris"
-        ],
-        "plantnet": [
-          "Centaurium littorale",
-          "Centaurium erythraea"
-        ]
-      },
-      "gbif_usage_key": 3170133,
-      "visual_group": "Hồng",
-      "visual_rank": 50,
-      "previous_filename": "image 945.png",
-      "identification_confidence": "uncertain"
     },
     "sao_nhai_001.png": {
       "original_filename": "image_06946.png",
@@ -16597,134 +15728,6 @@
       "previous_filename": "image 836.png",
       "identification_confidence": "source_category"
     },
-    "sao_rung_001.png": {
-      "original_filename": "replacement_ce049a3_0681.png",
-      "source_group": "replacement",
-      "source_pixel_sha256": "633b25c01bd2e97a499ca549b50203b84bde7fa81f3357e2965b81e2f96c1d84",
-      "label": 1062,
-      "label_name": "Sao rừng",
-      "taxon": "Lysimachia borealis",
-      "label_provenance": "visual_review",
-      "confidence": "uncertain",
-      "label_note": "Bảy thùy trắng, nhị mảnh tỏa đều.",
-      "model_suggestions": {
-        "bioclip2": [
-          "Lysimachia borealis",
-          "Lysimachia latifolia",
-          "Lysimachia cordifolia"
-        ],
-        "plantnet": [
-          "Lysimachia europaea",
-          "Impatiens parviflora"
-        ]
-      },
-      "gbif_usage_key": 7983163,
-      "previous_filename": "image 681.png",
-      "identification_confidence": "uncertain"
-    },
-    "sao_trang_lon_001.png": {
-      "original_filename": "image_80726.png",
-      "source_group": "secondary",
-      "source_pixel_sha256": "d5a0114e0192ee741df248e95ac637eecc2c13b221140bb2a8d708c2e9ad0a60",
-      "label": 1101,
-      "label_name": "Sao trắng lớn",
-      "taxon": "Stellaria holostea",
-      "label_provenance": "visual_review",
-      "confidence": "uncertain",
-      "label_note": "Năm cánh trắng chẻ sâu, nhị mảnh.",
-      "model_suggestions": {
-        "bioclip2": [
-          "Rabelera holostea",
-          "Moehringia ciliata",
-          "Stellaria adulterina"
-        ],
-        "plantnet": [
-          "Dichodon cerastoides",
-          "Cerastium elongatum"
-        ]
-      },
-      "gbif_usage_key": 5384676,
-      "visual_group": "Trắng và kem",
-      "visual_rank": 5,
-      "previous_filename": "image 624.png",
-      "identification_confidence": "uncertain"
-    },
-    "sao_trang_sau_tia_001.png": {
-      "original_filename": "replacement_ce049a3_0660.png",
-      "source_group": "replacement",
-      "source_pixel_sha256": "1014f749e4a67f28ca6d159ea2e5f51d0523d33e59c88175eb9b230a92051d6e",
-      "label": 1065,
-      "label_name": "Sao trắng sáu tia",
-      "taxon": "Milla biflora",
-      "label_provenance": "visual_review",
-      "confidence": "uncertain",
-      "label_note": "Sáu phiến trắng dài, ống tâm nhỏ.",
-      "model_suggestions": {
-        "bioclip2": [
-          "Milla biflora",
-          "Milla mexicana",
-          "Milla magnifica"
-        ],
-        "plantnet": [
-          "Sparaxis bulbifera",
-          "Ipheion uniflorum"
-        ]
-      },
-      "gbif_usage_key": 2771052,
-      "previous_filename": "image 660.png",
-      "identification_confidence": "uncertain"
-    },
-    "sao_vang_001.png": {
-      "original_filename": "replacement_ce049a3_0704.png",
-      "source_group": "replacement",
-      "source_pixel_sha256": "20f02f701d6d425efef6b3d6689ff72762831955c6ad3ef0af83e85962559a9f",
-      "label": 1038,
-      "label_name": "Sao vàng",
-      "taxon": "Gagea sp.",
-      "label_provenance": "visual_review",
-      "confidence": "uncertain",
-      "label_note": "Sáu phiến vàng lục có sọc dọc.",
-      "model_suggestions": {
-        "bioclip2": [
-          "Gagea lutea",
-          "Gagea germainae",
-          "Gagea transversalis"
-        ],
-        "plantnet": [
-          "Gagea spathacea",
-          "Gagea lacaitae"
-        ]
-      },
-      "previous_filename": "image 704.png",
-      "identification_confidence": "uncertain"
-    },
-    "sao_vang_hypoxis_001.png": {
-      "original_filename": "image_52683.png",
-      "source_group": "secondary",
-      "source_pixel_sha256": "e3b7ca6b9264ab436e954f8440cb04d5b67d9d3da851d07b434b960364fe08a3",
-      "label": 1052,
-      "label_name": "Sao vàng Hypoxis",
-      "taxon": "Hypoxis sp.",
-      "label_provenance": "visual_review",
-      "confidence": "uncertain",
-      "label_note": "Sáu phiến vàng hẹp, họng vàng.",
-      "model_suggestions": {
-        "bioclip2": [
-          "Sisyrinchium firmifolium",
-          "Hypoxis hygrometrica",
-          "Sisyrinchium arguellesiae"
-        ],
-        "plantnet": [
-          "Narcissus rupicola",
-          "Cicendia filiformis"
-        ]
-      },
-      "gbif_usage_key": 2740390,
-      "visual_group": "Vàng",
-      "visual_rank": 27,
-      "previous_filename": "image 867.png",
-      "identification_confidence": "uncertain"
-    },
     "sen_001.png": {
       "original_filename": "image_01872.png",
       "source_group": "numbered",
@@ -16814,6 +15817,146 @@
       "gbif_usage_key": 2882448,
       "previous_filename": "image 131.png",
       "identification_confidence": "source_category"
+    },
+    "sen_006.png": {
+      "original_filename": "replacement_sen_1010.png",
+      "source_group": "replacement",
+      "source_pixel_sha256": "7320f5980f4b953eda0b22c8145a9c4d6cad3e2dd17bf2d09bc4ea4643d430a7",
+      "label": 1126,
+      "label_name": "Sen",
+      "taxon": "Nelumbo",
+      "label_provenance": "visual_review",
+      "confidence": "likely",
+      "label_note": "Ảnh thay thế từ Flower_10_anh_sen_CBIR_384x384.zip (image 1010.png). Hoa sen nhiều cánh xếp vòng quanh gương sen vàng.",
+      "previous_filename": "image 311.png",
+      "identification_confidence": "likely",
+      "gbif_usage_key": 2882448
+    },
+    "sen_007.png": {
+      "original_filename": "replacement_sen_1011.png",
+      "source_group": "replacement",
+      "source_pixel_sha256": "b3006eed7bb11d07235cdac7fc45ae48ee8a1d91b596ec725a0c226441588a5e",
+      "label": 1126,
+      "label_name": "Sen",
+      "taxon": "Nelumbo",
+      "label_provenance": "visual_review",
+      "confidence": "likely",
+      "label_note": "Ảnh thay thế từ Flower_10_anh_sen_CBIR_384x384.zip (image 1011.png). Hoa sen nhiều cánh xếp vòng quanh gương sen vàng.",
+      "previous_filename": "image 616.png",
+      "identification_confidence": "likely",
+      "gbif_usage_key": 2882448
+    },
+    "sen_008.png": {
+      "original_filename": "replacement_sen_1012.png",
+      "source_group": "replacement",
+      "source_pixel_sha256": "e71208578f8c91fe618b6e1b82cce9a77a0b68c8f8655fe1384e2758cbb3a6a0",
+      "label": 1126,
+      "label_name": "Sen",
+      "taxon": "Nelumbo",
+      "label_provenance": "visual_review",
+      "confidence": "likely",
+      "label_note": "Ảnh thay thế từ Flower_10_anh_sen_CBIR_384x384.zip (image 1012.png). Hoa sen nhiều cánh xếp vòng quanh gương sen vàng.",
+      "previous_filename": "image 958.png",
+      "identification_confidence": "likely",
+      "gbif_usage_key": 2882448
+    },
+    "sen_009.png": {
+      "original_filename": "replacement_sen_1013.png",
+      "source_group": "replacement",
+      "source_pixel_sha256": "23ff1945a7d147c6ac942871886dc1892a3c2a08f15647522e983377dc797de2",
+      "label": 1126,
+      "label_name": "Sen",
+      "taxon": "Nelumbo",
+      "label_provenance": "visual_review",
+      "confidence": "likely",
+      "label_note": "Ảnh thay thế từ Flower_10_anh_sen_CBIR_384x384.zip (image 1013.png). Hoa sen nhiều cánh xếp vòng quanh gương sen vàng.",
+      "previous_filename": "image 943.png",
+      "identification_confidence": "likely",
+      "gbif_usage_key": 2882448
+    },
+    "sen_010.png": {
+      "original_filename": "replacement_sen_1014.png",
+      "source_group": "replacement",
+      "source_pixel_sha256": "7aad925ba3f63d54f2385fda048c34dd6da01aaa63252ec6528ec7f6969204c1",
+      "label": 1126,
+      "label_name": "Sen",
+      "taxon": "Nelumbo",
+      "label_provenance": "visual_review",
+      "confidence": "likely",
+      "label_note": "Ảnh thay thế từ Flower_10_anh_sen_CBIR_384x384.zip (image 1014.png). Hoa sen nhiều cánh xếp vòng quanh gương sen vàng.",
+      "previous_filename": "image 127.png",
+      "identification_confidence": "likely",
+      "gbif_usage_key": 2882448
+    },
+    "sen_011.png": {
+      "original_filename": "replacement_sen_1015.png",
+      "source_group": "replacement",
+      "source_pixel_sha256": "9fb3d3ee84800a45f9b36b31019f6c07589b218d2313bfd95e54f985650c0dbe",
+      "label": 1126,
+      "label_name": "Sen",
+      "taxon": "Nelumbo",
+      "label_provenance": "visual_review",
+      "confidence": "likely",
+      "label_note": "Ảnh thay thế từ Flower_10_anh_sen_CBIR_384x384.zip (image 1015.png). Hoa sen nhiều cánh xếp vòng quanh gương sen vàng.",
+      "previous_filename": "image 916.png",
+      "identification_confidence": "likely",
+      "gbif_usage_key": 2882448
+    },
+    "sen_012.png": {
+      "original_filename": "replacement_sen_1016.png",
+      "source_group": "replacement",
+      "source_pixel_sha256": "43e0bff7f1c7d88d774f3a7ff3355a35eb83622129d6fb35fc33d61807da9ec5",
+      "label": 1126,
+      "label_name": "Sen",
+      "taxon": "Nelumbo",
+      "label_provenance": "visual_review",
+      "confidence": "likely",
+      "label_note": "Ảnh thay thế từ Flower_10_anh_sen_CBIR_384x384.zip (image 1016.png). Hoa sen nhiều cánh xếp vòng quanh gương sen vàng.",
+      "previous_filename": "image 647.png",
+      "identification_confidence": "likely",
+      "gbif_usage_key": 2882448
+    },
+    "sen_013.png": {
+      "original_filename": "replacement_sen_1017.png",
+      "source_group": "replacement",
+      "source_pixel_sha256": "fa2d525c0fa2f8c97ac30964329fd03843a9f8e228a8cec66bb6680829315cba",
+      "label": 1126,
+      "label_name": "Sen",
+      "taxon": "Nelumbo",
+      "label_provenance": "visual_review",
+      "confidence": "likely",
+      "label_note": "Ảnh thay thế từ Flower_10_anh_sen_CBIR_384x384.zip (image 1017.png). Hoa sen nhiều cánh xếp vòng quanh gương sen vàng.",
+      "previous_filename": "image 878.png",
+      "identification_confidence": "likely",
+      "gbif_usage_key": 2882448
+    },
+    "sen_014.png": {
+      "original_filename": "replacement_sen_1018.png",
+      "source_group": "replacement",
+      "source_pixel_sha256": "eeb44faa241ac7efb4fb7ee1d21f46dded1db68bf081a165a804ddcd3a344a73",
+      "label": 1126,
+      "label_name": "Sen",
+      "taxon": "Nelumbo",
+      "label_provenance": "visual_review",
+      "confidence": "likely",
+      "label_note": "Ảnh thay thế từ Flower_10_anh_sen_CBIR_384x384.zip (image 1018.png). Hoa sen nhiều cánh xếp vòng quanh gương sen vàng.",
+      "previous_filename": "image 893.png",
+      "identification_confidence": "likely",
+      "gbif_usage_key": 2882448
+    },
+    "sen_015.png": {
+      "original_filename": "replacement_sen_1019.png",
+      "source_group": "replacement",
+      "source_pixel_sha256": "1ed0dd395f862b88a5c89680ffdc34446215f0f94229322c3ae951c272f53cb2",
+      "label": 1126,
+      "label_name": "Sen",
+      "taxon": "Nelumbo",
+      "label_provenance": "visual_review",
+      "confidence": "likely",
+      "label_note": "Ảnh thay thế từ Flower_10_anh_sen_CBIR_384x384.zip (image 1019.png). Hoa sen nhiều cánh xếp vòng quanh gương sen vàng.",
+      "previous_filename": "image 644.png",
+      "identification_confidence": "likely",
+      "gbif_usage_key": 2882448
     },
     "sen_can_001.png": {
       "original_filename": "image_00689.png",
@@ -17697,208 +16840,6 @@
       "previous_filename": "image 17.png",
       "identification_confidence": "source_category"
     },
-    "silene_dem_001.png": {
-      "original_filename": "replacement_ce049a3_0318.png",
-      "source_group": "replacement",
-      "source_pixel_sha256": "df9a0dbfe0310c904eba3c525b15aa324890287d55fd0531a59f5f39caedfc72",
-      "label": 1093,
-      "label_name": "Silene đệm",
-      "taxon": "Silene acaulis",
-      "label_provenance": "visual_review",
-      "confidence": "uncertain",
-      "label_note": "Cánh hồng ngắn, nhị nhô rõ.",
-      "model_suggestions": {
-        "bioclip2": [
-          "Silene acaulis",
-          "Dianthus glacialis",
-          "Dianthus alpinus"
-        ],
-        "plantnet": [
-          "Silene cretica",
-          "Silene acaulis"
-        ]
-      },
-      "gbif_usage_key": 5384754,
-      "previous_filename": "image 318.png",
-      "identification_confidence": "uncertain"
-    },
-    "silene_do_001.png": {
-      "original_filename": "replacement_ce049a3_0308.png",
-      "source_group": "replacement",
-      "source_pixel_sha256": "d340f5740c8743cec07fc5baf2adee059c6aa78733e718bc6689fc76ebe221ee",
-      "label": 1095,
-      "label_name": "Silene đỏ",
-      "taxon": "Silene dioica",
-      "label_provenance": "visual_review",
-      "confidence": "uncertain",
-      "label_note": "Năm cánh chẻ, vảy nổi quanh họng.",
-      "model_suggestions": {
-        "bioclip2": [
-          "Silene dioica",
-          "Silene hampeana",
-          "Silene olgae"
-        ],
-        "plantnet": [
-          "Silene pendula"
-        ]
-      },
-      "gbif_usage_key": 5384795,
-      "previous_filename": "image 308.png",
-      "identification_confidence": "uncertain"
-    },
-    "silene_do_002.png": {
-      "original_filename": "image_80314.png",
-      "source_group": "secondary",
-      "source_pixel_sha256": "7f66427f3e49ca0cbd4bb8c5a4cd64e07fe7e9d7f5efec0f8528182f5d408c97",
-      "label": 1095,
-      "label_name": "Silene đỏ",
-      "taxon": "Silene dioica",
-      "label_provenance": "visual_review",
-      "confidence": "uncertain",
-      "label_note": "Năm cánh hồng khuyết, vảy trắng.",
-      "model_suggestions": {
-        "bioclip2": [
-          "Silene dioica",
-          "Silene olgae",
-          "Silene Lychnis haageana"
-        ],
-        "plantnet": [
-          "Silene dioica",
-          "Silene pendula"
-        ]
-      },
-      "gbif_usage_key": 5384795,
-      "visual_group": "Hồng",
-      "visual_rank": 38,
-      "previous_filename": "image 907.png",
-      "identification_confidence": "uncertain"
-    },
-    "silene_hong_001.png": {
-      "original_filename": "replacement_ce049a3_0894.png",
-      "source_group": "replacement",
-      "source_pixel_sha256": "e1ed4cb7c96a90ba53b4250843e6e18cfbbbf58c063d8cab79181a5401a67089",
-      "label": 1097,
-      "label_name": "Silene hồng",
-      "taxon": "Silene sp.",
-      "label_provenance": "visual_review",
-      "confidence": "uncertain",
-      "label_note": "Cánh hồng chẻ, nhụy cong.",
-      "model_suggestions": {
-        "bioclip2": [
-          "Silene cognata",
-          "Silene mutabilis",
-          "Silene physocalycina"
-        ],
-        "plantnet": [
-          "Saponaria sicula"
-        ]
-      },
-      "gbif_usage_key": 3085897,
-      "previous_filename": "image 894.png",
-      "identification_confidence": "uncertain"
-    },
-    "silene_nhung_001.png": {
-      "original_filename": "replacement_ce049a3_0197.png",
-      "source_group": "replacement",
-      "source_pixel_sha256": "9c5664449a2d82b4fac917eb017b09be67155e38bc0f62126e19a8d5c0c20b2c",
-      "label": 1094,
-      "label_name": "Silene nhung",
-      "taxon": "Silene coronaria",
-      "label_provenance": "visual_review",
-      "confidence": "likely",
-      "label_note": "Cánh đỏ tím tròn, mắt hoa nhỏ.",
-      "model_suggestions": {
-        "bioclip2": [
-          "Silene coronaria",
-          "Dianthus harrissii",
-          "Agrostemma walkeri"
-        ],
-        "plantnet": [
-          "Silene coronaria",
-          "Dianthus balbisii"
-        ]
-      },
-      "gbif_usage_key": 5384741,
-      "previous_filename": "image 197.png",
-      "identification_confidence": "likely"
-    },
-    "silene_nhung_002.png": {
-      "original_filename": "image_63728.png",
-      "source_group": "secondary",
-      "source_pixel_sha256": "852092616ddf7d7bbaa1c9a159f40312e5e4601a74e2375d92a7f9d6a1a9bf27",
-      "label": 1094,
-      "label_name": "Silene nhung",
-      "taxon": "Silene coronaria",
-      "label_provenance": "visual_review",
-      "confidence": "likely",
-      "label_note": "Cánh đỏ tím khít, họng nhỏ.",
-      "model_suggestions": {
-        "bioclip2": [
-          "Silene coronaria",
-          "Agrostemma walkeri",
-          "Silene hookeri"
-        ],
-        "plantnet": [
-          "Silene coronaria"
-        ]
-      },
-      "gbif_usage_key": 5384741,
-      "visual_group": "Hồng",
-      "visual_rank": 44,
-      "previous_filename": "image 927.png",
-      "identification_confidence": "likely"
-    },
-    "silene_trang_001.png": {
-      "original_filename": "replacement_ce049a3_0364.png",
-      "source_group": "replacement",
-      "source_pixel_sha256": "e223da07914a660f54e187a7423c0d569bd0ee1f643d14f486fb71196d775b8c",
-      "label": 1096,
-      "label_name": "Silene trắng",
-      "taxon": "Silene latifolia",
-      "label_provenance": "visual_review",
-      "confidence": "likely",
-      "label_note": "Cánh trắng tách đôi ở đầu.",
-      "model_suggestions": {
-        "bioclip2": [
-          "Silene latifolia",
-          "Silene noctiflora",
-          "Silene marizii"
-        ],
-        "plantnet": [
-          "Silene secundiflora",
-          "Silene nemoralis"
-        ]
-      },
-      "gbif_usage_key": 5384805,
-      "previous_filename": "image 364.png",
-      "identification_confidence": "likely"
-    },
-    "silene_trang_002.png": {
-      "original_filename": "image_60873.png",
-      "source_group": "secondary",
-      "source_pixel_sha256": "83da06939d3ca3d17e8241e1a096ab8237c97b94e0a18ecd4cced05463ba41bc",
-      "label": 1096,
-      "label_name": "Silene trắng",
-      "taxon": "Silene latifolia",
-      "label_provenance": "visual_review",
-      "confidence": "likely",
-      "label_note": "Cánh trắng xẻ sâu, mắt xanh.",
-      "model_suggestions": {
-        "bioclip2": [
-          "Silene latifolia",
-          "Silene undulata",
-          "Silene noctiflora"
-        ],
-        "plantnet": [
-          "Silene noctiflora"
-        ]
-      },
-      "gbif_usage_key": 5384805,
-      "visual_group": "Trắng và kem",
-      "visual_rank": 16,
-      "previous_filename": "image 701.png",
-      "identification_confidence": "likely"
-    },
     "su_sa_mac_001.png": {
       "original_filename": "image_04826.png",
       "source_group": "numbered",
@@ -17988,6 +16929,160 @@
       "gbif_usage_key": 7155880,
       "previous_filename": "image 512.png",
       "identification_confidence": "source_category"
+    },
+    "su_sa_mac_006.png": {
+      "original_filename": "replacement_sus_1031.png",
+      "source_group": "replacement",
+      "source_pixel_sha256": "c17e46a73a77a703f83bfb0ea3f5e901bef449ef095133b74e1ada0958834453",
+      "label": 1128,
+      "label_name": "Sứ sa mạc",
+      "taxon": "Adenium",
+      "label_provenance": "visual_review",
+      "confidence": "likely",
+      "label_note": "Ảnh thay thế từ Flower_11_anh_su_sa_mac_CBIR_384x384.zip (image 1031.png). Hoa sứ sa mạc 5 cánh dạng phễu mở, tâm sáng – viền đậm.",
+      "previous_filename": "image 263.png",
+      "identification_confidence": "likely",
+      "gbif_usage_key": 7155880
+    },
+    "su_sa_mac_007.png": {
+      "original_filename": "replacement_sus_1032.png",
+      "source_group": "replacement",
+      "source_pixel_sha256": "762af0e97a0bf31fa253f81ce2d8d8607bcc75131ecb068fde014d2fbb49814f",
+      "label": 1128,
+      "label_name": "Sứ sa mạc",
+      "taxon": "Adenium",
+      "label_provenance": "visual_review",
+      "confidence": "likely",
+      "label_note": "Ảnh thay thế từ Flower_11_anh_su_sa_mac_CBIR_384x384.zip (image 1032.png). Hoa sứ sa mạc 5 cánh dạng phễu mở, tâm sáng – viền đậm.",
+      "previous_filename": "image 675.png",
+      "identification_confidence": "likely",
+      "gbif_usage_key": 7155880
+    },
+    "su_sa_mac_008.png": {
+      "original_filename": "replacement_sus_1033.png",
+      "source_group": "replacement",
+      "source_pixel_sha256": "d08e86ba6a2c5d770f6dd0694bba56c9f64cd68218b7f17f3ba045bd24634e6f",
+      "label": 1128,
+      "label_name": "Sứ sa mạc",
+      "taxon": "Adenium",
+      "label_provenance": "visual_review",
+      "confidence": "likely",
+      "label_note": "Ảnh thay thế từ Flower_11_anh_su_sa_mac_CBIR_384x384.zip (image 1033.png). Hoa sứ sa mạc 5 cánh dạng phễu mở, tâm sáng – viền đậm.",
+      "previous_filename": "image 645.png",
+      "identification_confidence": "likely",
+      "gbif_usage_key": 7155880
+    },
+    "su_sa_mac_009.png": {
+      "original_filename": "replacement_sus_1034.png",
+      "source_group": "replacement",
+      "source_pixel_sha256": "84c2eb2f60d4aae63089b43b8264cd4a30c07f5ce9eb639dc2b2b00427d35929",
+      "label": 1128,
+      "label_name": "Sứ sa mạc",
+      "taxon": "Adenium",
+      "label_provenance": "visual_review",
+      "confidence": "likely",
+      "label_note": "Ảnh thay thế từ Flower_11_anh_su_sa_mac_CBIR_384x384.zip (image 1034.png). Hoa sứ sa mạc 5 cánh dạng phễu mở, tâm sáng – viền đậm.",
+      "previous_filename": "image 649.png",
+      "identification_confidence": "likely",
+      "gbif_usage_key": 7155880
+    },
+    "su_sa_mac_010.png": {
+      "original_filename": "replacement_sus_1035.png",
+      "source_group": "replacement",
+      "source_pixel_sha256": "6c9829e48cdc730bb6b58ed40703abb7c5ca86b1bf457f37fa7dda06bb11bd71",
+      "label": 1128,
+      "label_name": "Sứ sa mạc",
+      "taxon": "Adenium",
+      "label_provenance": "visual_review",
+      "confidence": "likely",
+      "label_note": "Ảnh thay thế từ Flower_11_anh_su_sa_mac_CBIR_384x384.zip (image 1035.png). Hoa sứ sa mạc 5 cánh dạng phễu mở, tâm sáng – viền đậm.",
+      "previous_filename": "image 822.png",
+      "identification_confidence": "likely",
+      "gbif_usage_key": 7155880
+    },
+    "su_sa_mac_011.png": {
+      "original_filename": "replacement_sus_1036.png",
+      "source_group": "replacement",
+      "source_pixel_sha256": "114ff4ffe4294d7710f589a7027a678c7edb3283418cb2f20ffbd41008194868",
+      "label": 1128,
+      "label_name": "Sứ sa mạc",
+      "taxon": "Adenium",
+      "label_provenance": "visual_review",
+      "confidence": "likely",
+      "label_note": "Ảnh thay thế từ Flower_11_anh_su_sa_mac_CBIR_384x384.zip (image 1036.png). Hoa sứ sa mạc 5 cánh dạng phễu mở, tâm sáng – viền đậm.",
+      "previous_filename": "image 901.png",
+      "identification_confidence": "likely",
+      "gbif_usage_key": 7155880
+    },
+    "su_sa_mac_012.png": {
+      "original_filename": "replacement_sus_1037.png",
+      "source_group": "replacement",
+      "source_pixel_sha256": "f9168091294583470aa91fd079d625deae150fd060edc9b86a81234a397ad279",
+      "label": 1128,
+      "label_name": "Sứ sa mạc",
+      "taxon": "Adenium",
+      "label_provenance": "visual_review",
+      "confidence": "likely",
+      "label_note": "Ảnh thay thế từ Flower_11_anh_su_sa_mac_CBIR_384x384.zip (image 1037.png). Hoa sứ sa mạc 5 cánh dạng phễu mở, tâm sáng – viền đậm.",
+      "previous_filename": "image 987.png",
+      "identification_confidence": "likely",
+      "gbif_usage_key": 7155880
+    },
+    "su_sa_mac_013.png": {
+      "original_filename": "replacement_sus_1038.png",
+      "source_group": "replacement",
+      "source_pixel_sha256": "9312f77c291ab4c2c4162c291c9a5866e136ebb30c661ec48ebfb987229387f9",
+      "label": 1128,
+      "label_name": "Sứ sa mạc",
+      "taxon": "Adenium",
+      "label_provenance": "visual_review",
+      "confidence": "likely",
+      "label_note": "Ảnh thay thế từ Flower_11_anh_su_sa_mac_CBIR_384x384.zip (image 1038.png). Hoa sứ sa mạc 5 cánh dạng phễu mở, tâm sáng – viền đậm.",
+      "previous_filename": "image 957.png",
+      "identification_confidence": "likely",
+      "gbif_usage_key": 7155880
+    },
+    "su_sa_mac_014.png": {
+      "original_filename": "replacement_sus_1039.png",
+      "source_group": "replacement",
+      "source_pixel_sha256": "179a6e56192398f77458bc8df61e62c7591e5027a699f7ca54a8e890262e50a5",
+      "label": 1128,
+      "label_name": "Sứ sa mạc",
+      "taxon": "Adenium",
+      "label_provenance": "visual_review",
+      "confidence": "likely",
+      "label_note": "Ảnh thay thế từ Flower_11_anh_su_sa_mac_CBIR_384x384.zip (image 1039.png). Hoa sứ sa mạc 5 cánh dạng phễu mở, tâm sáng – viền đậm.",
+      "previous_filename": "image 98.png",
+      "identification_confidence": "likely",
+      "gbif_usage_key": 7155880
+    },
+    "su_sa_mac_015.png": {
+      "original_filename": "replacement_sus_1040.png",
+      "source_group": "replacement",
+      "source_pixel_sha256": "f7b74f01dcc0f08b1e8600b1ef236e1687494a3f020c139c4ced8a6c8777bd35",
+      "label": 1128,
+      "label_name": "Sứ sa mạc",
+      "taxon": "Adenium",
+      "label_provenance": "visual_review",
+      "confidence": "likely",
+      "label_note": "Ảnh thay thế từ Flower_11_anh_su_sa_mac_CBIR_384x384.zip (image 1040.png). Hoa sứ sa mạc 5 cánh dạng phễu mở, tâm sáng – viền đậm.",
+      "previous_filename": "image 365.png",
+      "identification_confidence": "likely",
+      "gbif_usage_key": 7155880
+    },
+    "su_sa_mac_016.png": {
+      "original_filename": "replacement_sus_1041.png",
+      "source_group": "replacement",
+      "source_pixel_sha256": "e0d47ef04dec1d657b6da815cc618ccab906205f2357c7522866a154f52dc20c",
+      "label": 1128,
+      "label_name": "Sứ sa mạc",
+      "taxon": "Adenium",
+      "label_provenance": "visual_review",
+      "confidence": "likely",
+      "label_note": "Ảnh thay thế từ Flower_11_anh_su_sa_mac_CBIR_384x384.zip (image 1041.png). Hoa sứ sa mạc 5 cánh dạng phễu mở, tâm sáng – viền đậm.",
+      "previous_filename": "image 172.png",
+      "identification_confidence": "likely",
+      "gbif_usage_key": 7155880
     },
     "sung_001.png": {
       "original_filename": "image_00401.png",
@@ -18079,211 +17174,159 @@
       "previous_filename": "image 10.png",
       "identification_confidence": "source_category"
     },
-    "tam_diep_suoi_001.png": {
-      "original_filename": "replacement_ce049a3_0709.png",
+    "sung_006.png": {
+      "original_filename": "replacement_sung_1020.png",
       "source_group": "replacement",
-      "source_pixel_sha256": "164ca457467a16f824d83964ef68a24635d6313f26ab6a32af9050197e77483a",
-      "label": 1083,
-      "label_name": "Tam diệp suối",
-      "taxon": "Pseudotrillium rivale",
-      "label_provenance": "visual_review",
-      "confidence": "uncertain",
-      "label_note": "Ba cánh trắng điểm hồng, nhị vàng.",
-      "model_suggestions": {
-        "bioclip2": [
-          "Pseudotrillium rivale",
-          "Trillium persistens",
-          "Trillium hibbersonii"
-        ],
-        "plantnet": [
-          "Sagittaria montevidensis",
-          "Paeonia corsica"
-        ]
-      },
-      "gbif_usage_key": 2742316,
-      "previous_filename": "image 709.png",
-      "identification_confidence": "uncertain"
-    },
-    "tam_diep_trang_001.png": {
-      "original_filename": "replacement_ce049a3_0132.png",
-      "source_group": "replacement",
-      "source_pixel_sha256": "ba8f8c8f3602850298222b07fd8dee86cb0ca25a2aa035a61374cc7fbba7e88a",
-      "label": 1107,
-      "label_name": "Tam diệp trắng",
-      "taxon": "Trillium grandiflorum",
+      "source_pixel_sha256": "7059e5e42e511013c32d6f073b900efe1248f9cb7476008d5eb698221e72bf0b",
+      "label": 1127,
+      "label_name": "Súng",
+      "taxon": "Nymphaea",
       "label_provenance": "visual_review",
       "confidence": "likely",
-      "label_note": "Ba cánh trắng lớn xen ba lá đài.",
-      "model_suggestions": {
-        "bioclip2": [
-          "Trillium grandiflorum",
-          "Trillium persistens",
-          "Trillium nivale"
-        ],
-        "plantnet": [
-          "Ipheion uniflorum",
-          "Lysimachia europaea"
-        ]
-      },
-      "gbif_usage_key": 2742283,
-      "previous_filename": "image 132.png",
-      "identification_confidence": "likely"
+      "label_note": "Ảnh thay thế từ Flower_11_anh_sung_CBIR_384x384.zip (image 1020.png). Hoa súng nhiều cánh nhọn xếp vòng quanh nhị vàng.",
+      "previous_filename": "image 327.png",
+      "identification_confidence": "likely",
+      "gbif_usage_key": 2882411
     },
-    "thach_thao_new_england_001.png": {
-      "original_filename": "image_2121.png",
-      "source_group": "secondary",
-      "source_pixel_sha256": "9baf8232d73d543fb5cfdec7ed6e350620846af83ab93232d65a7bc11c76b261",
-      "label": 1102,
-      "label_name": "Thạch thảo New England",
-      "taxon": "Symphyotrichum novae-angliae",
-      "label_provenance": "visual_review",
-      "confidence": "uncertain",
-      "label_note": "Nhiều tia tím hẹp quanh đĩa cam.",
-      "model_suggestions": {
-        "bioclip2": [
-          "Symphyotrichum novae-angliae",
-          "Callistephus chinensis",
-          "Erigeron aurantiacus"
-        ],
-        "plantnet": [
-          "Symphyotrichum novae-angliae",
-          "Aster alpinus"
-        ]
-      },
-      "gbif_usage_key": 3151618,
-      "visual_group": "Tím",
-      "visual_rank": 56,
-      "previous_filename": "image 971.png",
-      "identification_confidence": "uncertain"
-    },
-    "thach_thao_tim_001.png": {
-      "original_filename": "replacement_ce049a3_0246.png",
+    "sung_007.png": {
+      "original_filename": "replacement_sung_1021.png",
       "source_group": "replacement",
-      "source_pixel_sha256": "04286fab2f77cfc92e490b3f180b76231e381d3cedd5bd0293b82f50ccd8e03c",
-      "label": 1006,
-      "label_name": "Thạch thảo tím",
-      "taxon": "Aster sp.",
-      "label_provenance": "visual_review",
-      "confidence": "uncertain",
-      "label_note": "Tia tím bản vừa, đĩa vàng dày.",
-      "model_suggestions": {
-        "bioclip2": [
-          "Callistephus chinensis",
-          "Aster alpinus",
-          "Aster vvedenskyi"
-        ],
-        "plantnet": [
-          "Aster alpinus",
-          "Callistephus chinensis"
-        ]
-      },
-      "gbif_usage_key": 3093921,
-      "previous_filename": "image 246.png",
-      "identification_confidence": "uncertain"
-    },
-    "thach_thao_tim_002.png": {
-      "original_filename": "replacement_ce049a3_0827.png",
-      "source_group": "replacement",
-      "source_pixel_sha256": "a2162706282a394fedc00e1344035ba3bb4c33d06cc5e9e293634fc1a1df29ed",
-      "label": 1006,
-      "label_name": "Thạch thảo tím",
-      "taxon": "Aster sp.",
-      "label_provenance": "visual_review",
-      "confidence": "uncertain",
-      "label_note": "Tia tím mảnh, tâm vàng lục.",
-      "model_suggestions": {
-        "bioclip2": [
-          "Aster koraiensis",
-          "Aster Asteromoea indica",
-          "Callistephus chinensis"
-        ],
-        "plantnet": [
-          "Symphyotrichum laeve",
-          "Aster alpinus"
-        ]
-      },
-      "gbif_usage_key": 3093921,
-      "previous_filename": "image 827.png",
-      "identification_confidence": "uncertain"
-    },
-    "thai_lai_tim_001.png": {
-      "original_filename": "image_93185.png",
-      "source_group": "secondary",
-      "source_pixel_sha256": "eacce052e53161e0f98a3c730320cdecae4ec0c11bde6d7956f9f893cbd07d84",
-      "label": 1106,
-      "label_name": "Thài lài tím",
-      "taxon": "Tradescantia virginiana",
-      "label_provenance": "visual_review",
-      "confidence": "uncertain",
-      "label_note": "Ba cánh tím, nhị vàng có lông.",
-      "model_suggestions": {
-        "bioclip2": [
-          "Tradescantia virginiana",
-          "Tradescantia bracteata",
-          "Tradescantia hirsutiflora"
-        ],
-        "plantnet": [
-          "Tradescantia virginiana",
-          "Commelina erecta"
-        ]
-      },
-      "gbif_usage_key": 2765272,
-      "visual_group": "Xanh lam và tím xanh",
-      "visual_rank": 65,
-      "previous_filename": "image 992.png",
-      "identification_confidence": "uncertain"
-    },
-    "thanh_tu_001.png": {
-      "original_filename": "replacement_ce049a3_0726.png",
-      "source_group": "replacement",
-      "source_pixel_sha256": "763ced3a36f152cb8d31b48097a6ce04844e8e3edf3c4528a1df31d666c1acc9",
-      "label": 1036,
-      "label_name": "Thanh tú",
-      "taxon": "Evolvulus glomeratus",
+      "source_pixel_sha256": "6ed48f6d8640b826719caca89955e78882a09bb62f380b0149da9f94c3edce98",
+      "label": 1127,
+      "label_name": "Súng",
+      "taxon": "Nymphaea",
       "label_provenance": "visual_review",
       "confidence": "likely",
-      "label_note": "Tràng lam tròn, cụm nhụy trắng.",
-      "model_suggestions": {
-        "bioclip2": [
-          "Evolvulus glomeratus",
-          "Evolvulus bogotensis",
-          "Evolvulus fieldii"
-        ],
-        "plantnet": [
-          "Convolvulus siculus",
-          "Omphalodes nitida"
-        ]
-      },
-      "gbif_usage_key": 2928671,
-      "previous_filename": "image 726.png",
-      "identification_confidence": "likely"
+      "label_note": "Ảnh thay thế từ Flower_11_anh_sung_CBIR_384x384.zip (image 1021.png). Hoa súng nhiều cánh nhọn xếp vòng quanh nhị vàng.",
+      "previous_filename": "image 897.png",
+      "identification_confidence": "likely",
+      "gbif_usage_key": 2882411
     },
-    "thanh_tu_002.png": {
-      "original_filename": "image_16437.png",
-      "source_group": "secondary",
-      "source_pixel_sha256": "5b915a63123deca0f6d8c2052c6f34ae2f1a07742349cbb48a0734efe3a82c47",
-      "label": 1036,
-      "label_name": "Thanh tú",
-      "taxon": "Evolvulus glomeratus",
+    "sung_008.png": {
+      "original_filename": "replacement_sung_1022.png",
+      "source_group": "replacement",
+      "source_pixel_sha256": "ffb692b6c1af5a7c8c3773cd019168b0c446d60d8ffabd02116d53dbd9ad6dc6",
+      "label": 1127,
+      "label_name": "Súng",
+      "taxon": "Nymphaea",
       "label_provenance": "visual_review",
       "confidence": "likely",
-      "label_note": "Tràng lam gấp nếp, nhụy trắng.",
-      "model_suggestions": {
-        "bioclip2": [
-          "Evolvulus glomeratus",
-          "Evolvulus barbatus",
-          "Evolvulus tenuis"
-        ],
-        "plantnet": [
-          "Convolvulus siculus",
-          "Omphalodes nitida"
-        ]
-      },
-      "gbif_usage_key": 2928671,
-      "visual_group": "Xanh lam và tím xanh",
-      "visual_rank": 66,
-      "previous_filename": "image 993.png",
-      "identification_confidence": "likely"
+      "label_note": "Ảnh thay thế từ Flower_11_anh_sung_CBIR_384x384.zip (image 1022.png). Hoa súng nhiều cánh nhọn xếp vòng quanh nhị vàng.",
+      "previous_filename": "image 250.png",
+      "identification_confidence": "likely",
+      "gbif_usage_key": 2882411
+    },
+    "sung_009.png": {
+      "original_filename": "replacement_sung_1023.png",
+      "source_group": "replacement",
+      "source_pixel_sha256": "9bc0a9899e23931a8296294866653b582a76ae8bdeb2558d412257cebf4990d9",
+      "label": 1127,
+      "label_name": "Súng",
+      "taxon": "Nymphaea",
+      "label_provenance": "visual_review",
+      "confidence": "likely",
+      "label_note": "Ảnh thay thế từ Flower_11_anh_sung_CBIR_384x384.zip (image 1023.png). Hoa súng nhiều cánh nhọn xếp vòng quanh nhị vàng.",
+      "previous_filename": "image 5.png",
+      "identification_confidence": "likely",
+      "gbif_usage_key": 2882411
+    },
+    "sung_010.png": {
+      "original_filename": "replacement_sung_1024.png",
+      "source_group": "replacement",
+      "source_pixel_sha256": "2fb1223a59c511cc18ac39cecca3ee7eeda19c919b3c38a97fe87bad5489cd98",
+      "label": 1127,
+      "label_name": "Súng",
+      "taxon": "Nymphaea",
+      "label_provenance": "visual_review",
+      "confidence": "likely",
+      "label_note": "Ảnh thay thế từ Flower_11_anh_sung_CBIR_384x384.zip (image 1024.png). Hoa súng nhiều cánh nhọn xếp vòng quanh nhị vàng.",
+      "previous_filename": "image 254.png",
+      "identification_confidence": "likely",
+      "gbif_usage_key": 2882411
+    },
+    "sung_011.png": {
+      "original_filename": "replacement_sung_1025.png",
+      "source_group": "replacement",
+      "source_pixel_sha256": "6997d8089fe8c8e672fdc7c82f0a9ff5aeca0f976f369274f2055f5d3ad6f286",
+      "label": 1127,
+      "label_name": "Súng",
+      "taxon": "Nymphaea",
+      "label_provenance": "visual_review",
+      "confidence": "likely",
+      "label_note": "Ảnh thay thế từ Flower_11_anh_sung_CBIR_384x384.zip (image 1025.png). Hoa súng nhiều cánh nhọn xếp vòng quanh nhị vàng.",
+      "previous_filename": "image 949.png",
+      "identification_confidence": "likely",
+      "gbif_usage_key": 2882411
+    },
+    "sung_012.png": {
+      "original_filename": "replacement_sung_1026.png",
+      "source_group": "replacement",
+      "source_pixel_sha256": "a924c471bacaf6b00d5dad1a8e21eded98a1dbd6ebe349146781f53841e2ed0f",
+      "label": 1127,
+      "label_name": "Súng",
+      "taxon": "Nymphaea",
+      "label_provenance": "visual_review",
+      "confidence": "likely",
+      "label_note": "Ảnh thay thế từ Flower_11_anh_sung_CBIR_384x384.zip (image 1026.png). Hoa súng nhiều cánh nhọn xếp vòng quanh nhị vàng.",
+      "previous_filename": "image 672.png",
+      "identification_confidence": "likely",
+      "gbif_usage_key": 2882411
+    },
+    "sung_013.png": {
+      "original_filename": "replacement_sung_1027.png",
+      "source_group": "replacement",
+      "source_pixel_sha256": "e506d53c4582fa53b687f805c57304ef2c3c44ddb54dbc8da4d8be134a7b0b93",
+      "label": 1127,
+      "label_name": "Súng",
+      "taxon": "Nymphaea",
+      "label_provenance": "visual_review",
+      "confidence": "likely",
+      "label_note": "Ảnh thay thế từ Flower_11_anh_sung_CBIR_384x384.zip (image 1027.png). Hoa súng nhiều cánh nhọn xếp vòng quanh nhị vàng.",
+      "previous_filename": "image 128.png",
+      "identification_confidence": "likely",
+      "gbif_usage_key": 2882411
+    },
+    "sung_014.png": {
+      "original_filename": "replacement_sung_1028.png",
+      "source_group": "replacement",
+      "source_pixel_sha256": "199756042a68f8b65c3adfed2256eb3ada658b1cbafe7d51d9af171e128c2030",
+      "label": 1127,
+      "label_name": "Súng",
+      "taxon": "Nymphaea",
+      "label_provenance": "visual_review",
+      "confidence": "likely",
+      "label_note": "Ảnh thay thế từ Flower_11_anh_sung_CBIR_384x384.zip (image 1028.png). Hoa súng nhiều cánh nhọn xếp vòng quanh nhị vàng.",
+      "previous_filename": "image 214.png",
+      "identification_confidence": "likely",
+      "gbif_usage_key": 2882411
+    },
+    "sung_015.png": {
+      "original_filename": "replacement_sung_1029.png",
+      "source_group": "replacement",
+      "source_pixel_sha256": "aa750f009373ce5e6b57103394f0d85707757fff297cc8039b4aa23400b3364d",
+      "label": 1127,
+      "label_name": "Súng",
+      "taxon": "Nymphaea",
+      "label_provenance": "visual_review",
+      "confidence": "likely",
+      "label_note": "Ảnh thay thế từ Flower_11_anh_sung_CBIR_384x384.zip (image 1029.png). Hoa súng nhiều cánh nhọn xếp vòng quanh nhị vàng.",
+      "previous_filename": "image 295.png",
+      "identification_confidence": "likely",
+      "gbif_usage_key": 2882411
+    },
+    "sung_016.png": {
+      "original_filename": "replacement_sung_1030.png",
+      "source_group": "replacement",
+      "source_pixel_sha256": "6ad4d4a3326903f6ff6d6a424b28d91ce56e267b9c2cca67a1570d09e5158e93",
+      "label": 1127,
+      "label_name": "Súng",
+      "taxon": "Nymphaea",
+      "label_provenance": "visual_review",
+      "confidence": "likely",
+      "label_note": "Ảnh thay thế từ Flower_11_anh_sung_CBIR_384x384.zip (image 1030.png). Hoa súng nhiều cánh nhọn xếp vòng quanh nhị vàng.",
+      "previous_filename": "image 581.png",
+      "identification_confidence": "likely",
+      "gbif_usage_key": 2882411
     },
     "thu_mau_don_nhat_001.png": {
       "original_filename": "image_07272.png",
@@ -18446,33 +17489,6 @@
       "gbif_usage_key": 3016227,
       "previous_filename": "image 994.png",
       "identification_confidence": "source_category"
-    },
-    "thuoc_duoc_001.png": {
-      "original_filename": "image_0987.png",
-      "source_group": "secondary",
-      "source_pixel_sha256": "b04a0f7894f3425e75c3a8aab6050b92d32be36ee76d03240c3c8a1c5035baed",
-      "label": 1026,
-      "label_name": "Thược dược",
-      "taxon": "Dahlia pinnata",
-      "label_provenance": "visual_review",
-      "confidence": "likely",
-      "label_note": "Cánh kem xếp tầng, tâm cuộn vàng.",
-      "model_suggestions": {
-        "bioclip2": [
-          "Dahlia pinnata",
-          "Dahlia variabilis",
-          "Dahlia hortensis"
-        ],
-        "plantnet": [
-          "Dahlia pinnata",
-          "Chrysanthemum indicum"
-        ]
-      },
-      "gbif_usage_key": 5387142,
-      "visual_group": "Trắng và kem",
-      "visual_rank": 1,
-      "previous_filename": "image 6.png",
-      "identification_confidence": "likely"
     },
     "thuoc_duoc_bishop_001.png": {
       "original_filename": "image_02840.png",
@@ -19266,6 +18282,202 @@
       "previous_filename": "image 748.png",
       "identification_confidence": "source_category"
     },
+    "toc_tien_xanh_nigella_006.png": {
+      "original_filename": "replacement_toc_1050.png",
+      "source_group": "replacement",
+      "source_pixel_sha256": "920ba4d2778da31e219f50a8857a362160a765a500c2c9ff0baf16737756a83e",
+      "label": 1130,
+      "label_name": "Tóc tiên xanh Nigella",
+      "taxon": "Nigella damascena",
+      "label_provenance": "visual_review",
+      "confidence": "likely",
+      "label_note": "Ảnh thay thế từ Flower_14_anh_toc_tien_xanh_Nigella_CBIR_384x384.zip (image 1050.png). Hoa Nigella damascena xanh lam/tím nhạt cánh xếp sao quanh cụm nhụy phức tạp.",
+      "previous_filename": "image 915.png",
+      "identification_confidence": "likely",
+      "gbif_usage_key": 5371702
+    },
+    "toc_tien_xanh_nigella_007.png": {
+      "original_filename": "replacement_toc_1051.png",
+      "source_group": "replacement",
+      "source_pixel_sha256": "12d7ceed5c97f4fb431fab31b49d729f65c38b6a6c5ad2d5cf4ffdf336bded42",
+      "label": 1130,
+      "label_name": "Tóc tiên xanh Nigella",
+      "taxon": "Nigella damascena",
+      "label_provenance": "visual_review",
+      "confidence": "likely",
+      "label_note": "Ảnh thay thế từ Flower_14_anh_toc_tien_xanh_Nigella_CBIR_384x384.zip (image 1051.png). Hoa Nigella damascena xanh lam/tím nhạt cánh xếp sao quanh cụm nhụy phức tạp.",
+      "previous_filename": "image 307.png",
+      "identification_confidence": "likely",
+      "gbif_usage_key": 5371702
+    },
+    "toc_tien_xanh_nigella_008.png": {
+      "original_filename": "replacement_toc_1052.png",
+      "source_group": "replacement",
+      "source_pixel_sha256": "05b311aa322bc54a839c3ff367289528c8e263363d3475c0200a17d23d8c220f",
+      "label": 1130,
+      "label_name": "Tóc tiên xanh Nigella",
+      "taxon": "Nigella damascena",
+      "label_provenance": "visual_review",
+      "confidence": "likely",
+      "label_note": "Ảnh thay thế từ Flower_14_anh_toc_tien_xanh_Nigella_CBIR_384x384.zip (image 1052.png). Hoa Nigella damascena xanh lam/tím nhạt cánh xếp sao quanh cụm nhụy phức tạp.",
+      "previous_filename": "image 1000.png",
+      "identification_confidence": "likely",
+      "gbif_usage_key": 5371702
+    },
+    "toc_tien_xanh_nigella_009.png": {
+      "original_filename": "replacement_toc_1053.png",
+      "source_group": "replacement",
+      "source_pixel_sha256": "caa864fa420882e4a3d02a0a82d8d632d49737aebac1e527cba24c0680b3de79",
+      "label": 1130,
+      "label_name": "Tóc tiên xanh Nigella",
+      "taxon": "Nigella damascena",
+      "label_provenance": "visual_review",
+      "confidence": "likely",
+      "label_note": "Ảnh thay thế từ Flower_14_anh_toc_tien_xanh_Nigella_CBIR_384x384.zip (image 1053.png). Hoa Nigella damascena xanh lam/tím nhạt cánh xếp sao quanh cụm nhụy phức tạp.",
+      "previous_filename": "image 306.png",
+      "identification_confidence": "likely",
+      "gbif_usage_key": 5371702
+    },
+    "toc_tien_xanh_nigella_010.png": {
+      "original_filename": "replacement_toc_1054.png",
+      "source_group": "replacement",
+      "source_pixel_sha256": "8d9ea508c287b541cbea4da097495cec9f8c344c69bf5cb10a0fa8f8636d653d",
+      "label": 1130,
+      "label_name": "Tóc tiên xanh Nigella",
+      "taxon": "Nigella damascena",
+      "label_provenance": "visual_review",
+      "confidence": "likely",
+      "label_note": "Ảnh thay thế từ Flower_14_anh_toc_tien_xanh_Nigella_CBIR_384x384.zip (image 1054.png). Hoa Nigella damascena xanh lam/tím nhạt cánh xếp sao quanh cụm nhụy phức tạp.",
+      "previous_filename": "image 989.png",
+      "identification_confidence": "likely",
+      "gbif_usage_key": 5371702
+    },
+    "toc_tien_xanh_nigella_011.png": {
+      "original_filename": "replacement_toc_1055.png",
+      "source_group": "replacement",
+      "source_pixel_sha256": "41a4f8a86acaf2520df7c1124b013317ff805072c05009278ff511f76fab126a",
+      "label": 1130,
+      "label_name": "Tóc tiên xanh Nigella",
+      "taxon": "Nigella damascena",
+      "label_provenance": "visual_review",
+      "confidence": "likely",
+      "label_note": "Ảnh thay thế từ Flower_14_anh_toc_tien_xanh_Nigella_CBIR_384x384.zip (image 1055.png). Hoa Nigella damascena xanh lam/tím nhạt cánh xếp sao quanh cụm nhụy phức tạp.",
+      "previous_filename": "image 991.png",
+      "identification_confidence": "likely",
+      "gbif_usage_key": 5371702
+    },
+    "toc_tien_xanh_nigella_012.png": {
+      "original_filename": "replacement_toc_1056.png",
+      "source_group": "replacement",
+      "source_pixel_sha256": "e4be955c701974bbae06b9769700a99f13342bcaac280c974044a143ee58717b",
+      "label": 1130,
+      "label_name": "Tóc tiên xanh Nigella",
+      "taxon": "Nigella damascena",
+      "label_provenance": "visual_review",
+      "confidence": "likely",
+      "label_note": "Ảnh thay thế từ Flower_14_anh_toc_tien_xanh_Nigella_CBIR_384x384.zip (image 1056.png). Hoa Nigella damascena xanh lam/tím nhạt cánh xếp sao quanh cụm nhụy phức tạp.",
+      "previous_filename": "image 941.png",
+      "identification_confidence": "likely",
+      "gbif_usage_key": 5371702
+    },
+    "toc_tien_xanh_nigella_013.png": {
+      "original_filename": "replacement_toc_1057.png",
+      "source_group": "replacement",
+      "source_pixel_sha256": "2c71dd603091237df39c916f56ea7ba30e764c6167e43ad4e299f061ba2442f7",
+      "label": 1130,
+      "label_name": "Tóc tiên xanh Nigella",
+      "taxon": "Nigella damascena",
+      "label_provenance": "visual_review",
+      "confidence": "likely",
+      "label_note": "Ảnh thay thế từ Flower_14_anh_toc_tien_xanh_Nigella_CBIR_384x384.zip (image 1057.png). Hoa Nigella damascena xanh lam/tím nhạt cánh xếp sao quanh cụm nhụy phức tạp.",
+      "previous_filename": "image 96.png",
+      "identification_confidence": "likely",
+      "gbif_usage_key": 5371702
+    },
+    "toc_tien_xanh_nigella_014.png": {
+      "original_filename": "replacement_toc_1058.png",
+      "source_group": "replacement",
+      "source_pixel_sha256": "a5e125f31f0f7323e0bb1f5c3f0f823103731c4a67f0e5aa449b8f3abec3ee33",
+      "label": 1130,
+      "label_name": "Tóc tiên xanh Nigella",
+      "taxon": "Nigella damascena",
+      "label_provenance": "visual_review",
+      "confidence": "likely",
+      "label_note": "Ảnh thay thế từ Flower_14_anh_toc_tien_xanh_Nigella_CBIR_384x384.zip (image 1058.png). Hoa Nigella damascena xanh lam/tím nhạt cánh xếp sao quanh cụm nhụy phức tạp.",
+      "previous_filename": "image 973.png",
+      "identification_confidence": "likely",
+      "gbif_usage_key": 5371702
+    },
+    "toc_tien_xanh_nigella_015.png": {
+      "original_filename": "replacement_toc_1059.png",
+      "source_group": "replacement",
+      "source_pixel_sha256": "187730f03d58c80fc5268869c966951958888aa7d1fc134a367f7d51ebcf8c97",
+      "label": 1130,
+      "label_name": "Tóc tiên xanh Nigella",
+      "taxon": "Nigella damascena",
+      "label_provenance": "visual_review",
+      "confidence": "likely",
+      "label_note": "Ảnh thay thế từ Flower_14_anh_toc_tien_xanh_Nigella_CBIR_384x384.zip (image 1059.png). Hoa Nigella damascena xanh lam/tím nhạt cánh xếp sao quanh cụm nhụy phức tạp.",
+      "previous_filename": "image 631.png",
+      "identification_confidence": "likely",
+      "gbif_usage_key": 5371702
+    },
+    "toc_tien_xanh_nigella_016.png": {
+      "original_filename": "replacement_toc_1060.png",
+      "source_group": "replacement",
+      "source_pixel_sha256": "4261fb8bad454b0a0d8b76d6aeff5fc3f7a48b6cd3737e154cc8c7b970076826",
+      "label": 1130,
+      "label_name": "Tóc tiên xanh Nigella",
+      "taxon": "Nigella damascena",
+      "label_provenance": "visual_review",
+      "confidence": "likely",
+      "label_note": "Ảnh thay thế từ Flower_14_anh_toc_tien_xanh_Nigella_CBIR_384x384.zip (image 1060.png). Hoa Nigella damascena xanh lam/tím nhạt cánh xếp sao quanh cụm nhụy phức tạp.",
+      "previous_filename": "image 170.png",
+      "identification_confidence": "likely",
+      "gbif_usage_key": 5371702
+    },
+    "toc_tien_xanh_nigella_017.png": {
+      "original_filename": "replacement_toc_1061.png",
+      "source_group": "replacement",
+      "source_pixel_sha256": "a25d4f9c9d1a3e1f1e264a6f9e83ef6db0068ee96629c566cb281f51016ba63e",
+      "label": 1130,
+      "label_name": "Tóc tiên xanh Nigella",
+      "taxon": "Nigella damascena",
+      "label_provenance": "visual_review",
+      "confidence": "likely",
+      "label_note": "Ảnh thay thế từ Flower_14_anh_toc_tien_xanh_Nigella_CBIR_384x384.zip (image 1061.png). Hoa Nigella damascena xanh lam/tím nhạt cánh xếp sao quanh cụm nhụy phức tạp.",
+      "previous_filename": "image 945.png",
+      "identification_confidence": "likely",
+      "gbif_usage_key": 5371702
+    },
+    "toc_tien_xanh_nigella_018.png": {
+      "original_filename": "replacement_toc_1062.png",
+      "source_group": "replacement",
+      "source_pixel_sha256": "d95e506451bf19a1cb450e505cb386cf1e75c20ff9f2152ef1d13524ea38d5dc",
+      "label": 1130,
+      "label_name": "Tóc tiên xanh Nigella",
+      "taxon": "Nigella damascena",
+      "label_provenance": "visual_review",
+      "confidence": "likely",
+      "label_note": "Ảnh thay thế từ Flower_14_anh_toc_tien_xanh_Nigella_CBIR_384x384.zip (image 1062.png). Hoa Nigella damascena xanh lam/tím nhạt cánh xếp sao quanh cụm nhụy phức tạp.",
+      "previous_filename": "image 681.png",
+      "identification_confidence": "likely",
+      "gbif_usage_key": 5371702
+    },
+    "toc_tien_xanh_nigella_019.png": {
+      "original_filename": "replacement_toc_1063.png",
+      "source_group": "replacement",
+      "source_pixel_sha256": "a84a62a74d2d22ab41f303fa45c265f9795b8ea7f6a162c438af79a41a405157",
+      "label": 1130,
+      "label_name": "Tóc tiên xanh Nigella",
+      "taxon": "Nigella damascena",
+      "label_provenance": "visual_review",
+      "confidence": "likely",
+      "label_note": "Ảnh thay thế từ Flower_14_anh_toc_tien_xanh_Nigella_CBIR_384x384.zip (image 1063.png). Hoa Nigella damascena xanh lam/tím nhạt cánh xếp sao quanh cụm nhụy phức tạp.",
+      "previous_filename": "image 624.png",
+      "identification_confidence": "likely",
+      "gbif_usage_key": 5371702
+    },
     "tra_mi_001.png": {
       "original_filename": "image_07599.png",
       "source_group": "numbered",
@@ -19642,33 +18854,6 @@
       "previous_filename": "image 882.png",
       "identification_confidence": "source_category"
     },
-    "uat_kim_huong_dai_001.png": {
-      "original_filename": "image_24917.png",
-      "source_group": "secondary",
-      "source_pixel_sha256": "91090c49dec8844a2ab63c671035132e896a452802ee318afa924437c39566a6",
-      "label": 1109,
-      "label_name": "Uất kim hương dại",
-      "taxon": "Tulipa sylvestris",
-      "label_provenance": "visual_review",
-      "confidence": "uncertain",
-      "label_note": "Sáu phiến nhọn vàng, tâm cùng màu.",
-      "model_suggestions": {
-        "bioclip2": [
-          "Tulipa sylvestris",
-          "Tulipa turgaica",
-          "Tulipa caucasica"
-        ],
-        "plantnet": [
-          "Tulipa clusiana",
-          "Tulipa sylvestris"
-        ]
-      },
-      "gbif_usage_key": 5299536,
-      "visual_group": "Vàng",
-      "visual_rank": 22,
-      "previous_filename": "image 755.png",
-      "identification_confidence": "uncertain"
-    },
     "van_tho_001.png": {
       "original_filename": "image_05010.png",
       "source_group": "numbered",
@@ -19776,105 +18961,6 @@
       "gbif_usage_key": 3088468,
       "previous_filename": "image 521.png",
       "identification_confidence": "source_category"
-    },
-    "veronica_ba_tu_001.png": {
-      "original_filename": "replacement_ce049a3_0298.png",
-      "source_group": "replacement",
-      "source_pixel_sha256": "07fa951e73f0992e753c9219c12d78be7092db8c62178696eeff08cd18ec090a",
-      "label": 1111,
-      "label_name": "Veronica Ba Tư",
-      "taxon": "Veronica persica",
-      "label_provenance": "visual_review",
-      "confidence": "likely",
-      "label_note": "Bốn thùy bất đối xứng, gân lam.",
-      "model_suggestions": {
-        "bioclip2": [
-          "Veronica persica",
-          "Veronica filiformis",
-          "Veronica syriaca"
-        ],
-        "plantnet": [
-          "Veronica persica",
-          "Veronica praecox"
-        ]
-      },
-      "gbif_usage_key": 3172077,
-      "previous_filename": "image 298.png",
-      "identification_confidence": "likely"
-    },
-    "veronica_xanh_001.png": {
-      "original_filename": "replacement_ce049a3_0320.png",
-      "source_group": "replacement",
-      "source_pixel_sha256": "3da0b0de56ffcd90e1dd8948a29236be45736b7ac09bb32f5f50c5167c33cdb8",
-      "label": 1110,
-      "label_name": "Veronica xanh",
-      "taxon": "Veronica chamaedrys",
-      "label_provenance": "visual_review",
-      "confidence": "uncertain",
-      "label_note": "Hai nhị dài, họng trắng có gân.",
-      "model_suggestions": {
-        "bioclip2": [
-          "Veronica vindobonensis",
-          "Veronica chamaedrys",
-          "Veronica ceratocarpa"
-        ],
-        "plantnet": [
-          "Veronica praecox",
-          "Veronica chamaedrys"
-        ]
-      },
-      "gbif_usage_key": 7874883,
-      "previous_filename": "image 320.png",
-      "identification_confidence": "uncertain"
-    },
-    "vi_o_let_chan_chim_001.png": {
-      "original_filename": "replacement_ce049a3_0661.png",
-      "source_group": "replacement",
-      "source_pixel_sha256": "f005b59cc2f5edaa56819d54d9f13c2fbeda500a9ec042d328041498a7dc7b03",
-      "label": 1113,
-      "label_name": "Vi-ô-lét chân chim",
-      "taxon": "Viola pedata",
-      "label_provenance": "visual_review",
-      "confidence": "uncertain",
-      "label_note": "Cánh dưới có vân, tâm cam nhô.",
-      "model_suggestions": {
-        "bioclip2": [
-          "Viola pedata",
-          "Viola edulis",
-          "Viola greenei"
-        ],
-        "plantnet": [
-          "Viola bubanii"
-        ]
-      },
-      "gbif_usage_key": 5331278,
-      "previous_filename": "image 661.png",
-      "identification_confidence": "uncertain"
-    },
-    "vi_o_let_vang_001.png": {
-      "original_filename": "replacement_ce049a3_0284.png",
-      "source_group": "replacement",
-      "source_pixel_sha256": "3ae6fd1f659c6a102f19e2636b53e84c61720a4f766198b00453aea134e706c9",
-      "label": 1112,
-      "label_name": "Vi-ô-lét vàng",
-      "taxon": "Viola biflora",
-      "label_provenance": "visual_review",
-      "confidence": "likely",
-      "label_note": "Cánh dưới có vân chỉ mật sẫm.",
-      "model_suggestions": {
-        "bioclip2": [
-          "Viola biflora",
-          "Viola caucasica",
-          "Viola crassa"
-        ],
-        "plantnet": [
-          "Viola biflora",
-          "Viola reichenbachiana"
-        ]
-      },
-      "gbif_usage_key": 5331325,
-      "previous_filename": "image 284.png",
-      "identification_confidence": "likely"
     }
   },
   "retired_source_sha256": [
