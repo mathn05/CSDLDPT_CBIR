@@ -120,6 +120,25 @@ class GalleryMetadataTests(unittest.TestCase):
             _rename_previous_gallery(connection, names, batch, ["c"*64])
         cursor.executemany.assert_called_once()
 
+    def test_same_name_replacements_and_label_renames_merge_in_either_order(self):
+        connection = MagicMock()
+        batch = [dict(filename="new.png", renamed_from="old.png", source_pixel_sha256="a"*64),
+                 dict(filename="rose.png", source_pixel_sha256="b"*64, replaces_source_sha256="c"*64)]
+        for name in ("old.png", "new.png"):
+            for digest in ("b"*64, "c"*64):
+                connection.execute.return_value.fetchall.return_value = [
+                    (1, name, "a"*64), (2, "rose.png", digest)]
+                _rename_previous_gallery(connection, {name, "rose.png"}, batch, ["d"*64])
+                expected = [("new.png", 1)] if name == "old.png" else []
+                if digest == "c"*64:
+                    expected.append(("retired:2:" + digest, 2))
+                cursor = connection.cursor.return_value.__enter__.return_value
+                self.assertEqual(cursor.executemany.call_args.args[1], expected)
+        connection.execute.return_value.fetchall.return_value = [
+            (1, "old.png", "a"*64), (2, "rose.png", "e"*64)]
+        with self.assertRaisesRegex(ValueError, "RGB match"):
+            _rename_previous_gallery(connection, {"old.png", "rose.png"}, batch, ["d"*64])
+
     def test_replacement_retires_only_verified_old_ids(self):
         connection = MagicMock()
         names = {"old.png", "kept.png"}

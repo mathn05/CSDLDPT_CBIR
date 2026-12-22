@@ -93,12 +93,18 @@ def _rename_previous_gallery(connection, existing_names, metadata, retired=()):
     if len(rows) != len(metadata) or {name for _, name, _ in rows} != existing_names:
         raise ValueError('Cannot rename the gallery without a verified one-to-one RGB match.')
     active_hashes = {digest for _, _, digest in rows}
-    # A label-only revision preserves every active photo, including later imports.
-    # The retirement list describes the earlier replacement batch only.
-    if active_hashes == set(by_digest):
-        retained, retired = by_digest, set()
-    elif (len(retained) + len(retired) != len(metadata) or retired.intersection(by_digest)
-          or active_hashes != set(retained) | retired):
+    # Some installations already received the first replacement batch. The
+    # same-name replacements can arrive independently of the label renames.
+    if retired.isdisjoint(active_hashes):
+        retained, retired = by_digest.copy(), set()
+    replaced = {}
+    for digest, item in list(retained.items()):
+        prior = item.get('replaces_source_sha256')
+        if prior and prior in active_hashes and digest not in active_hashes:
+            replaced[prior] = retained.pop(digest)
+    if (len(retained) + len(retired) + len(replaced) != len(metadata)
+            or retired.intersection(by_digest) or set(replaced).intersection(by_digest)
+            or active_hashes != set(retained) | retired | set(replaced)):
         raise ValueError('Cannot rename the gallery without a verified one-to-one RGB match.')
     updates = []
     for identity, name, digest in rows:
@@ -106,9 +112,12 @@ def _rename_previous_gallery(connection, existing_names, metadata, retired=()):
             # Keep historical foreign keys. A new photo at the same path needs a new ID.
             updates.append((f'retired:{identity}:{digest}', identity))
             continue
-        item = retained[digest]
+        item = replaced.get(digest) or retained[digest]
         if name not in (item.get('previous_filename'), item.get('renamed_from'), item['filename']):
             raise ValueError('Unexpected filename for a retained RGB match.')
+        if digest in replaced:
+            updates.append((f'retired:{identity}:{digest}', identity))
+            continue
         if name != item['filename']:
             if item['filename'] in existing_names:
                 raise ValueError('Rename target already belongs to another gallery image.')
@@ -180,7 +189,7 @@ def publish_index(repository, data):
         existing_names = {row[0] for row in connection.execute(
             "SELECT filename FROM flower_images WHERE filename NOT LIKE 'retired:%'"
         ).fetchall()}
-        if existing_names - names:
+        if existing_names - names or (existing_names and any(m.get('replaces_source_sha256') for m in metadata)):
             manifest = json.loads((image_dir.parent / 'metadata.json').read_bytes())
             _rename_previous_gallery(connection, existing_names, metadata, manifest.get('retired_source_sha256', ()))
 

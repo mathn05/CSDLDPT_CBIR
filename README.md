@@ -70,7 +70,8 @@ Kênh alpha khớp từng pixel với mask PNG một kênh. Màu RGB của vùng
 
 | Trường | Ý nghĩa |
 |---|---|
-| `previous_filename` | Tên cũ của 902 ảnh được giữ lại. Ảnh mới không mang tên cũ của ảnh bị loại |
+| `previous_filename` | Tên đánh số trước khi phân nhóm, dùng để đối chiếu lịch sử. Khi có thay ảnh, kiểm tra thêm mã băm RGB |
+| `replaces_source_sha256` | Mã băm RGB trước khi thay ảnh cùng tên ở nhóm Hải quỳ rừng, Trà mi và Hồng |
 | `original_filename` | Tên nguồn hoặc mã nội bộ khi chưa xác minh được tên gốc |
 | `source_group` | Nhóm xuất xứ để phân biệt các mã tệp trùng số |
 | `label`, `label_name`, `taxon` | Mã tra cứu, tên Việt và tên phân loại tham chiếu. Một chi có thể gồm nhiều loài |
@@ -83,15 +84,15 @@ Kênh alpha khớp từng pixel với mask PNG một kênh. Màu RGB của vùng
 | `gbif_usage_key` | Mã tên tra được trên GBIF nếu có. Không xác minh loài từ ảnh |
 | `source_pixel_sha256` | SHA-256 của RGB 384 × 384 trước tách nền |
 
-Trong 500 ảnh đầu theo tên, 402 ảnh giữ nguyên và 98 ảnh được thay. Có 28 nhóm với ít nhất 5 ảnh mỗi nhóm. 500 ảnh sau giữ nguyên. Toàn kho có 803 ảnh thuộc 63 lớp [Oxford Flowers 102](https://www.robots.ox.ac.uk/~vgg/data/flowers/102/), gồm 792 ảnh đối chiếu bằng SIFT và RANSAC và 11 ảnh nhập trực tiếp. Trường `labels_sha256` lưu mã băm của `imagelabels.mat`. Khi đánh giá theo nhãn Oxford, chỉ lấy hai loại nguồn Oxford trong `label_provenance`. Có 802 lượt hỏi hợp lệ sau khi loại ảnh tự khớp.
+Trong 500 ảnh đầu theo tên, 402 ảnh giữ nguyên và 98 ảnh được thay. Có 28 nhóm với ít nhất 5 ảnh mỗi nhóm. Trong 500 ảnh sau, 3 ảnh Hải quỳ rừng, 5 ảnh Trà mi và 1 ảnh Hồng đã được thay. Toàn kho có 794 ảnh thuộc 63 lớp [Oxford Flowers 102](https://www.robots.ox.ac.uk/~vgg/data/flowers/102/), gồm 783 ảnh đối chiếu bằng SIFT và RANSAC và 11 ảnh nhập trực tiếp. Trường `labels_sha256` lưu mã băm của `imagelabels.mat`. Khi đánh giá theo nhãn Oxford, chỉ lấy hai loại nguồn Oxford trong `label_provenance`. Có 793 lượt hỏi hợp lệ sau khi loại ảnh tự khớp.
 
-87 ảnh từ [iNaturalist](https://www.inaturalist.org/) dùng mã nhóm để tra cứu. Thông tin phân loại theo từng quan sát có thể chi tiết hơn tên nhóm. Trường `inat_quality_grade` cho biết trạng thái quan sát khi rà soát. 110 ảnh nhận diện từ hình dùng mã nội bộ từ 1001. Nhãn không tham gia tính khoảng cách. Toàn kho có 853 ảnh ở mức `source_category`, 45 ảnh ở mức `likely` và 102 ảnh ở mức `uncertain`.
+87 ảnh từ [iNaturalist](https://www.inaturalist.org/) dùng mã nhóm để tra cứu. Thông tin phân loại theo từng quan sát có thể chi tiết hơn tên nhóm. Trường `inat_quality_grade` cho biết trạng thái quan sát khi rà soát. 119 ảnh nhận diện từ hình dùng mã nội bộ từ 1001. Nhãn không tham gia tính khoảng cách. Toàn kho có 844 ảnh ở mức `source_category`, 54 ảnh ở mức `likely` và 102 ảnh ở mức `uncertain`.
 
 Nhóm Cẩm quỳ dùng tên `cam_quy_001.png` đến `cam_quy_014.png`. Trường `renamed_from` lưu tên tệp trước lần sửa nhãn này. Khi lập lại chỉ mục sau khi đổi tên, hệ thống kiểm tra mã băm của toàn bộ ảnh và giữ nguyên mã cơ sở dữ liệu.
 
 **Nguồn và quyền sử dụng** của từng ảnh mới nằm trong [metadata.json](dataset/metadata.json), gồm trang nguồn, tác giả, giấy phép và vùng cắt `crop_xyxy`. Ảnh được cắt vuông, đổi kích thước và tách nền. Trong 87 ảnh iNaturalist có 64 ảnh CC BY, 19 ảnh CC0 và 4 ảnh CC BY-NC. Bốn ảnh CC BY-NC chỉ được dùng cho mục đích phi thương mại theo giấy phép. Xem điều kiện riêng của Oxford cho ảnh từ bộ đó.
 
-Chạy `main.py --index` khi nâng cấp kho cũ. Hệ thống sao lưu PostgreSQL và kiểm tra mã băm RGB của toàn bộ kho trước khi chuyển tên. 902 ảnh giữ nguyên mã cơ sở dữ liệu. Trường `retired_source_sha256` xác định các ảnh đã loại. Các bản ghi lịch sử của chúng được giữ riêng với tiền tố `retired:` để ảnh mới nhận mã riêng, kể cả khi dùng lại tên tệp. Chỉ mục đang hoạt động có 1.000 ảnh.
+Chạy `main.py --index` khi nâng cấp kho cũ. Hệ thống sao lưu PostgreSQL và kiểm tra mã băm RGB của toàn bộ kho trước khi chuyển tên. Ảnh giữ nguyên nội dung sẽ giữ mã cơ sở dữ liệu. Trường `retired_source_sha256` xác định 98 ảnh đã loại ở đợt đầu, còn `replaces_source_sha256` xác định 9 ảnh đã thay ở đợt tiếp theo. Các bản ghi lịch sử của chúng được giữ riêng với tiền tố `retired:` để ảnh mới nhận mã riêng, kể cả khi dùng lại tên tệp. Chỉ mục đang hoạt động có 1.000 ảnh.
 
 ### Cập nhật dữ liệu
 
