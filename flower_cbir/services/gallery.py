@@ -133,7 +133,8 @@ def load_gallery_metadata(dataset_dir, filenames):
                                       "oxford_id", "match_inliers", "match_correlation",
                                       "model_suggestions", "oxford_category", "gbif_usage_key",
                                       "previous_filename", "identification_confidence", "photo_id",
-                                      "source_page", "attribution", "license") if k in entry},
+                                      "source_page", "attribution", "license", "renamed_from",
+                                      "inat_quality_grade", "inat_community_taxon") if k in entry},
         }
     for slug, numbers in sequences.items():
         if numbers != set(range(1, len(numbers) + 1)):

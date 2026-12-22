@@ -14,7 +14,12 @@
     "rhodohypoxis": "https://pza.sanbi.org/rhodohypoxis-baurii",
     "trollius": "https://cornellbotanicgardens.org/plant/american-globeflower",
     "dianthus": "https://naturblick.museumfuernaturkunde.berlin/species/portrait/520?lang=en",
-    "papaver": "https://vicflora.rbg.vic.gov.au/flora/taxon/470b92eb-6f86-4d7c-8efd-d49026fc8f1b"
+    "papaver": "https://vicflora.rbg.vic.gov.au/flora/taxon/470b92eb-6f86-4d7c-8efd-d49026fc8f1b",
+    "malva_trimestris": "https://www.rhs.org.uk/plants/507309/malva-trimestris/details",
+    "gazania": "https://www.rhs.org.uk/plants/86144/gazania-rigens/details",
+    "daisy_comparison": "https://naturescalendar.woodlandtrust.org.uk/what-we-record-and-why/species-we-record/flowers/oxeye-daisy/",
+    "calystegia": "https://flora-burren.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=37768",
+    "pink_primrose": "https://plantfinder.mobot.org/PlantFinderDetails.aspx?ht=2&isprofile=0&taxonid=263436"
   },
   "label_policy": {
     "oxford_image_match": "Oxford category ID confirmed by matching the photograph. Taxon is an interpretation of the category, not a species certification.",
@@ -24,7 +29,10 @@
     "previous_filename": "Legacy CBIR name for retained images only.",
     "filename": "Vietnamese name and a three-digit sequence per group. Replacement photos keep their assigned slots.",
     "iNaturalist_observation": "Taxon reported by the observation. The numeric label is a gallery group, not an Oxford ground truth record.",
-    "Oxford_imagelabels.mat": "Direct import from Oxford Flowers 102 with the original image and category IDs."
+    "Oxford_imagelabels.mat": "Direct import from Oxford Flowers 102 with the original image and category IDs.",
+    "renamed_from": "Name immediately before the label correction. The original numbered CBIR name, if any, remains in previous_filename.",
+    "inat_quality_grade": "Observation status on 2026-12-22. A grade describes the record, not certainty of species identification. inat_community_taxon is provided only when available.",
+    "taxon": "Source identification or working interpretation for the display group. Consult identification_confidence and label_note for unresolved cases."
   },
   "images": {
     "anh_thao_001.png": {
@@ -126,7 +134,9 @@
       ],
       "confidence": "source",
       "identification_confidence": "source_category",
-      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR."
+      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR.",
+      "inat_quality_grade": "research",
+      "inat_community_taxon": "Primula vulgaris"
     },
     "anh_thao_006.png": {
       "original_filename": "188949589.jpeg",
@@ -155,7 +165,9 @@
       ],
       "confidence": "source",
       "identification_confidence": "source_category",
-      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR."
+      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR.",
+      "inat_quality_grade": "research",
+      "inat_community_taxon": "Primula vulgaris"
     },
     "anh_thao_chieu_hong_001.png": {
       "original_filename": "image_06768.png",
@@ -170,10 +182,10 @@
       "oxford_category": "pink primrose",
       "match_inliers": 405,
       "match_correlation": 0.9992,
-      "label_note": "Khớp ảnh Oxford và mã tra trực tiếp từ imagelabels.mat.",
+      "label_note": "Bốn cánh màu hồng và đầu nhụy chia bốn phù hợp với Oenothera. Họng hoa hồng đậm, thiếu kích thước và lá để phân biệt với Oenothera rosea. Giữ nhóm pink primrose của Oxford.",
       "gbif_usage_key": 3188859,
       "previous_filename": "image 810.png",
-      "identification_confidence": "source_category"
+      "identification_confidence": "uncertain"
     },
     "anh_thao_chieu_hong_002.png": {
       "original_filename": "image_06753.png",
@@ -490,7 +502,9 @@
       ],
       "confidence": "source",
       "identification_confidence": "source_category",
-      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR."
+      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR.",
+      "inat_quality_grade": "research",
+      "inat_community_taxon": "Oenothera speciosa"
     },
     "anh_thao_chieu_hong_019.png": {
       "original_filename": "688419689.jpg",
@@ -519,7 +533,9 @@
       ],
       "confidence": "source",
       "identification_confidence": "source_category",
-      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR."
+      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR.",
+      "inat_quality_grade": "research",
+      "inat_community_taxon": "Oenothera speciosa"
     },
     "anh_thao_chieu_hong_020.png": {
       "original_filename": "269389995.jpeg",
@@ -548,7 +564,9 @@
       ],
       "confidence": "source",
       "identification_confidence": "source_category",
-      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR."
+      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR.",
+      "inat_quality_grade": "research",
+      "inat_community_taxon": "Oenothera speciosa"
     },
     "anh_thao_chieu_hong_021.png": {
       "original_filename": "687177473.jpg",
@@ -577,7 +595,9 @@
       ],
       "confidence": "source",
       "identification_confidence": "source_category",
-      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR."
+      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR.",
+      "inat_quality_grade": "research",
+      "inat_community_taxon": "Oenothera speciosa"
     },
     "anh_thao_chieu_hong_022.png": {
       "original_filename": "263121639.jpeg",
@@ -606,7 +626,9 @@
       ],
       "confidence": "source",
       "identification_confidence": "source_category",
-      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR."
+      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR.",
+      "inat_quality_grade": "research",
+      "inat_community_taxon": "Oenothera speciosa"
     },
     "anh_thao_chieu_hong_023.png": {
       "original_filename": "498942394.jpeg",
@@ -635,7 +657,9 @@
       ],
       "confidence": "source",
       "identification_confidence": "source_category",
-      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR."
+      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR.",
+      "inat_quality_grade": "research",
+      "inat_community_taxon": "Oenothera speciosa"
     },
     "anh_thao_chieu_hong_024.png": {
       "original_filename": "62644567.jpg",
@@ -664,7 +688,9 @@
       ],
       "confidence": "source",
       "identification_confidence": "source_category",
-      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR."
+      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR.",
+      "inat_quality_grade": "research",
+      "inat_community_taxon": "Oenothera speciosa"
     },
     "anh_thao_chieu_hong_025.png": {
       "original_filename": "630484344.jpg",
@@ -693,7 +719,9 @@
       ],
       "confidence": "source",
       "identification_confidence": "source_category",
-      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR."
+      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR.",
+      "inat_quality_grade": "research",
+      "inat_community_taxon": "Oenothera speciosa"
     },
     "anh_tuc_california_001.png": {
       "original_filename": "image_03280.png",
@@ -1284,7 +1312,9 @@
       ],
       "confidence": "source",
       "identification_confidence": "source_category",
-      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR."
+      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR.",
+      "inat_quality_grade": "research",
+      "inat_community_taxon": "Papaver rhoeas"
     },
     "anh_tuc_dong_004.png": {
       "original_filename": "image_06512.png",
@@ -1637,7 +1667,9 @@
       ],
       "confidence": "source",
       "identification_confidence": "source_category",
-      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR."
+      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR.",
+      "inat_quality_grade": "research",
+      "inat_community_taxon": "Romneya coulteri"
     },
     "atiso_001.png": {
       "original_filename": "352274183.jpeg",
@@ -1666,7 +1698,9 @@
       ],
       "confidence": "source",
       "identification_confidence": "source_category",
-      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR."
+      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR.",
+      "inat_quality_grade": "research",
+      "inat_community_taxon": "Cynara cardunculus"
     },
     "atiso_002.png": {
       "original_filename": "image_04145.png",
@@ -1929,7 +1963,9 @@
       ],
       "confidence": "source",
       "identification_confidence": "source_category",
-      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR."
+      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR.",
+      "inat_quality_grade": "research",
+      "inat_community_taxon": "Ipomoea purpurea"
     },
     "bim_bim_005.png": {
       "original_filename": "image_02500.png",
@@ -2016,10 +2052,10 @@
       "oxford_category": "morning glory",
       "match_inliers": 317,
       "match_correlation": 0.9987,
-      "label_note": "Khớp ảnh Oxford và mã tra trực tiếp từ imagelabels.mat.",
+      "label_note": "Oxford ghi morning glory. Tràng hồng có năm dải trắng cũng gặp ở Calystegia. Thiếu ảnh lá bắc và đài để phân biệt với Ipomoea. Giữ tên chung Bìm bìm.",
       "gbif_usage_key": 2928509,
       "previous_filename": "image 252.png",
-      "identification_confidence": "source_category"
+      "identification_confidence": "uncertain"
     },
     "bim_bim_010.png": {
       "original_filename": "image_02524.png",
@@ -2408,7 +2444,9 @@
       ],
       "confidence": "source",
       "identification_confidence": "source_category",
-      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR."
+      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR.",
+      "inat_quality_grade": "research",
+      "inat_community_taxon": "Ipomoea purpurea"
     },
     "bim_bim_031.png": {
       "original_filename": "758014168.jpg",
@@ -2437,7 +2475,9 @@
       ],
       "confidence": "source",
       "identification_confidence": "source_category",
-      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR."
+      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR.",
+      "inat_quality_grade": "research",
+      "inat_community_taxon": "Ipomoea purpurea"
     },
     "bim_bim_032.png": {
       "original_filename": "174930657.jpg",
@@ -2466,7 +2506,9 @@
       ],
       "confidence": "source",
       "identification_confidence": "source_category",
-      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR."
+      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR.",
+      "inat_quality_grade": "research",
+      "inat_community_taxon": "Ipomoea purpurea"
     },
     "bim_bim_033.png": {
       "original_filename": "743836381.jpg",
@@ -2495,7 +2537,9 @@
       ],
       "confidence": "source",
       "identification_confidence": "source_category",
-      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR."
+      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR.",
+      "inat_quality_grade": "research",
+      "inat_community_taxon": "Ipomoea purpurea"
     },
     "bim_bim_034.png": {
       "original_filename": "25765115.jpg",
@@ -2524,7 +2568,9 @@
       ],
       "confidence": "source",
       "identification_confidence": "source_category",
-      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR."
+      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR.",
+      "inat_quality_grade": "research",
+      "inat_community_taxon": "Ipomoea purpurea"
     },
     "bim_bim_035.png": {
       "original_filename": "255985420.jpg",
@@ -2553,7 +2599,9 @@
       ],
       "confidence": "source",
       "identification_confidence": "source_category",
-      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR."
+      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR.",
+      "inat_quality_grade": "research",
+      "inat_community_taxon": "Ipomoea purpurea"
     },
     "bim_bim_036.png": {
       "original_filename": "682933680.jpg",
@@ -2582,7 +2630,9 @@
       ],
       "confidence": "source",
       "identification_confidence": "source_category",
-      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR."
+      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR.",
+      "inat_quality_grade": "research",
+      "inat_community_taxon": "Ipomoea purpurea"
     },
     "bim_bim_037.png": {
       "original_filename": "59910314.jpg",
@@ -2611,7 +2661,9 @@
       ],
       "confidence": "source",
       "identification_confidence": "source_category",
-      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR."
+      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR.",
+      "inat_quality_grade": "research",
+      "inat_community_taxon": "Ipomoea purpurea"
     },
     "bim_bim_la_bac_001.png": {
       "original_filename": "347419707.jpeg",
@@ -2640,7 +2692,9 @@
       ],
       "confidence": "source",
       "identification_confidence": "source_category",
-      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR."
+      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR.",
+      "inat_quality_grade": "research",
+      "inat_community_taxon": "Convolvulus cneorum"
     },
     "bim_bim_la_bac_002.png": {
       "original_filename": "485739963.jpeg",
@@ -2669,7 +2723,9 @@
       ],
       "confidence": "source",
       "identification_confidence": "source_category",
-      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR."
+      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR.",
+      "inat_quality_grade": "casual",
+      "inat_community_taxon": "Convolvulus cneorum"
     },
     "bim_bim_la_bac_003.png": {
       "original_filename": "image_06108.png",
@@ -2824,7 +2880,9 @@
       ],
       "confidence": "source",
       "identification_confidence": "source_category",
-      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR."
+      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR.",
+      "inat_quality_grade": "casual",
+      "inat_community_taxon": "Convolvuloideae"
     },
     "bim_bim_la_bac_011.png": {
       "original_filename": "317876603.jpg",
@@ -2853,7 +2911,9 @@
       ],
       "confidence": "source",
       "identification_confidence": "source_category",
-      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR."
+      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR.",
+      "inat_quality_grade": "casual",
+      "inat_community_taxon": "Convolvulus"
     },
     "bim_bim_la_bac_012.png": {
       "original_filename": "image_06140.png",
@@ -3019,7 +3079,9 @@
       ],
       "confidence": "source",
       "identification_confidence": "source_category",
-      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR."
+      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR.",
+      "inat_quality_grade": "research",
+      "inat_community_taxon": "Aquilegia coerulea"
     },
     "bo_cong_anh_chau_au_001.png": {
       "original_filename": "image_06565.png",
@@ -3735,8 +3797,9 @@
         768
       ],
       "confidence": "source",
-      "identification_confidence": "source_category",
-      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR."
+      "identification_confidence": "likely",
+      "label_note": "iNaturalist ghi Taraxacum officinale và đang chờ thêm định danh. Giữ nhóm Bồ công anh châu Âu, chưa xác nhận đến loài.",
+      "inat_quality_grade": "needs_id"
     },
     "bo_cong_anh_chau_au_039.png": {
       "original_filename": "image_06531.jpg",
@@ -4478,7 +4541,8 @@
       ],
       "confidence": "source",
       "identification_confidence": "source_category",
-      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR."
+      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR.",
+      "inat_quality_grade": "casual"
     },
     "cam_chuong_002.png": {
       "original_filename": "image_06916.png",
@@ -4543,7 +4607,9 @@
       ],
       "confidence": "source",
       "identification_confidence": "source_category",
-      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR."
+      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR.",
+      "inat_quality_grade": "casual",
+      "inat_community_taxon": "Caryophyllaceae"
     },
     "cam_chuong_005.png": {
       "original_filename": "image_06909.png",
@@ -4653,12 +4719,12 @@
       "previous_filename": "image 980.png",
       "identification_confidence": "source_category"
     },
-    "cam_quy_than_bui_001.png": {
+    "cam_quy_001.png": {
       "original_filename": "image_02899.png",
       "source_group": "numbered",
       "source_pixel_sha256": "360ab15cb388699cfe1b540cb06125e9aecfb9140f0ad738ae9220d94564f8fc",
       "label": 86,
-      "label_name": "Cẩm quỳ thân bụi",
+      "label_name": "Cẩm quỳ",
       "taxon": "Malva",
       "label_provenance": "oxford_image_match",
       "confidence": "source",
@@ -4666,17 +4732,18 @@
       "oxford_category": "tree mallow",
       "match_inliers": 371,
       "match_correlation": 0.9993,
-      "label_note": "Khớp ảnh Oxford và mã tra trực tiếp từ imagelabels.mat.",
+      "label_note": "Ảnh khớp lớp tree mallow của Oxford. Nhóm Malva có nhiều dạng sinh trưởng. Ảnh hoa đơn lẻ chưa xác định được dạng thân hoặc loài.",
       "gbif_usage_key": 3152364,
       "previous_filename": "image 312.png",
-      "identification_confidence": "source_category"
+      "identification_confidence": "source_category",
+      "renamed_from": "cam_quy_than_bui_001.png"
     },
-    "cam_quy_than_bui_002.png": {
+    "cam_quy_002.png": {
       "original_filename": "image_02904.png",
       "source_group": "numbered",
       "source_pixel_sha256": "329649e67f935203ca5b52a60e448521289cd583ab581ffc151155f9b9f424d8",
       "label": 86,
-      "label_name": "Cẩm quỳ thân bụi",
+      "label_name": "Cẩm quỳ",
       "taxon": "Malva",
       "label_provenance": "oxford_image_match",
       "confidence": "source",
@@ -4684,17 +4751,18 @@
       "oxford_category": "tree mallow",
       "match_inliers": 227,
       "match_correlation": 0.9961,
-      "label_note": "Khớp ảnh Oxford và mã tra trực tiếp từ imagelabels.mat.",
+      "label_note": "Ảnh khớp lớp tree mallow của Oxford. Nhóm Malva có nhiều dạng sinh trưởng. Ảnh hoa đơn lẻ chưa xác định được dạng thân hoặc loài.",
       "gbif_usage_key": 3152364,
       "previous_filename": "image 313.png",
-      "identification_confidence": "source_category"
+      "identification_confidence": "source_category",
+      "renamed_from": "cam_quy_than_bui_002.png"
     },
-    "cam_quy_than_bui_003.png": {
+    "cam_quy_003.png": {
       "original_filename": "image_02881.png",
       "source_group": "numbered",
       "source_pixel_sha256": "81cb314f463ae46713a82bc2e61586e6a97fbc042f7fe26e7b254ab3c84369c6",
       "label": 86,
-      "label_name": "Cẩm quỳ thân bụi",
+      "label_name": "Cẩm quỳ",
       "taxon": "Malva",
       "label_provenance": "oxford_image_match",
       "confidence": "source",
@@ -4702,17 +4770,18 @@
       "oxford_category": "tree mallow",
       "match_inliers": 299,
       "match_correlation": 0.9961,
-      "label_note": "Khớp ảnh Oxford và mã tra trực tiếp từ imagelabels.mat.",
+      "label_note": "Ảnh khớp lớp tree mallow của Oxford. Nhóm Malva có nhiều dạng sinh trưởng. Ảnh hoa đơn lẻ chưa xác định được dạng thân hoặc loài.",
       "gbif_usage_key": 3152364,
       "previous_filename": "image 309.png",
-      "identification_confidence": "source_category"
+      "identification_confidence": "source_category",
+      "renamed_from": "cam_quy_than_bui_003.png"
     },
-    "cam_quy_than_bui_004.png": {
+    "cam_quy_004.png": {
       "original_filename": "image_02912.png",
       "source_group": "numbered",
       "source_pixel_sha256": "6c7fbac96deb74f58b1795f99a6e383d34480b6d8798128d457492f5f5df0975",
       "label": 86,
-      "label_name": "Cẩm quỳ thân bụi",
+      "label_name": "Cẩm quỳ",
       "taxon": "Malva",
       "label_provenance": "oxford_image_match",
       "confidence": "source",
@@ -4720,17 +4789,18 @@
       "oxford_category": "tree mallow",
       "match_inliers": 559,
       "match_correlation": 0.9964,
-      "label_note": "Khớp ảnh Oxford và mã tra trực tiếp từ imagelabels.mat.",
+      "label_note": "Ảnh khớp lớp tree mallow của Oxford. Nhóm Malva có nhiều dạng sinh trưởng. Ảnh hoa đơn lẻ chưa xác định được dạng thân hoặc loài.",
       "gbif_usage_key": 3152364,
       "previous_filename": "image 314.png",
-      "identification_confidence": "source_category"
+      "identification_confidence": "source_category",
+      "renamed_from": "cam_quy_than_bui_004.png"
     },
-    "cam_quy_than_bui_005.png": {
+    "cam_quy_005.png": {
       "original_filename": "image_02914.png",
       "source_group": "numbered",
       "source_pixel_sha256": "c71f4d8105eaafc2670e2eba2812c434486ec49eb5f813cd24187c95ce67190a",
       "label": 86,
-      "label_name": "Cẩm quỳ thân bụi",
+      "label_name": "Cẩm quỳ",
       "taxon": "Malva",
       "label_provenance": "oxford_image_match",
       "confidence": "source",
@@ -4738,12 +4808,13 @@
       "oxford_category": "tree mallow",
       "match_inliers": 381,
       "match_correlation": 0.997,
-      "label_note": "Khớp ảnh Oxford và mã tra trực tiếp từ imagelabels.mat.",
+      "label_note": "Ảnh khớp lớp tree mallow của Oxford. Nhóm Malva có nhiều dạng sinh trưởng. Ảnh hoa đơn lẻ chưa xác định được dạng thân hoặc loài.",
       "gbif_usage_key": 3152364,
       "previous_filename": "image 315.png",
-      "identification_confidence": "source_category"
+      "identification_confidence": "source_category",
+      "renamed_from": "cam_quy_than_bui_005.png"
     },
-    "cam_quy_than_bui_006.png": {
+    "cam_quy_006.png": {
       "original_filename": "518280955.jpg",
       "source_group": "iNaturalist",
       "photo_id": 518280955,
@@ -4755,7 +4826,7 @@
       "taxon": "Malva trimestris",
       "label_provenance": "iNaturalist_observation",
       "label": 86,
-      "label_name": "Cẩm quỳ thân bụi",
+      "label_name": "Cẩm quỳ",
       "source_pixel_sha256": "2dab9cda2b8c1cbfa5f6812b80c1f067ea5b79e90d047f6c21d3035315786c20",
       "source_jpg_sha256": "6d3beccf20a3ec6ce4c8443b54d1bbd04e5a6faa1aff57f58adc8bf92da5d620",
       "crop_xyxy": [
@@ -4770,9 +4841,12 @@
       ],
       "confidence": "source",
       "identification_confidence": "source_category",
-      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR."
+      "label_note": "iNaturalist ghi Malva trimestris, cây sống một năm. Dùng tên nhóm Cẩm quỳ, giữ tên loài theo nguồn.",
+      "inat_quality_grade": "research",
+      "inat_community_taxon": "Malva trimestris",
+      "renamed_from": "cam_quy_than_bui_006.png"
     },
-    "cam_quy_than_bui_007.png": {
+    "cam_quy_007.png": {
       "original_filename": "518282168.jpg",
       "source_group": "iNaturalist",
       "photo_id": 518282168,
@@ -4784,7 +4858,7 @@
       "taxon": "Malva trimestris",
       "label_provenance": "iNaturalist_observation",
       "label": 86,
-      "label_name": "Cẩm quỳ thân bụi",
+      "label_name": "Cẩm quỳ",
       "source_pixel_sha256": "247bc648ad27fc9c4909d357c48de32b8b36231bba006f6b1e32c9ec58418834",
       "source_jpg_sha256": "aac49d39e02e0ddf529d0405933eeb8db3a8eff81effdeae08ac71721ca2543f",
       "crop_xyxy": [
@@ -4799,9 +4873,12 @@
       ],
       "confidence": "source",
       "identification_confidence": "source_category",
-      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR."
+      "label_note": "iNaturalist ghi Malva trimestris, cây sống một năm. Dùng tên nhóm Cẩm quỳ, giữ tên loài theo nguồn.",
+      "inat_quality_grade": "research",
+      "inat_community_taxon": "Malva trimestris",
+      "renamed_from": "cam_quy_than_bui_007.png"
     },
-    "cam_quy_than_bui_008.png": {
+    "cam_quy_008.png": {
       "original_filename": "207688134.jpeg",
       "source_group": "iNaturalist",
       "photo_id": 207688134,
@@ -4813,7 +4890,7 @@
       "taxon": "Malva trimestris",
       "label_provenance": "iNaturalist_observation",
       "label": 86,
-      "label_name": "Cẩm quỳ thân bụi",
+      "label_name": "Cẩm quỳ",
       "source_pixel_sha256": "5120ad5142648831e8dd198f41c9e5468c6faec4bad6db10229207d801f75e53",
       "source_jpg_sha256": "7acc8b850000ad45086cf7b355434a21f086350c19474ad3be847eaf5ffda6fc",
       "crop_xyxy": [
@@ -4828,9 +4905,12 @@
       ],
       "confidence": "source",
       "identification_confidence": "source_category",
-      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR."
+      "label_note": "iNaturalist ghi Malva trimestris, cây sống một năm. Dùng tên nhóm Cẩm quỳ, giữ tên loài theo nguồn.",
+      "inat_quality_grade": "research",
+      "inat_community_taxon": "Malva trimestris",
+      "renamed_from": "cam_quy_than_bui_008.png"
     },
-    "cam_quy_than_bui_009.png": {
+    "cam_quy_009.png": {
       "original_filename": "503427944.jpeg",
       "source_group": "iNaturalist",
       "photo_id": 503427944,
@@ -4842,7 +4922,7 @@
       "taxon": "Malva trimestris",
       "label_provenance": "iNaturalist_observation",
       "label": 86,
-      "label_name": "Cẩm quỳ thân bụi",
+      "label_name": "Cẩm quỳ",
       "source_pixel_sha256": "14a023a1ce2399e14bf179a5a05c656d02583354bedbd3aac0017bbee6131558",
       "source_jpg_sha256": "c11cf88ca4900047a5e03df7cb7d076b2eef08ae119e0fddcfac051df920185c",
       "crop_xyxy": [
@@ -4857,9 +4937,12 @@
       ],
       "confidence": "source",
       "identification_confidence": "source_category",
-      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR."
+      "label_note": "iNaturalist ghi Malva trimestris, cây sống một năm. Dùng tên nhóm Cẩm quỳ, giữ tên loài theo nguồn.",
+      "inat_quality_grade": "research",
+      "inat_community_taxon": "Malva trimestris",
+      "renamed_from": "cam_quy_than_bui_009.png"
     },
-    "cam_quy_than_bui_010.png": {
+    "cam_quy_010.png": {
       "original_filename": "508245824.jpg",
       "source_group": "iNaturalist",
       "photo_id": 508245824,
@@ -4871,7 +4954,7 @@
       "taxon": "Malva trimestris",
       "label_provenance": "iNaturalist_observation",
       "label": 86,
-      "label_name": "Cẩm quỳ thân bụi",
+      "label_name": "Cẩm quỳ",
       "source_pixel_sha256": "fd29053c01d2aeb93854ff5a87237d204ad16075204fde847cb10d4ee7bb3d77",
       "source_jpg_sha256": "ba118604ecc3f046eb92f725d4eabee44d31526e5ea94782c772e6f2400b2005",
       "crop_xyxy": [
@@ -4886,9 +4969,12 @@
       ],
       "confidence": "source",
       "identification_confidence": "source_category",
-      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR."
+      "label_note": "iNaturalist ghi Malva trimestris, cây sống một năm. Dùng tên nhóm Cẩm quỳ, giữ tên loài theo nguồn.",
+      "inat_quality_grade": "research",
+      "inat_community_taxon": "Malva trimestris",
+      "renamed_from": "cam_quy_than_bui_010.png"
     },
-    "cam_quy_than_bui_011.png": {
+    "cam_quy_011.png": {
       "original_filename": "122324483.jpeg",
       "source_group": "iNaturalist",
       "photo_id": 122324483,
@@ -4900,7 +4986,7 @@
       "taxon": "Malva trimestris",
       "label_provenance": "iNaturalist_observation",
       "label": 86,
-      "label_name": "Cẩm quỳ thân bụi",
+      "label_name": "Cẩm quỳ",
       "source_pixel_sha256": "39d2072a353d1ce2828f87de6d1e604880e8ec1ef40bca8a4fdd83662c6b0110",
       "source_jpg_sha256": "bfeca68041ce0c92742821247d63d4adb1a1acc0da558aeb63ed527e67cc12ed",
       "crop_xyxy": [
@@ -4915,9 +5001,12 @@
       ],
       "confidence": "source",
       "identification_confidence": "source_category",
-      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR."
+      "label_note": "iNaturalist ghi Malva trimestris, cây sống một năm. Dùng tên nhóm Cẩm quỳ, giữ tên loài theo nguồn.",
+      "inat_quality_grade": "research",
+      "inat_community_taxon": "Malva trimestris",
+      "renamed_from": "cam_quy_than_bui_011.png"
     },
-    "cam_quy_than_bui_012.png": {
+    "cam_quy_012.png": {
       "original_filename": "209724691.jpg",
       "source_group": "iNaturalist",
       "photo_id": 209724691,
@@ -4929,7 +5018,7 @@
       "taxon": "Malva trimestris",
       "label_provenance": "iNaturalist_observation",
       "label": 86,
-      "label_name": "Cẩm quỳ thân bụi",
+      "label_name": "Cẩm quỳ",
       "source_pixel_sha256": "9c75cba3ec498e5a3c59b0d3b9efa02329227ab38ca03e0b76783608e4064411",
       "source_jpg_sha256": "c25aa43fb56ff6002137ea525d266c6e8550237a318f5ab5839ad6f8d6fd6a05",
       "crop_xyxy": [
@@ -4944,9 +5033,12 @@
       ],
       "confidence": "source",
       "identification_confidence": "source_category",
-      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR."
+      "label_note": "iNaturalist ghi Malva trimestris, cây sống một năm. Dùng tên nhóm Cẩm quỳ, giữ tên loài theo nguồn.",
+      "inat_quality_grade": "research",
+      "inat_community_taxon": "Malva trimestris",
+      "renamed_from": "cam_quy_than_bui_012.png"
     },
-    "cam_quy_than_bui_013.png": {
+    "cam_quy_013.png": {
       "original_filename": "87371243.jpeg",
       "source_group": "iNaturalist",
       "photo_id": 87371243,
@@ -4958,7 +5050,7 @@
       "taxon": "Malva trimestris",
       "label_provenance": "iNaturalist_observation",
       "label": 86,
-      "label_name": "Cẩm quỳ thân bụi",
+      "label_name": "Cẩm quỳ",
       "source_pixel_sha256": "b0d56313f542911b3fec390218594815c8b2f85bb77dd8751d35824f95113b94",
       "source_jpg_sha256": "57b1d77e423fd57b95e9f8acefacbbfe37357abc42c1e67ace6da6b25a683a64",
       "crop_xyxy": [
@@ -4973,9 +5065,11 @@
       ],
       "confidence": "source",
       "identification_confidence": "source_category",
-      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR."
+      "label_note": "iNaturalist ghi Malva trimestris, cây sống một năm. Dùng tên nhóm Cẩm quỳ, giữ tên loài theo nguồn.",
+      "inat_quality_grade": "casual",
+      "renamed_from": "cam_quy_than_bui_013.png"
     },
-    "cam_quy_than_bui_014.png": {
+    "cam_quy_014.png": {
       "original_filename": "156208037.jpeg",
       "source_group": "iNaturalist",
       "photo_id": 156208037,
@@ -4987,7 +5081,7 @@
       "taxon": "Malva trimestris",
       "label_provenance": "iNaturalist_observation",
       "label": 86,
-      "label_name": "Cẩm quỳ thân bụi",
+      "label_name": "Cẩm quỳ",
       "source_pixel_sha256": "35f19b0d8a88c9a239cdb79b6db4d2e7c226971a699aea7655be673b1f0a74df",
       "source_jpg_sha256": "cd98f27fb2810c79c0b467e9886ae7a8b08dbe52b489bfe1f6f217baa0e97fd1",
       "crop_xyxy": [
@@ -5002,7 +5096,10 @@
       ],
       "confidence": "source",
       "identification_confidence": "source_category",
-      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR."
+      "label_note": "iNaturalist ghi Malva trimestris, cây sống một năm. Dùng tên nhóm Cẩm quỳ, giữ tên loài theo nguồn.",
+      "inat_quality_grade": "casual",
+      "inat_community_taxon": "Malvales",
+      "renamed_from": "cam_quy_than_bui_014.png"
     },
     "cam_quy_tim_nhat_001.png": {
       "original_filename": "image_04743.png",
@@ -5222,7 +5319,9 @@
       ],
       "confidence": "source",
       "identification_confidence": "source_category",
-      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR."
+      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR.",
+      "inat_quality_grade": "casual",
+      "inat_community_taxon": "Platycodon grandiflorus"
     },
     "cat_canh_006.png": {
       "original_filename": "422871006.jpeg",
@@ -5251,7 +5350,8 @@
       ],
       "confidence": "source",
       "identification_confidence": "source_category",
-      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR."
+      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR.",
+      "inat_quality_grade": "casual"
     },
     "cat_canh_007.png": {
       "original_filename": "image_06177.jpg",
@@ -5647,7 +5747,8 @@
       ],
       "confidence": "source",
       "identification_confidence": "source_category",
-      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR."
+      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR.",
+      "inat_quality_grade": "casual"
     },
     "cuc_cau_gai_001.png": {
       "original_filename": "image_07101.png",
@@ -6283,7 +6384,8 @@
       ],
       "confidence": "source",
       "identification_confidence": "source_category",
-      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR."
+      "label_note": "iNaturalist ghi Gazania và đang chờ thêm định danh. Giữ nhóm Cúc huân chương, chưa xác nhận đến loài.",
+      "inat_quality_grade": "needs_id"
     },
     "cuc_huan_chuong_004.png": {
       "original_filename": "image_04496.png",
@@ -6438,7 +6540,9 @@
       ],
       "confidence": "source",
       "identification_confidence": "source_category",
-      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR."
+      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR.",
+      "inat_quality_grade": "research",
+      "inat_community_taxon": "Gazania × splendens"
     },
     "cuc_huan_chuong_012.png": {
       "original_filename": "image_04547.png",
@@ -6556,8 +6660,9 @@
         1024
       ],
       "confidence": "source",
-      "identification_confidence": "source_category",
-      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR."
+      "identification_confidence": "likely",
+      "label_note": "Cánh tia vàng có đốm nâu sẫm ở gốc, đĩa giữa vàng. Phù hợp với chi Gazania. Nguồn ghi Gazania rigens và đang chờ thêm định danh.",
+      "inat_quality_grade": "needs_id"
     },
     "cuc_huan_chuong_018.png": {
       "original_filename": "270924317.jpeg",
@@ -6586,7 +6691,9 @@
       ],
       "confidence": "source",
       "identification_confidence": "source_category",
-      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR."
+      "label_note": "Cánh tia vàng chuyển cam ở gốc, không thấy vòng đốm sẫm. Quan sát iNaturalist có đồng thuận ở cấp lai Gazania × splendens, thuộc nhóm Cúc huân chương.",
+      "inat_quality_grade": "research",
+      "inat_community_taxon": "Gazania × splendens"
     },
     "cuc_huan_chuong_019.png": {
       "original_filename": "image_04510.png",
@@ -6813,7 +6920,9 @@
       ],
       "confidence": "source",
       "identification_confidence": "source_category",
-      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR."
+      "label_note": "Cánh tia trắng, gốc vàng nhạt với vòng đốm nâu sẫm. Quan sát iNaturalist có đồng thuận ở cấp lai Gazania × splendens, thuộc nhóm Cúc huân chương.",
+      "inat_quality_grade": "research",
+      "inat_community_taxon": "Gazania × splendens"
     },
     "cuc_huan_chuong_031.png": {
       "original_filename": "584528421.jpg",
@@ -6842,7 +6951,9 @@
       ],
       "confidence": "source",
       "identification_confidence": "source_category",
-      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR."
+      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR.",
+      "inat_quality_grade": "research",
+      "inat_community_taxon": "Gazania × splendens"
     },
     "cuc_huan_chuong_032.png": {
       "original_filename": "65632397.jpeg",
@@ -6871,7 +6982,9 @@
       ],
       "confidence": "source",
       "identification_confidence": "source_category",
-      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR."
+      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR.",
+      "inat_quality_grade": "casual",
+      "inat_community_taxon": "Gazania × splendens"
     },
     "cuc_huan_chuong_033.png": {
       "original_filename": "690158724.jpg",
@@ -6900,7 +7013,9 @@
       ],
       "confidence": "source",
       "identification_confidence": "source_category",
-      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR."
+      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR.",
+      "inat_quality_grade": "research",
+      "inat_community_taxon": "Gazania rigens"
     },
     "cuc_huan_chuong_034.png": {
       "original_filename": "336305661.jpeg",
@@ -6928,8 +7043,10 @@
         1024
       ],
       "confidence": "source",
-      "identification_confidence": "source_category",
-      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR."
+      "identification_confidence": "likely",
+      "label_note": "iNaturalist ghi Gazania rigens và đang chờ thêm định danh. Giữ nhóm Cúc huân chương, chưa xác nhận đến loài.",
+      "inat_quality_grade": "needs_id",
+      "inat_community_taxon": "Gazania"
     },
     "cuc_huan_chuong_035.png": {
       "original_filename": "327116283.jpeg",
@@ -6958,7 +7075,9 @@
       ],
       "confidence": "source",
       "identification_confidence": "source_category",
-      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR."
+      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR.",
+      "inat_quality_grade": "research",
+      "inat_community_taxon": "Gazania × splendens"
     },
     "cuc_huan_chuong_036.png": {
       "original_filename": "473535508.jpg",
@@ -6986,8 +7105,9 @@
         768
       ],
       "confidence": "source",
-      "identification_confidence": "source_category",
-      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR."
+      "identification_confidence": "likely",
+      "label_note": "iNaturalist ghi Gazania rigens và đang chờ thêm định danh. Giữ nhóm Cúc huân chương, chưa xác nhận đến loài.",
+      "inat_quality_grade": "needs_id"
     },
     "cuc_huan_chuong_037.png": {
       "original_filename": "547359233.jpg",
@@ -7016,7 +7136,9 @@
       ],
       "confidence": "source",
       "identification_confidence": "source_category",
-      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR."
+      "label_note": "iNaturalist ghi Gazania và đang chờ thêm định danh. Giữ nhóm Cúc huân chương, chưa xác nhận đến loài.",
+      "inat_quality_grade": "needs_id",
+      "inat_community_taxon": "Gazania"
     },
     "cuc_huan_chuong_038.png": {
       "original_filename": "50678021.jpg",
@@ -7045,7 +7167,9 @@
       ],
       "confidence": "source",
       "identification_confidence": "source_category",
-      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR."
+      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR.",
+      "inat_quality_grade": "research",
+      "inat_community_taxon": "Gazania × splendens"
     },
     "cuc_kim_tien_001.png": {
       "original_filename": "image_05150.png",
@@ -7092,7 +7216,8 @@
       ],
       "confidence": "source",
       "identification_confidence": "source_category",
-      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR."
+      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR.",
+      "inat_quality_grade": "casual"
     },
     "cuc_kim_tien_003.png": {
       "original_filename": "image_05191.png",
@@ -7301,7 +7426,8 @@
       ],
       "confidence": "source",
       "identification_confidence": "source_category",
-      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR."
+      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR.",
+      "inat_quality_grade": "casual"
     },
     "cuc_kim_tien_013.png": {
       "original_filename": "image_05181.png",
@@ -7474,7 +7600,9 @@
       ],
       "confidence": "source",
       "identification_confidence": "source_category",
-      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR."
+      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR.",
+      "inat_quality_grade": "research",
+      "inat_community_taxon": "Calendula officinalis"
     },
     "cuc_kim_tien_022.png": {
       "original_filename": "772028997.jpg",
@@ -7503,7 +7631,9 @@
       ],
       "confidence": "source",
       "identification_confidence": "source_category",
-      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR."
+      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR.",
+      "inat_quality_grade": "research",
+      "inat_community_taxon": "Calendula officinalis"
     },
     "cuc_kim_tien_023.png": {
       "original_filename": "246958964.jpg",
@@ -7532,7 +7662,9 @@
       ],
       "confidence": "source",
       "identification_confidence": "source_category",
-      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR."
+      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR.",
+      "inat_quality_grade": "casual",
+      "inat_community_taxon": "Calendula officinalis"
     },
     "cuc_kim_tien_024.png": {
       "original_filename": "356840256.jpeg",
@@ -7561,7 +7693,9 @@
       ],
       "confidence": "source",
       "identification_confidence": "source_category",
-      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR."
+      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR.",
+      "inat_quality_grade": "research",
+      "inat_community_taxon": "Calendula officinalis"
     },
     "cuc_kim_tien_025.png": {
       "original_filename": "586698156.jpg",
@@ -7590,7 +7724,9 @@
       ],
       "confidence": "source",
       "identification_confidence": "source_category",
-      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR."
+      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR.",
+      "inat_quality_grade": "research",
+      "inat_community_taxon": "Calendula officinalis"
     },
     "cuc_kim_tien_026.png": {
       "original_filename": "299453999.jpeg",
@@ -7619,7 +7755,8 @@
       ],
       "confidence": "source",
       "identification_confidence": "source_category",
-      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR."
+      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR.",
+      "inat_quality_grade": "casual"
     },
     "cuc_mat_bo_001.png": {
       "original_filename": "image_06218.png",
@@ -7670,10 +7807,10 @@
       "oxford_category": "oxeye daisy",
       "match_inliers": 159,
       "match_correlation": 0.9984,
-      "label_note": "Khớp ảnh Oxford và mã tra trực tiếp từ imagelabels.mat.",
+      "label_note": "Oxford xếp vào oxeye daisy. Cánh tia trắng khá dày, có thể nhầm với Bellis. Ảnh thiếu thông tin về kích thước, thân và lá gốc. Giữ nhóm nguồn, chưa xác nhận Leucanthemum vulgare.",
       "gbif_usage_key": 8848598,
       "previous_filename": "image 699.png",
-      "identification_confidence": "source_category"
+      "identification_confidence": "uncertain"
     },
     "cuc_mat_bo_004.png": {
       "original_filename": "image_06239.png",
@@ -7832,10 +7969,10 @@
       "oxford_category": "oxeye daisy",
       "match_inliers": 423,
       "match_correlation": 0.9992,
-      "label_note": "Khớp ảnh Oxford và mã tra trực tiếp từ imagelabels.mat.",
+      "label_note": "Oxford xếp vào oxeye daisy. Cánh tia trắng khá dày, có thể nhầm với Bellis. Ảnh thiếu thông tin về kích thước, thân và lá gốc. Giữ nhóm nguồn, chưa xác nhận Leucanthemum vulgare.",
       "gbif_usage_key": 8848598,
       "previous_filename": "image 718.png",
-      "identification_confidence": "source_category"
+      "identification_confidence": "uncertain"
     },
     "cuc_mat_bo_013.png": {
       "original_filename": "image_06232.png",
@@ -7868,10 +8005,10 @@
       "oxford_category": "oxeye daisy",
       "match_inliers": 469,
       "match_correlation": 0.9991,
-      "label_note": "Khớp ảnh Oxford và mã tra trực tiếp từ imagelabels.mat.",
+      "label_note": "Oxford xếp vào oxeye daisy. Cánh tia trắng khá dày, có thể nhầm với Bellis. Ảnh thiếu thông tin về kích thước, thân và lá gốc. Giữ nhóm nguồn, chưa xác nhận Leucanthemum vulgare.",
       "gbif_usage_key": 8848598,
       "previous_filename": "image 712.png",
-      "identification_confidence": "source_category"
+      "identification_confidence": "uncertain"
     },
     "cuc_mat_bo_015.png": {
       "original_filename": "image_06231.png",
@@ -7886,10 +8023,10 @@
       "oxford_category": "oxeye daisy",
       "match_inliers": 364,
       "match_correlation": 0.9992,
-      "label_note": "Khớp ảnh Oxford và mã tra trực tiếp từ imagelabels.mat.",
+      "label_note": "Oxford xếp vào oxeye daisy. Cánh tia trắng khá dày, có thể nhầm với Bellis. Ảnh thiếu thông tin về kích thước, thân và lá gốc. Giữ nhóm nguồn, chưa xác nhận Leucanthemum vulgare.",
       "gbif_usage_key": 8848598,
       "previous_filename": "image 720.png",
-      "identification_confidence": "source_category"
+      "identification_confidence": "uncertain"
     },
     "cuc_mat_bo_016.png": {
       "original_filename": "image_06233.png",
@@ -7904,10 +8041,10 @@
       "oxford_category": "oxeye daisy",
       "match_inliers": 444,
       "match_correlation": 0.9974,
-      "label_note": "Khớp ảnh Oxford và mã tra trực tiếp từ imagelabels.mat.",
+      "label_note": "Oxford xếp vào oxeye daisy. Cánh tia trắng khá dày, có thể nhầm với Bellis. Ảnh thiếu thông tin về kích thước, thân và lá gốc. Giữ nhóm nguồn, chưa xác nhận Leucanthemum vulgare.",
       "gbif_usage_key": 8848598,
       "previous_filename": "image 722.png",
-      "identification_confidence": "source_category"
+      "identification_confidence": "uncertain"
     },
     "cuc_mat_bo_017.png": {
       "original_filename": "image_06212.png",
@@ -7940,10 +8077,10 @@
       "oxford_category": "oxeye daisy",
       "match_inliers": 283,
       "match_correlation": 0.9994,
-      "label_note": "Khớp ảnh Oxford và mã tra trực tiếp từ imagelabels.mat.",
+      "label_note": "Oxford xếp vào oxeye daisy. Cánh tia trắng khá dày, có thể nhầm với Bellis. Ảnh thiếu thông tin về kích thước, thân và lá gốc. Giữ nhóm nguồn, chưa xác nhận Leucanthemum vulgare.",
       "gbif_usage_key": 8848598,
       "previous_filename": "image 710.png",
-      "identification_confidence": "source_category"
+      "identification_confidence": "uncertain"
     },
     "cuc_mat_bo_019.png": {
       "original_filename": "image_2313.png",
@@ -7999,7 +8136,9 @@
       ],
       "confidence": "source",
       "identification_confidence": "source_category",
-      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR."
+      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR.",
+      "inat_quality_grade": "research",
+      "inat_community_taxon": "Leucanthemum vulgare"
     },
     "cuc_mat_bo_021.png": {
       "original_filename": "79278501.jpeg",
@@ -8028,7 +8167,9 @@
       ],
       "confidence": "source",
       "identification_confidence": "source_category",
-      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR."
+      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR.",
+      "inat_quality_grade": "research",
+      "inat_community_taxon": "Leucanthemum vulgare"
     },
     "cuc_mat_bo_022.png": {
       "original_filename": "77552817.jpg",
@@ -8057,7 +8198,9 @@
       ],
       "confidence": "source",
       "identification_confidence": "source_category",
-      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR."
+      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR.",
+      "inat_quality_grade": "research",
+      "inat_community_taxon": "Leucanthemum vulgare"
     },
     "cuc_mat_bo_023.png": {
       "original_filename": "530342862.jpg",
@@ -8086,7 +8229,9 @@
       ],
       "confidence": "source",
       "identification_confidence": "source_category",
-      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR."
+      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR.",
+      "inat_quality_grade": "research",
+      "inat_community_taxon": "Leucanthemum vulgare vulgare"
     },
     "cuc_mat_bo_024.png": {
       "original_filename": "608692972.jpg",
@@ -8114,8 +8259,9 @@
         768
       ],
       "confidence": "source",
-      "identification_confidence": "source_category",
-      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR."
+      "identification_confidence": "likely",
+      "label_note": "iNaturalist ghi Leucanthemum vulgare và đang chờ thêm định danh. Giữ nhóm Cúc mắt bò, chưa xác nhận đến loài.",
+      "inat_quality_grade": "needs_id"
     },
     "cuc_mat_bo_025.png": {
       "original_filename": "81760693.jpg",
@@ -8144,7 +8290,8 @@
       ],
       "confidence": "source",
       "identification_confidence": "source_category",
-      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR."
+      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR.",
+      "inat_quality_grade": "casual"
     },
     "cuc_mat_bo_026.png": {
       "original_filename": "230127390.jpeg",
@@ -8173,7 +8320,9 @@
       ],
       "confidence": "source",
       "identification_confidence": "source_category",
-      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR."
+      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR.",
+      "inat_quality_grade": "research",
+      "inat_community_taxon": "Leucanthemum vulgare"
     },
     "cuc_mat_bo_027.png": {
       "original_filename": "211776141.jpg",
@@ -8202,7 +8351,9 @@
       ],
       "confidence": "source",
       "identification_confidence": "source_category",
-      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR."
+      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR.",
+      "inat_quality_grade": "research",
+      "inat_community_taxon": "Leucanthemum vulgare"
     },
     "cuc_mat_bo_028.png": {
       "original_filename": "501923607.jpeg",
@@ -8230,8 +8381,9 @@
         1024
       ],
       "confidence": "source",
-      "identification_confidence": "source_category",
-      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR."
+      "identification_confidence": "likely",
+      "label_note": "iNaturalist ghi Leucanthemum vulgare và đang chờ thêm định danh. Giữ nhóm Cúc mắt bò, chưa xác nhận đến loài.",
+      "inat_quality_grade": "needs_id"
     },
     "cuc_mat_den_001.png": {
       "original_filename": "image_05873.png",
@@ -8314,7 +8466,9 @@
       ],
       "confidence": "source",
       "identification_confidence": "source_category",
-      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR."
+      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR.",
+      "inat_quality_grade": "research",
+      "inat_community_taxon": "Rudbeckia hirta"
     },
     "cuc_mat_den_005.png": {
       "original_filename": "606726456.jpg",
@@ -8343,7 +8497,9 @@
       ],
       "confidence": "source",
       "identification_confidence": "source_category",
-      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR."
+      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR.",
+      "inat_quality_grade": "research",
+      "inat_community_taxon": "Rudbeckia hirta"
     },
     "cuc_mat_den_006.png": {
       "original_filename": "548579331.jpg",
@@ -8372,7 +8528,9 @@
       ],
       "confidence": "source",
       "identification_confidence": "source_category",
-      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR."
+      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR.",
+      "inat_quality_grade": "research",
+      "inat_community_taxon": "Rudbeckia hirta"
     },
     "cuc_mat_den_007.png": {
       "original_filename": "84294283.jpeg",
@@ -8400,8 +8558,9 @@
         1024
       ],
       "confidence": "source",
-      "identification_confidence": "source_category",
-      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR."
+      "identification_confidence": "likely",
+      "label_note": "iNaturalist ghi Rudbeckia hirta và đang chờ thêm định danh. Giữ nhóm Cúc mắt đen, chưa xác nhận đến loài.",
+      "inat_quality_grade": "needs_id"
     },
     "cuc_mat_den_008.png": {
       "original_filename": "91713141.jpeg",
@@ -8430,7 +8589,9 @@
       ],
       "confidence": "source",
       "identification_confidence": "source_category",
-      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR."
+      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR.",
+      "inat_quality_grade": "research",
+      "inat_community_taxon": "Rudbeckia hirta"
     },
     "cuc_mat_den_009.png": {
       "original_filename": "212810272.jpg",
@@ -8458,8 +8619,10 @@
         1024
       ],
       "confidence": "source",
-      "identification_confidence": "source_category",
-      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR."
+      "identification_confidence": "likely",
+      "label_note": "iNaturalist ghi Rudbeckia hirta và đang chờ thêm định danh. Giữ nhóm Cúc mắt đen, chưa xác nhận đến loài.",
+      "inat_quality_grade": "needs_id",
+      "inat_community_taxon": "Rudbeckia"
     },
     "da_yen_thao_001.png": {
       "original_filename": "image_03965.png",
@@ -8844,7 +9007,9 @@
       ],
       "confidence": "source",
       "identification_confidence": "source_category",
-      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR."
+      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR.",
+      "inat_quality_grade": "casual",
+      "inat_community_taxon": "Petunia × atkinsiana"
     },
     "da_yen_thao_021.png": {
       "original_filename": "image_03980.png",
@@ -8891,7 +9056,9 @@
       ],
       "confidence": "source",
       "identification_confidence": "source_category",
-      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR."
+      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR.",
+      "inat_quality_grade": "casual",
+      "inat_community_taxon": "Petunia × atkinsiana"
     },
     "da_yen_thao_023.png": {
       "original_filename": "367880405.jpeg",
@@ -8920,7 +9087,9 @@
       ],
       "confidence": "source",
       "identification_confidence": "source_category",
-      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR."
+      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR.",
+      "inat_quality_grade": "research",
+      "inat_community_taxon": "Petunia × atkinsiana"
     },
     "dam_but_001.png": {
       "original_filename": "image_01769.png",
@@ -9003,7 +9172,9 @@
       ],
       "confidence": "source",
       "identification_confidence": "source_category",
-      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR."
+      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR.",
+      "inat_quality_grade": "casual",
+      "inat_community_taxon": "Hibiscus × rosa-sinensis"
     },
     "dam_but_005.png": {
       "original_filename": "image_01813.png",
@@ -9450,7 +9621,9 @@
       ],
       "confidence": "source",
       "identification_confidence": "source_category",
-      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR."
+      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR.",
+      "inat_quality_grade": "casual",
+      "inat_community_taxon": "Protea cynaroides"
     },
     "do_quyen_001.png": {
       "original_filename": "image_03553.png",
@@ -9558,7 +9731,8 @@
       ],
       "confidence": "source",
       "identification_confidence": "source_category",
-      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR."
+      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR.",
+      "inat_quality_grade": "casual"
     },
     "dong_tien_001.png": {
       "original_filename": "image_02254.png",
@@ -10044,7 +10218,8 @@
       ],
       "confidence": "source",
       "identification_confidence": "source_category",
-      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR."
+      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR.",
+      "inat_quality_grade": "casual"
     },
     "dong_tien_027.png": {
       "original_filename": "576863664.jpg",
@@ -10073,7 +10248,8 @@
       ],
       "confidence": "source",
       "identification_confidence": "source_category",
-      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR."
+      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR.",
+      "inat_quality_grade": "casual"
     },
     "dong_tien_028.png": {
       "original_filename": "328780409.jpeg",
@@ -10102,7 +10278,9 @@
       ],
       "confidence": "source",
       "identification_confidence": "source_category",
-      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR."
+      "label_note": "Nhãn theo quan sát iNaturalist. Mã nhóm dùng để tra cứu trong CBIR.",
+      "inat_quality_grade": "casual",
+      "inat_community_taxon": "Gerbera jamesonii"
     },
     "dua_canh_001.png": {
       "original_filename": "image_07883.png",

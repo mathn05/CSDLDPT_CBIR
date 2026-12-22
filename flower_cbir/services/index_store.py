@@ -82,16 +82,23 @@ def _rename_previous_gallery(connection, existing_names, metadata, retired=()):
     """Verify the entire old gallery before renaming or retiring any identity."""
     retained = {item['source_pixel_sha256']: item for item in metadata if item.get('previous_filename')}
     retired = set(retired)
-    if (len(existing_names) != len(metadata) or len(retained) + len(retired) != len(metadata)
-            or retired.intersection(item['source_pixel_sha256'] for item in metadata)):
+    by_digest = {item['source_pixel_sha256']: item for item in metadata}
+    if len(existing_names) != len(metadata) or len(by_digest) != len(metadata):
         raise ValueError('Publication must include every existing gallery image; partial replacement is rejected.')
     rows = connection.execute("""
         SELECT i.image_id, i.filename, e.metadata->>'source_pixel_sha256'
         FROM flower_images i JOIN cbir_index_entries e USING (image_id)
         JOIN cbir_index_versions v USING (version_id) WHERE v.active
     """).fetchall()
-    if (len(rows) != len(metadata) or {name for _, name, _ in rows} != existing_names
-            or {digest for _, _, digest in rows} != set(retained) | retired):
+    if len(rows) != len(metadata) or {name for _, name, _ in rows} != existing_names:
+        raise ValueError('Cannot rename the gallery without a verified one-to-one RGB match.')
+    active_hashes = {digest for _, _, digest in rows}
+    # A label-only revision preserves every active photo, including later imports.
+    # The retirement list describes the earlier replacement batch only.
+    if active_hashes == set(by_digest):
+        retained, retired = by_digest, set()
+    elif (len(retained) + len(retired) != len(metadata) or retired.intersection(by_digest)
+          or active_hashes != set(retained) | retired):
         raise ValueError('Cannot rename the gallery without a verified one-to-one RGB match.')
     updates = []
     for identity, name, digest in rows:
@@ -100,9 +107,11 @@ def _rename_previous_gallery(connection, existing_names, metadata, retired=()):
             updates.append((f'retired:{identity}:{digest}', identity))
             continue
         item = retained[digest]
-        if name not in (item['previous_filename'], item['filename']):
+        if name not in (item.get('previous_filename'), item.get('renamed_from'), item['filename']):
             raise ValueError('Unexpected filename for a retained RGB match.')
         if name != item['filename']:
+            if item['filename'] in existing_names:
+                raise ValueError('Rename target already belongs to another gallery image.')
             updates.append((item['filename'], identity))
     with connection.cursor() as cursor:
         cursor.executemany('UPDATE flower_images SET filename = %s WHERE image_id = %s', updates)

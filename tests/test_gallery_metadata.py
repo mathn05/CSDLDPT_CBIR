@@ -105,6 +105,21 @@ class GalleryMetadataTests(unittest.TestCase):
         cursor = connection.cursor.return_value.__enter__.return_value
         self.assertEqual(cursor.executemany.call_args.args[1], [("lac_tien_001.png", 19)])
 
+    def test_label_revision_preserves_imported_photo_ids(self):
+        connection = MagicMock()
+        names = {"old.png", "kept.png"}
+        batch = [dict(filename="kept.png", source_pixel_sha256="a"*64),
+                 dict(filename="new.png", renamed_from="old.png", source_pixel_sha256="b"*64)]
+        connection.execute.return_value.fetchall.return_value = [
+            (1, "kept.png", "a"*64), (2, "old.png", "b"*64)]
+        _rename_previous_gallery(connection, names, batch, ["c"*64])
+        cursor = connection.cursor.return_value.__enter__.return_value
+        self.assertEqual(cursor.executemany.call_args.args[1], [("new.png", 2)])
+        batch[1]["renamed_from"] = "wrong.png"
+        with self.assertRaisesRegex(ValueError, "Unexpected filename"):
+            _rename_previous_gallery(connection, names, batch, ["c"*64])
+        cursor.executemany.assert_called_once()
+
     def test_replacement_retires_only_verified_old_ids(self):
         connection = MagicMock()
         names = {"old.png", "kept.png"}
