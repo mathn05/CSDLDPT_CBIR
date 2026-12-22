@@ -40,18 +40,38 @@ def show_cutout(column, record, caption):
 
 
 def show_gallery(engine):
+    records = sorted(engine.metadata, key=lambda row: row["filename"])
+    if any(row.get("identification_confidence") == "uncertain" for row in records):
+        if st.checkbox("Chỉ xem ảnh cần xác minh nhãn"):
+            records = [row for row in records if row.get("identification_confidence") == "uncertain"]
+    groups = list(dict.fromkeys(row["label_name"] for row in records if row.get("label_name")))
+    if groups:
+        selected = st.selectbox("Lọc theo tên hoa", ["Tất cả"] + groups)
+        if selected != "Tất cả":
+            records = [row for row in records if row.get("label_name") == selected]
     per_page = 10
-    pages = (engine.num_images + per_page - 1) // per_page
+    pages = (len(records) + per_page - 1) // per_page
     title, control = st.columns([4, 1], vertical_alignment="center")
     title.subheader("Kho ảnh đã tách nền")
     page = control.number_input(f"Trang · tổng {pages}", min_value=1, max_value=pages, step=1)
     start = (page - 1) * per_page
-    records = sorted(engine.metadata, key=lambda row: int(Path(row["filename"]).stem.split()[-1]))
     items = records[start:start + per_page]
-    title.caption(f"Ảnh {start + 1}–{start + len(items)} trong {engine.num_images:,} ảnh".replace(",", "."))
+    title.caption(f"Ảnh {start + 1}–{start + len(items)} trong {len(records):,} ảnh".replace(",", "."))
     for i in range(0, len(items), 5):
         for column, row in zip(st.columns(5), items[i:i + 5]):
             show_cutout(column, row, row["filename"])
+            if row.get("label_name"):
+                status = {"uncertain": " · Cần xác minh", "likely": " · Dự đoán"}.get(
+                    row.get("identification_confidence"), "")
+                column.caption(f"{row['label_name']} · {row['taxon']}{status}")
+                if row.get("label_note"):
+                    with column.expander("Xem nhãn"):
+                        if row.get("previous_filename"):
+                            st.write(f"Tên cũ: {row['previous_filename']}")
+                        st.write(row["label_note"])
+                        if row.get("source_page"):
+                            st.caption(row["attribution"])
+                            st.link_button("Nguồn ảnh", row["source_page"])
 
 
 def show_segmentation(query, source):
@@ -61,6 +81,7 @@ def show_segmentation(query, source):
         "png_alpha": "Kênh alpha của ảnh tải lên",
         "replacement_ce049a3": "Mask đi kèm ảnh thay thế",
         "manual_review": "Mask đã chỉnh thủ công",
+        "color_refined": "Mask đã tinh chỉnh theo màu",
         "deeplabv3plus_v2_postprocessed": "Mask DeepLabV3+ đã hậu xử lý",
         "deeplabv3plus_v2": "DeepLabV3+ dự đoán trên ảnh truy vấn",
     }.get(seg["method"], seg["method"])

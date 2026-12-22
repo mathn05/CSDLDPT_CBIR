@@ -1,6 +1,7 @@
 """The current dataset's source identities and labels, shared by CBIR and DeepLab."""
 import json
 import re
+import unicodedata
 from pathlib import Path
 
 
@@ -11,7 +12,15 @@ _ID_OFFSETS = {
     "numbered": 0,
     "secondary": 100000,
     "replacement": 200000,
+    "Oxford Flowers 102": 300000,
+    "iNaturalist": 400000,
 }
+_IMPORTS = {"Oxford Flowers 102": "Oxford_imagelabels.mat", "iNaturalist": "iNaturalist_observation"}
+
+
+def flower_slug(name):
+    plain = unicodedata.normalize("NFD", name.casefold().replace("đ", "d"))
+    return re.sub("[^a-z0-9]+", "_", plain.encode("ascii", "ignore").decode()).strip("_")
 
 
 def _unique_keys(pairs):
@@ -39,6 +48,9 @@ def load_gallery_metadata(dataset_dir, filenames):
     records = {}
     hashes, ids, originals = set(), set(), set()
     classes = {}
+    class_names = {}
+    legacy_names = set()
+    sequences = {}
     for name, entry in images.items():
         if not isinstance(entry, dict) or "label" not in entry:
             raise ValueError(f"{name}: missing metadata or label.")
@@ -48,8 +60,12 @@ def load_gallery_metadata(dataset_dir, filenames):
         pixel_hash = entry.get("source_pixel_sha256")
         if not isinstance(source, str) or source not in _ID_OFFSETS:
             raise ValueError(f"{name}: invalid source group.")
-        prefix = r"replacement_[a-zA-Z0-9]+_" if source == "replacement" else "image_"
-        match = re.fullmatch(prefix + r"([0-9]+)\.png", original) if isinstance(original, str) else None
+        pattern = {
+            "replacement": r"replacement_[a-zA-Z0-9]+_([0-9]+)\.png",
+            "Oxford Flowers 102": r"image_([0-9]{5})\.jpg",
+            "iNaturalist": r"([0-9]+)\.jpe?g",
+        }.get(source, r"image_([0-9]+)\.png")
+        match = re.fullmatch(pattern, original) if isinstance(original, str) else None
         if not match or original in originals:
             raise ValueError(f"{name}: invalid or duplicate original filename.")
         source_id = int(match[1])
@@ -62,7 +78,14 @@ def load_gallery_metadata(dataset_dir, filenames):
             for k in ("label_name", "taxon", "label_note")
         ):
             raise ValueError(f"{name}: missing flower identification.")
-        if provenance == "oxford_image_match":
+        if source in _IMPORTS:
+            id_field = "photo_id" if source == "iNaturalist" else "oxford_id"
+            if (provenance != _IMPORTS[source] or entry.get(id_field) != source_id
+                    or not 1 <= label <= 102 or entry.get("confidence") != "source"
+                    or not all(isinstance(entry.get(k), str) and entry[k].strip()
+                               for k in ("source_page", "attribution", "license"))):
+                raise ValueError(f"{name}: inconsistent imported source or missing credit.")
+        elif provenance == "oxford_image_match":
             if (source != "numbered" or not 1 <= label <= 102 or entry.get("oxford_id") != source_id
                     or entry.get("confidence") != "source" or entry.get("match_inliers", 0) < 9
                     or not 0.85 <= entry.get("match_correlation", 0) <= 1):
@@ -74,7 +97,28 @@ def load_gallery_metadata(dataset_dir, filenames):
         else:
             raise ValueError(f"{name}: invalid label provenance.")
         identity = (entry["label_name"], entry["taxon"])
-        if classes.setdefault(label, identity) != identity:
+        if document.get("label_schema") == 3:
+            level = entry.get("identification_confidence")
+            if (level not in ("source_category", "likely", "uncertain")
+                    or (provenance == "visual_review" and level != entry["confidence"])):
+                raise ValueError(f"{name}: invalid identification confidence.")
+            legacy = entry.get("previous_filename")
+            if source in _IMPORTS:
+                if legacy is not None:
+                    raise ValueError(f"{name}: a new photograph cannot reuse a legacy identity.")
+            elif (not isinstance(legacy, str) or not re.fullmatch(r"image [1-9]\d*\.png", legacy)
+                    or legacy in legacy_names):
+                raise ValueError(f"{name}: invalid or duplicate previous filename.")
+            else:
+                legacy_names.add(legacy)
+            slug = flower_slug(entry["label_name"])
+            match = re.fullmatch(r"([a-z0-9_]+)_([0-9]{3})\.png", name)
+            if not match or match[1] != slug:
+                raise ValueError(f"{name}: filename must match the flower name.")
+            sequences.setdefault(slug, set()).add(int(match[2]))
+        # Observations can identify distinct species or hybrids within a display group.
+        if (class_names.setdefault(label, entry["label_name"]) != entry["label_name"]
+                or (source != "iNaturalist" and classes.setdefault(label, identity) != identity)):
             raise ValueError(f"{name}: conflicting names for label {label}.")
         if not isinstance(pixel_hash, str) or not _SHA256.fullmatch(pixel_hash) or pixel_hash in hashes:
             raise ValueError(f"{name}: invalid or duplicate source RGB fingerprint.")
@@ -87,6 +131,11 @@ def load_gallery_metadata(dataset_dir, filenames):
             "label_provenance": provenance,
             **{k: entry[k] for k in ("taxon", "label_name", "label_note", "confidence",
                                       "oxford_id", "match_inliers", "match_correlation",
-                                      "model_suggestions", "oxford_category", "gbif_usage_key") if k in entry},
+                                      "model_suggestions", "oxford_category", "gbif_usage_key",
+                                      "previous_filename", "identification_confidence", "photo_id",
+                                      "source_page", "attribution", "license") if k in entry},
         }
+    for slug, numbers in sequences.items():
+        if numbers != set(range(1, len(numbers) + 1)):
+            raise ValueError(f"{slug}: gallery sequence must start at 001 and have no gaps.")
     return digest, records

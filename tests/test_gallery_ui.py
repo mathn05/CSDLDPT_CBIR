@@ -13,13 +13,16 @@ from flower_cbir.settings import PROJECT_ROOT
 class GalleryUiTests(unittest.TestCase):
     def test_gallery_query_and_reranking(self):
         images = PROJECT_ROOT / "dataset/images"
-        files = [images / f"image {i}.png" for i in range(1, 7)]
+        files = sorted(images.glob("*.png"))[:6]
         vectors = np.array([extract_image(path)["raw_vector"] for path in files])
         normalizer = SelectiveNormalizer().fit(vectors)
         index = {
             "raw_features": vectors, "normalized_features": normalizer.transform(vectors),
             "normalizer": normalizer, "version_id": "test-rgba",
-            "metadata": [{"image_id": i, "image_path": str(p), "filename": p.name}
+            "metadata": [{"image_id": i, "image_path": str(p), "filename": p.name,
+                          "label_name": p.stem.rsplit("_", 1)[0], "taxon": "Test",
+                          "previous_filename": f"image {i}.png", "label_note": "Test",
+                          "identification_confidence": "uncertain" if i == 1 else "likely"}
                          for i, p in enumerate(files, 1)],
         }
         with patch("flower_cbir.services.database.FlowerDatabase") as factory:
@@ -29,6 +32,11 @@ class GalleryUiTests(unittest.TestCase):
             app = AppTest.from_file(str(PROJECT_ROOT / "flower_cbir/app.py"), default_timeout=30).run()
             self.assertFalse(app.exception or app.error)
             self.assertEqual(len(app.get("image")), 6)
+            group = files[0].stem.rsplit("_", 1)[0]
+            app.selectbox[0].select(group).run()
+            self.assertEqual(len(app.get("image")), sum(p.stem.rsplit("_", 1)[0] == group for p in files))
+            app.checkbox[0].check().run()
+            self.assertEqual(len(app.get("image")), 1)
             file = files[0]
             app.get("file_uploader")[0].upload(file.name, file.read_bytes(), "image/png").run()
             app.button[0].click().run()

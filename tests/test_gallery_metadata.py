@@ -3,8 +3,10 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import MagicMock
 
 from flower_cbir.services.gallery import load_gallery_metadata
+from flower_cbir.services.index_store import _rename_previous_gallery
 from flower_cbir.settings import PROJECT_ROOT
 
 
@@ -60,6 +62,59 @@ class GalleryMetadataTests(unittest.TestCase):
         self.assertEqual(len(records), 1000)
         self.assertEqual(names, {p.name for p in (root / "originals").glob("*.png")})
         self.assertTrue(all(r["label"] and r["taxon"] for r in records.values()))
-        self.assertEqual(sum(r["label_provenance"] == "oxford_image_match" for r in records.values()), 840)
+        by_old_name = {r["previous_filename"]: r for r in records.values() if "previous_filename" in r}
+        self.assertEqual(len(by_old_name), 902)
+        self.assertTrue(set(by_old_name) <= {f"image {i}.png" for i in range(1, 1001)})
+        imports = [k for k, r in records.items() if "previous_filename" not in r]
+        self.assertEqual(len(imports), 98)
+        self.assertTrue(set(imports) <= set(sorted(names)[:500]))
+        self.assertEqual(sum(records[k]["source_group"] == "iNaturalist" for k in imports), 87)
+        self.assertTrue(all(records[k]["attribution"] and records[k]["license"] for k in imports))
+        retired = json.loads((root / "metadata.json").read_bytes())["retired_source_sha256"]
+        self.assertEqual(len(set(retired)), len(imports))
+        self.assertTrue(set(retired).isdisjoint(r["source_pixel_sha256"] for r in records.values()))
         for n in (1, 2):
-            self.assertEqual(records[f"image {n}.png"]["label_provenance"], "visual_review")
+            self.assertEqual(by_old_name[f"image {n}.png"]["label_provenance"], "visual_review")
+        self.assertEqual(by_old_name["image 170.png"]["taxon"], "Rhodohypoxis baurii")
+        self.assertEqual(by_old_name["image 524.png"]["oxford_category"], "orange dahlia")
+        self.assertEqual(by_old_name["image 524.png"]["identification_confidence"], "uncertain")
+        self.assertEqual(list(records), sorted(names))
+
+    def test_named_gallery_rejects_wrong_prefix_or_sequence(self):
+        row = dict(self.row, previous_filename="image 1.png", identification_confidence="source_category")
+        for filename in ("hong_001.png", "lac_tien_002.png", "lac_tien_1.png"):
+            with self.subTest(filename=filename):
+                self.file.write_text(json.dumps({
+                    "labels_sha256": "b" * 64, "label_schema": 3, "images": {filename: row}
+                }), "utf-8")
+                with self.assertRaises(ValueError):
+                    load_gallery_metadata(self.folder, [filename])
+
+    def test_rename_requires_complete_matching_sources_before_writing(self):
+        connection = MagicMock()
+        old = "image 1.png"
+        batch = [dict(self.row, previous_filename=old, filename="lac_tien_001.png")]
+        connection.execute.return_value.fetchall.return_value = [(19, old, "b" * 64)]
+        with self.assertRaisesRegex(ValueError, "partial replacement"):
+            _rename_previous_gallery(connection, {old, "image 2.png"}, batch)
+        with self.assertRaisesRegex(ValueError, "RGB match"):
+            _rename_previous_gallery(connection, {old}, batch)
+        connection.cursor.assert_not_called()
+        connection.execute.return_value.fetchall.return_value = [(19, old, "a" * 64)]
+        _rename_previous_gallery(connection, {old}, batch)
+        cursor = connection.cursor.return_value.__enter__.return_value
+        self.assertEqual(cursor.executemany.call_args.args[1], [("lac_tien_001.png", 19)])
+
+    def test_replacement_retires_only_verified_old_ids(self):
+        connection = MagicMock()
+        names = {"old.png", "kept.png"}
+        batch = [dict(filename="kept.png", previous_filename="image 1.png", source_pixel_sha256="a"*64),
+                 dict(filename="old.png", source_pixel_sha256="b"*64)]
+        connection.execute.return_value.fetchall.return_value = [
+            (1, "kept.png", "a"*64), (2, "old.png", "c"*64)]
+        with self.assertRaisesRegex(ValueError, "RGB match"):
+            _rename_previous_gallery(connection, names, batch, ["d"*64])
+        connection.cursor.assert_not_called()
+        _rename_previous_gallery(connection, names, batch, ["c"*64])
+        cursor = connection.cursor.return_value.__enter__.return_value
+        self.assertEqual(cursor.executemany.call_args.args[1], [("retired:2:" + "c"*64, 2)])

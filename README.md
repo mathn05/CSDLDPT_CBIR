@@ -31,7 +31,7 @@ Những lần sau chỉ cần `--app`. Chạy lại `--index` khi thay ảnh, ma
 Ảnh đầu vào cần có kích thước 384 × 384 pixel. Dùng ảnh trong kho để kiểm tra mask đã duyệt hoặc ảnh trong `examples/` để thử DeepLabV3+.
 
 ```powershell
-.venv\Scripts\python.exe main.py --search "dataset/images/image 987.png"
+.venv\Scripts\python.exe main.py --search "dataset/images/long_dom_xuan_001.png"
 .venv\Scripts\python.exe main.py --search "examples/flower_07_huong_duong_2.png"
 ```
 
@@ -52,7 +52,9 @@ Mỗi khoảng cách RMS được đổi thành `r / (1 + r)`. Mặc định b�
 
 ## Dữ liệu
 
-Kho duy nhất mà ứng dụng và bộ lập chỉ mục sử dụng là `CBIR/dataset`. Ba thư mục dưới đây được cấu hình cho Git LFS, cùng dãy tên từ `image 1.png` đến `image 1000.png`.
+Ứng dụng và bộ lập chỉ mục sử dụng `CBIR/dataset`. Ba thư mục dưới đây dùng Git LFS và có cùng 1.000 tên tệp. Chọn sắp xếp theo **Tên tăng dần** để xem 132 nhóm tên hoa. Ví dụ, `dong_tien_001.png` và `dong_tien_002.png` nằm cạnh nhau. Số thứ tự bắt đầu từ 001 trong từng nhóm và không phải mã ảnh trong PostgreSQL.
+
+Các ảnh giữ lại có thứ tự ban đầu theo độ giống nhau bằng phân cụm phân cấp liên kết trung bình và tối ưu thứ tự lá. Trọng số F1–F4 lần lượt là 35%, 35%, 8% và 22% để ưu tiên màu và hình dáng. Các ảnh thay thế giữ vị trí theo tên trong nhóm. Thứ tự này chỉ dùng khi đặt tên. Trọng số truy vấn mặc định vẫn là 25% mỗi nhóm. Trên giao diện, dùng **Lọc theo tên hoa**, **Chỉ xem ảnh cần xác minh nhãn** và **Xem nhãn** để kiểm tra ảnh, tên cũ và căn cứ nhận diện.
 
 | Thư mục | Nội dung |
 |---|---|
@@ -68,20 +70,26 @@ Kênh alpha khớp từng pixel với mask PNG một kênh. Màu RGB của vùng
 
 | Trường | Ý nghĩa |
 |---|---|
+| `previous_filename` | Tên cũ của 902 ảnh được giữ lại. Ảnh mới không mang tên cũ của ảnh bị loại |
 | `original_filename` | Tên nguồn hoặc mã nội bộ khi chưa xác minh được tên gốc |
 | `source_group` | Nhóm xuất xứ để phân biệt các mã tệp trùng số |
 | `label`, `label_name`, `taxon` | Mã tra cứu, tên Việt và tên phân loại tham chiếu. Một chi có thể gồm nhiều loài |
-| `label_provenance` | `oxford_image_match` khi đối chiếu được ảnh, `visual_review` khi nhận định từ hình |
+| `label_provenance` | `oxford_image_match` khi khớp ảnh, `Oxford_imagelabels.mat` khi nhập trực tiếp, `iNaturalist_observation` khi dùng nhãn quan sát, `visual_review` khi nhận diện từ hình |
 | `oxford_id`, `oxford_category` | Số ảnh nguồn và tên lớp nguyên bản của Oxford |
 | `match_inliers`, `match_correlation` | Số điểm SIFT khớp hình học và tương quan mức xám sau căn chỉnh |
 | `confidence`, `label_note` | Mức bằng chứng và ghi chú nhận diện. `source` chỉ xác nhận lớp ảnh nguồn |
+| `identification_confidence` | Mức tin cậy của tên hoa sau rà soát, tách riêng với độ tin cậy của nguồn |
 | `model_suggestions` | Gợi ý tham khảo cho các ảnh nhận diện từ hình. Không dùng làm đáp án chấm CBIR |
 | `gbif_usage_key` | Mã tên tra được trên GBIF nếu có. Không xác minh loài từ ảnh |
 | `source_pixel_sha256` | SHA-256 của RGB 384 × 384 trước tách nền |
 
-Cả 1.000 ảnh có tên tra cứu. Có 840 ảnh khớp 67 lớp của [Oxford Flowers 102](https://www.robots.ox.ac.uk/~vgg/data/flowers/102/). Mỗi cặp được đối chiếu nội dung bằng SIFT và RANSAC, tối thiểu 9 điểm khớp và tương quan mức xám từ 0,85. Trường `labels_sha256` là mã băm của `imagelabels.mat`. Chỉ chấm truy vấn theo nhãn trên nhóm này. Sau khi loại ảnh tự khớp có 838 lượt hỏi hợp lệ.
+Trong 500 ảnh đầu theo tên, 402 ảnh giữ nguyên và 98 ảnh được thay. Có 28 nhóm với ít nhất 5 ảnh mỗi nhóm. 500 ảnh sau giữ nguyên. Toàn kho có 803 ảnh thuộc 63 lớp [Oxford Flowers 102](https://www.robots.ox.ac.uk/~vgg/data/flowers/102/), gồm 792 ảnh đối chiếu bằng SIFT và RANSAC và 11 ảnh nhập trực tiếp. Trường `labels_sha256` lưu mã băm của `imagelabels.mat`. Khi đánh giá theo nhãn Oxford, chỉ lấy hai loại nguồn Oxford trong `label_provenance`. Có 802 lượt hỏi hợp lệ sau khi loại ảnh tự khớp.
 
-160 ảnh có mã nội bộ từ 1001, gồm 50 ứng viên tương đối rõ và 110 nhận định cần kiểm tra thêm (47 ứng viên loài và 63 nhận định đến chi). Tên chứa `sp.` chưa xác định loài cụ thể. Cùng mã đến chi không có nghĩa là cùng loài. [BioCLIP 2](https://huggingface.co/imageomics/bioclip-2) và [Pl@ntNet](https://huggingface.co/PlantNet/mobilenetv4-hybrid-m-plantclef2024) hỗ trợ rà soát ngoại tuyến. Hệ thống truy vấn không phụ thuộc hai mô hình này. Nhãn không tham gia tính khoảng cách.
+87 ảnh từ [iNaturalist](https://www.inaturalist.org/) dùng mã nhóm để tra cứu. Thông tin phân loại theo từng quan sát có thể chi tiết hơn tên nhóm. 110 ảnh nhận diện từ hình dùng mã nội bộ từ 1001. Nhãn không tham gia tính khoảng cách. Toàn kho có 869 ảnh ở mức `source_category`, 37 ảnh ở mức `likely` và 94 ảnh ở mức `uncertain`.
+
+**Nguồn và quyền sử dụng** của từng ảnh mới nằm trong [metadata.json](dataset/metadata.json), gồm trang nguồn, tác giả, giấy phép và vùng cắt `crop_xyxy`. Ảnh được cắt vuông, đổi kích thước và tách nền. Trong 87 ảnh iNaturalist có 64 ảnh CC BY, 19 ảnh CC0 và 4 ảnh CC BY-NC. Bốn ảnh CC BY-NC chỉ được dùng cho mục đích phi thương mại theo giấy phép. Xem điều kiện riêng của Oxford cho ảnh từ bộ đó.
+
+Chạy `main.py --index` khi nâng cấp kho cũ. Hệ thống sao lưu PostgreSQL và kiểm tra mã băm RGB của toàn bộ kho trước khi chuyển tên. 902 ảnh giữ nguyên mã cơ sở dữ liệu. Trường `retired_source_sha256` xác định các ảnh đã loại. Các bản ghi lịch sử của chúng được giữ riêng với tiền tố `retired:` để ảnh mới nhận mã riêng, kể cả khi dùng lại tên tệp. Chỉ mục đang hoạt động có 1.000 ảnh.
 
 ### Cập nhật dữ liệu
 

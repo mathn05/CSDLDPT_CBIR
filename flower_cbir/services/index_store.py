@@ -78,6 +78,36 @@ def ensure_schema(connection):
     connection.execute('ALTER TABLE retrieval_history ADD COLUMN IF NOT EXISTS query_context JSONB')
 
 
+def _rename_previous_gallery(connection, existing_names, metadata, retired=()):
+    """Verify the entire old gallery before renaming or retiring any identity."""
+    retained = {item['source_pixel_sha256']: item for item in metadata if item.get('previous_filename')}
+    retired = set(retired)
+    if (len(existing_names) != len(metadata) or len(retained) + len(retired) != len(metadata)
+            or retired.intersection(item['source_pixel_sha256'] for item in metadata)):
+        raise ValueError('Publication must include every existing gallery image; partial replacement is rejected.')
+    rows = connection.execute("""
+        SELECT i.image_id, i.filename, e.metadata->>'source_pixel_sha256'
+        FROM flower_images i JOIN cbir_index_entries e USING (image_id)
+        JOIN cbir_index_versions v USING (version_id) WHERE v.active
+    """).fetchall()
+    if (len(rows) != len(metadata) or {name for _, name, _ in rows} != existing_names
+            or {digest for _, _, digest in rows} != set(retained) | retired):
+        raise ValueError('Cannot rename the gallery without a verified one-to-one RGB match.')
+    updates = []
+    for identity, name, digest in rows:
+        if digest in retired:
+            # Keep historical foreign keys. A new photo at the same path needs a new ID.
+            updates.append((f'retired:{identity}:{digest}', identity))
+            continue
+        item = retained[digest]
+        if name not in (item['previous_filename'], item['filename']):
+            raise ValueError('Unexpected filename for a retained RGB match.')
+        if name != item['filename']:
+            updates.append((item['filename'], identity))
+    with connection.cursor() as cursor:
+        cursor.executemany('UPDATE flower_images SET filename = %s WHERE image_id = %s', updates)
+
+
 def publish_index(repository, data):
     contract = verify_contract(data['contract'])
     raw = np.asarray(data['raw_features'], dtype=np.float32)
@@ -104,7 +134,8 @@ def publish_index(repository, data):
             raise ValueError(f'Configured image_dir does not contain the indexed image: {item["filename"]}')
         if Path(item['mask_path']).resolve() != mask_dir / item['filename']:
             raise ValueError(f'Gallery mask must use its image filename in {mask_dir}: {item["filename"]}')
-        if item['mask_provenance'] not in ('final_segmentation_v2', 'deeplabv3plus_v2_postprocessed', 'manual_review', 'replacement_ce049a3'):
+        if item['mask_provenance'] not in ('final_segmentation_v2', 'deeplabv3plus_v2_postprocessed',
+                                           'manual_review', 'replacement_ce049a3', 'color_refined'):
             raise ValueError(f"Unknown mask source for {item['filename']}")
 
     names = {item['filename'] for item in metadata}
@@ -137,9 +168,12 @@ def publish_index(repository, data):
         connection.execute(
             'LOCK TABLE flower_images, flower_features, feature_normalization, normalized_features IN SHARE ROW EXCLUSIVE MODE'
         )
-        existing_names = {row[0] for row in connection.execute('SELECT filename FROM flower_images').fetchall()}
+        existing_names = {row[0] for row in connection.execute(
+            "SELECT filename FROM flower_images WHERE filename NOT LIKE 'retired:%'"
+        ).fetchall()}
         if existing_names - names:
-            raise ValueError('Publication must include every existing gallery image; partial replacement is rejected.')
+            manifest = json.loads((image_dir.parent / 'metadata.json').read_bytes())
+            _rename_previous_gallery(connection, existing_names, metadata, manifest.get('retired_source_sha256', ()))
 
         existing = connection.execute(
             'SELECT normalization_id, manifest FROM cbir_index_versions WHERE version_id = %s',
