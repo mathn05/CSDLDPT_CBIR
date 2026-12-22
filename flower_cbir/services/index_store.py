@@ -100,6 +100,9 @@ def _rename_previous_gallery(connection, existing_names, metadata, retired=()):
     replaced = {}
     for digest, item in list(retained.items()):
         prior = item.get('replaces_source_sha256')
+        # An installation may have skipped an intermediate photo at the same slot.
+        if prior and prior not in active_hashes and item.get('earlier_source_sha256'):
+            prior = item['earlier_source_sha256']
         if prior and prior in active_hashes and digest not in active_hashes:
             replaced[prior] = retained.pop(digest)
     if (len(retained) + len(retired) + len(replaced) != len(metadata)

@@ -63,19 +63,31 @@ class GalleryMetadataTests(unittest.TestCase):
         self.assertEqual(names, {p.name for p in (root / "originals").glob("*.png")})
         self.assertTrue(all(r["label"] and r["taxon"] for r in records.values()))
         by_old_name = {r["previous_filename"]: r for r in records.values() if "previous_filename" in r}
-        self.assertEqual(len(by_old_name), 902)
+        self.assertEqual(len(by_old_name), 891)
         self.assertTrue(set(by_old_name) <= {f"image {i}.png" for i in range(1, 1001)})
         imports = [k for k, r in records.items() if "previous_filename" not in r]
-        self.assertEqual(len(imports), 98)
-        self.assertTrue(set(imports) <= set(sorted(names)[:500]))
-        self.assertEqual(sum(records[k]["source_group"] == "iNaturalist" for k in imports), 87)
+        self.assertEqual(len(imports), 109)
+        # The consolidation moved the last three imported gerberas past position 500.
+        self.assertEqual(set(imports) - set(sorted(names)[:500]),
+                         {f"dong_tien_{n:03d}.png" for n in (26, 27, 28)})
+        self.assertEqual(sum(records[k]["source_group"] == "iNaturalist" for k in imports), 98)
         self.assertTrue(all(records[k]["attribution"] and records[k]["license"] for k in imports))
         retired = json.loads((root / "metadata.json").read_bytes())["retired_source_sha256"]
-        self.assertEqual(len(set(retired)), len(imports))
+        self.assertEqual(len(set(retired)), 98)
+        replacements = {k: records[k]["replaces_source_sha256"] for k in imports
+                        if "replaces_source_sha256" in records[k]}
+        additions = {f"cuc_mat_den_{n:03d}.png" for n in range(10, 21)}
+        self.assertEqual(set(replacements), additions | {"anh_tuc_dong_010.png",
+                         "cuc_huan_chuong_017.png", "cuc_huan_chuong_018.png"})
+        self.assertEqual(len(set(replacements.values())), 14)
+        self.assertFalse(any(k.startswith("atiso_") or r["label"] == 29 for k, r in records.items()))
+        self.assertEqual(sum(r["label_name"] == "Cúc mắt đen" for r in records.values()), 20)
+        self.assertTrue(all(records[k]["taxon"] == "Rudbeckia hirta" for k in additions))
+        self.assertTrue(set(replacements.values()).isdisjoint(r["source_pixel_sha256"] for r in records.values()))
         self.assertTrue(set(retired).isdisjoint(r["source_pixel_sha256"] for r in records.values()))
         for n in (1, 2):
             self.assertEqual(by_old_name[f"image {n}.png"]["label_provenance"], "visual_review")
-        self.assertEqual(by_old_name["image 170.png"]["taxon"], "Rhodohypoxis baurii")
+        self.assertEqual(by_old_name["image 170.png"]["taxon"], "Nigella damascena")
         self.assertEqual(by_old_name["image 524.png"]["oxford_category"], "orange dahlia")
         self.assertEqual(by_old_name["image 524.png"]["identification_confidence"], "uncertain")
         self.assertEqual(list(records), sorted(names))
@@ -138,6 +150,19 @@ class GalleryMetadataTests(unittest.TestCase):
             (1, "old.png", "a"*64), (2, "rose.png", "e"*64)]
         with self.assertRaisesRegex(ValueError, "RGB match"):
             _rename_previous_gallery(connection, {"old.png", "rose.png"}, batch, ["d"*64])
+
+    def test_replacement_accepts_only_documented_predecessors(self):
+        db = MagicMock()
+        item = dict(filename="new.png", renamed_from="old.png", source_pixel_sha256="a"*64,
+                    replaces_source_sha256="b"*64, earlier_source_sha256="c"*64)
+        for digest in ("b"*64, "c"*64):
+            db.execute.return_value.fetchall.return_value = [(7, "old.png", digest)]
+            _rename_previous_gallery(db, {"old.png"}, [item])
+            cursor = db.cursor.return_value.__enter__.return_value
+            self.assertEqual(cursor.executemany.call_args.args[1], [("retired:7:" + digest, 7)])
+        db.execute.return_value.fetchall.return_value = [(7, "old.png", "d"*64)]
+        with self.assertRaisesRegex(ValueError, "RGB match"):
+            _rename_previous_gallery(db, {"old.png"}, [item])
 
     def test_replacement_retires_only_verified_old_ids(self):
         connection = MagicMock()

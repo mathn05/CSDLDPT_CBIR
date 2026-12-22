@@ -52,7 +52,7 @@ Mỗi khoảng cách RMS được đổi thành `r / (1 + r)`. Mặc định b�
 
 ## Dữ liệu
 
-Ứng dụng và bộ lập chỉ mục sử dụng `CBIR/dataset`. Ba thư mục dưới đây dùng Git LFS và có cùng 1.000 tên tệp. Chọn sắp xếp theo **Tên tăng dần** để xem 132 nhóm tên hoa. Ví dụ, `dong_tien_001.png` và `dong_tien_002.png` nằm cạnh nhau. Số thứ tự bắt đầu từ 001 trong từng nhóm và không phải mã ảnh trong PostgreSQL.
+Ứng dụng và bộ lập chỉ mục sử dụng `CBIR/dataset`. Ba thư mục dưới đây dùng Git LFS và có cùng 1.000 tên tệp. Chọn sắp xếp theo **Tên tăng dần** để xem 65 nhóm tên hoa. Ví dụ, `dong_tien_001.png` và `dong_tien_002.png` nằm cạnh nhau. Số thứ tự bắt đầu từ 001 trong từng nhóm và không phải mã ảnh trong PostgreSQL.
 
 Các ảnh giữ lại có thứ tự ban đầu theo độ giống nhau bằng phân cụm phân cấp liên kết trung bình và tối ưu thứ tự lá. Trọng số F1–F4 lần lượt là 35%, 35%, 8% và 22% để ưu tiên màu và hình dáng. Các ảnh thay thế giữ vị trí theo tên trong nhóm. Thứ tự này chỉ dùng khi đặt tên. Trọng số truy vấn mặc định vẫn là 25% mỗi nhóm. Trên giao diện, dùng **Lọc theo tên hoa**, **Chỉ xem ảnh cần xác minh nhãn** và **Xem nhãn** để kiểm tra ảnh, tên cũ và căn cứ nhận diện.
 
@@ -84,15 +84,15 @@ Kênh alpha khớp từng pixel với mask PNG một kênh. Màu RGB của vùng
 | `gbif_usage_key` | Mã tên tra được trên GBIF nếu có. Không xác minh loài từ ảnh |
 | `source_pixel_sha256` | SHA-256 của RGB 384 × 384 trước tách nền |
 
-Trong 500 ảnh đầu theo tên, 402 ảnh giữ nguyên và 98 ảnh được thay. Có 28 nhóm với ít nhất 5 ảnh mỗi nhóm. Trong 500 ảnh sau, 3 ảnh Hải quỳ rừng, 5 ảnh Trà mi và 1 ảnh Hồng đã được thay. Toàn kho có 794 ảnh thuộc 63 lớp [Oxford Flowers 102](https://www.robots.ox.ac.uk/~vgg/data/flowers/102/), gồm 783 ảnh đối chiếu bằng SIFT và RANSAC và 11 ảnh nhập trực tiếp. Trường `labels_sha256` lưu mã băm của `imagelabels.mat`. Khi đánh giá theo nhãn Oxford, chỉ lấy hai loại nguồn Oxford trong `label_provenance`. Có 793 lượt hỏi hợp lệ sau khi loại ảnh tự khớp.
+500 ảnh đầu theo tên thuộc 26 nhóm, mỗi nhóm có ít nhất 6 ảnh trong phần này. Toàn kho có 783 ảnh thuộc 62 lớp [Oxford Flowers 102](https://www.robots.ox.ac.uk/~vgg/data/flowers/102/), gồm 772 ảnh đối chiếu bằng SIFT và RANSAC và 11 ảnh nhập trực tiếp. Trường `labels_sha256` lưu mã băm của `imagelabels.mat`. Khi đánh giá theo nhãn Oxford, chỉ lấy hai loại nguồn Oxford trong `label_provenance`. Có 782 lượt hỏi hợp lệ sau khi loại ảnh tự khớp.
 
-87 ảnh từ [iNaturalist](https://www.inaturalist.org/) dùng mã nhóm để tra cứu. Thông tin phân loại theo từng quan sát có thể chi tiết hơn tên nhóm. Trường `inat_quality_grade` cho biết trạng thái quan sát khi rà soát. 119 ảnh nhận diện từ hình dùng mã nội bộ từ 1001. Nhãn không tham gia tính khoảng cách. Toàn kho có 844 ảnh ở mức `source_category`, 54 ảnh ở mức `likely` và 102 ảnh ở mức `uncertain`.
+98 ảnh từ [iNaturalist](https://www.inaturalist.org/) dùng mã nhóm để tra cứu. Thông tin phân loại theo từng quan sát có thể chi tiết hơn tên nhóm. Trường `inat_quality_grade` cho biết trạng thái quan sát khi rà soát. 119 ảnh nhận diện từ hình dùng mã nội bộ từ 1001. Nhãn không tham gia tính khoảng cách. Toàn kho có 845 ảnh ở mức `source_category`, 107 ảnh ở mức `likely` và 48 ảnh ở mức `uncertain`.
 
 Nhóm Cẩm quỳ dùng tên `cam_quy_001.png` đến `cam_quy_014.png`. Trường `renamed_from` lưu tên tệp trước lần sửa nhãn này. Khi lập lại chỉ mục sau khi đổi tên, hệ thống kiểm tra mã băm của toàn bộ ảnh và giữ nguyên mã cơ sở dữ liệu.
 
-**Nguồn và quyền sử dụng** của từng ảnh mới nằm trong [metadata.json](dataset/metadata.json), gồm trang nguồn, tác giả, giấy phép và vùng cắt `crop_xyxy`. Ảnh được cắt vuông, đổi kích thước và tách nền. Trong 87 ảnh iNaturalist có 64 ảnh CC BY, 19 ảnh CC0 và 4 ảnh CC BY-NC. Bốn ảnh CC BY-NC chỉ được dùng cho mục đích phi thương mại theo giấy phép. Xem điều kiện riêng của Oxford cho ảnh từ bộ đó.
+**Nguồn và quyền sử dụng** của từng ảnh mới nằm trong [metadata.json](dataset/metadata.json), gồm trang nguồn, tác giả, giấy phép và vùng cắt `crop_xyxy`. Ảnh được cắt vuông, đổi kích thước và tách nền. Trong 98 ảnh iNaturalist có 72 ảnh CC BY, 21 ảnh CC0 và 5 ảnh CC BY-NC. Năm ảnh CC BY-NC chỉ được dùng cho mục đích phi thương mại theo giấy phép. Xem điều kiện riêng của Oxford cho ảnh từ bộ đó.
 
-Chạy `main.py --index` khi nâng cấp kho cũ. Hệ thống sao lưu PostgreSQL và kiểm tra mã băm RGB của toàn bộ kho trước khi chuyển tên. Ảnh giữ nguyên nội dung sẽ giữ mã cơ sở dữ liệu. Trường `retired_source_sha256` xác định 98 ảnh đã loại ở đợt đầu, còn `replaces_source_sha256` xác định 9 ảnh đã thay ở đợt tiếp theo. Các bản ghi lịch sử của chúng được giữ riêng với tiền tố `retired:` để ảnh mới nhận mã riêng, kể cả khi dùng lại tên tệp. Chỉ mục đang hoạt động có 1.000 ảnh.
+Chạy `main.py --index` khi nâng cấp kho cũ. Hệ thống sao lưu PostgreSQL và kiểm tra mã băm RGB của toàn bộ kho trước khi chuyển tên. Ảnh giữ nguyên nội dung sẽ giữ mã cơ sở dữ liệu. Trường `retired_source_sha256` xác định 98 ảnh đã loại ở đợt đầu, còn `replaces_source_sha256` ghi mã băm của ảnh ngay trước lần thay gần nhất. Khi một vị trí đã thay ảnh hai lần, `earlier_source_sha256` giúp kiểm tra bản cũ hơn. Nhóm Cúc mắt đen hiện có 20 ảnh, gồm 11 ảnh mới từ `cuc_mat_den_010` đến `cuc_mat_den_020` thay cho toàn bộ nhóm Atisô. Các bản ghi lịch sử của chúng được giữ riêng với tiền tố `retired:` để ảnh mới nhận mã riêng, kể cả khi dùng lại tên tệp. Chỉ mục đang hoạt động có 1.000 ảnh.
 
 ### Cập nhật dữ liệu
 

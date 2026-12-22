@@ -135,7 +135,7 @@ def load_gallery_metadata(dataset_dir, filenames):
                                       "previous_filename", "identification_confidence", "photo_id",
                                       "source_page", "attribution", "license", "renamed_from",
                                       "inat_quality_grade", "inat_community_taxon",
-                                      "replaces_source_sha256") if k in entry},
+                                      "replaces_source_sha256", "earlier_source_sha256") if k in entry},
         }
     for slug, numbers in sequences.items():
         if numbers != set(range(1, len(numbers) + 1)):
