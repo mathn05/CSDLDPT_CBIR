@@ -80,8 +80,10 @@ def load_gallery_metadata(dataset_dir, filenames):
             raise ValueError(f"{name}: missing flower identification.")
         if source in _IMPORTS:
             id_field = "photo_id" if source == "iNaturalist" else "oxford_id"
+            # iNaturalist groups outside Oxford Flowers 102 use local IDs.
+            valid_label = 1 <= label <= 102 or (source == "iNaturalist" and label >= 1001)
             if (provenance != _IMPORTS[source] or entry.get(id_field) != source_id
-                    or not 1 <= label <= 102 or entry.get("confidence") != "source"
+                    or not valid_label or entry.get("confidence") != "source"
                     or not all(isinstance(entry.get(k), str) and entry[k].strip()
                                for k in ("source_page", "attribution", "license"))):
                 raise ValueError(f"{name}: inconsistent imported source or missing credit.")
