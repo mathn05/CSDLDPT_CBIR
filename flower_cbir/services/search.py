@@ -16,11 +16,11 @@ from flower_cbir.settings import default_weights, validate_weights
 
 
 def _read_gallery_mask(record):
-    """Chỉ đọc mặt nạ đã duyệt nếu tệp vẫn khớp với phiên bản chỉ mục."""
-    if file_sha256(record["mask_path"]) != record["mask_sha256"]:
-        raise ValueError("Gallery mask changed. Rebuild the index.")
-    with Image.open(record["mask_path"]) as image:
-        return np.asarray(image.convert("L"))
+    """Kênh alpha của chính PNG đã lập chỉ mục xác định vùng hoa."""
+    if file_sha256(record["image_path"]) != record["image_sha256"]:
+        raise ValueError("Gallery PNG changed. Rebuild the index.")
+    with Image.open(record["image_path"]) as image:
+        return np.asarray(image.getchannel("A"))
 
 
 def _result_row(meta, rank, index, distances, similarities, details, weights):
@@ -39,7 +39,6 @@ def _result_row(meta, rank, index, distances, similarities, details, weights):
         "image_id": meta["image_id"],
         "filename": meta["filename"],
         "image_path": meta.get("image_path"),
-        "mask_path": meta.get("mask_path"),
         "distance": float(distances[index]),
         "similarity": float(similarities[index]),
         **parts,
@@ -65,9 +64,8 @@ class FlowerSearchEngine:
         self.normalized_matrix = index_data["normalized_features"]
         self.normalizer = index_data["normalizer"]
         self.num_images = len(self.metadata)
-        self.version_id = index_data.get("version_id", "unversioned")
+        self.gallery_key = index_data.get("gallery_key", "in-memory")
         self.contract = index_data.get("contract")
-        self.manifest = index_data.get("manifest", {})
         self._validate_index()
 
         self.image_ids = np.array([item["image_id"] for item in self.metadata])
@@ -137,16 +135,13 @@ class FlowerSearchEngine:
             if hashlib.sha256(foreground_rgb.tobytes()).hexdigest() != record["pixel_sha256"]:
                 raise ValueError("Original RGB content does not match the indexed flower.")
             query = extract_image(rgb, supplied_mask=mask)
-            query["segmentation"] = {"method": record["mask_provenance"], "filename": record["filename"]}
+            query["segmentation"] = {"method": "gallery_alpha", "filename": record["filename"]}
         elif alpha is not None:
             query = extract_image(rgb, supplied_mask=alpha)
             query["segmentation"] = {"method": "png_alpha"}
         else:
             query = extract_image(rgb, supplied_mask=None)
-            if self.contract:
-                runtime = self.manifest["model_runtime"]
-                if any(query["segmentation"].get(key) != value for key, value in runtime.items()):
-                    raise ValueError("Query model runtime differs from the indexed model.")
+            # The DeepLab worker checks the checkpoint and postprocessing on startup.
 
         query["timings"]["segmentation_ms"] += mask_read_ms
         return query
@@ -177,17 +172,17 @@ class FlowerSearchEngine:
             "query_info": query_info,
             "results": results,
             "timings": timings,
-            "version_id": self.version_id,
+            "gallery_key": self.gallery_key,
             "weights": list(weights),
             "reused_query_features": False,
         }
 
     def rerank(self, previous_result, weights=None):
-        """Khi chỉ đổi trọng số, dùng lại vector đã chuẩn hóa của cùng phiên bản kho."""
+        """Khi chỉ đổi trọng số, dùng lại vector đã chuẩn hóa của cùng kho."""
         if self.contract is not None:
             verify_contract(self.contract)
-        if previous_result.get("version_id") != self.version_id:
-            raise ValueError("Query belongs to another index version. Run a new query.")
+        if previous_result.get("gallery_key") != self.gallery_key:
+            raise ValueError("Gallery changed. Run a new query.")
 
         weights = default_weights() if weights is None else validate_weights(weights)
         norm_vector = previous_result["query_info"]["norm_vector"]

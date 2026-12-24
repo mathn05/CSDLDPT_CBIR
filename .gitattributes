@@ -1,3 +1,10 @@
 /dataset/images/*.png filter=lfs diff=lfs merge=lfs -text
 /dataset/masks/*.png filter=lfs diff=lfs merge=lfs -text
 /dataset/originals/*.png filter=lfs diff=lfs merge=lfs -text
+
+# Keep the extractor's source digests reproducible across Git clients.
+flower_cbir/core/*.py text eol=lf
+flower_cbir/settings.py text eol=lf
+flower_cbir/model/*.py text eol=lf
+flower_cbir/model/active_deeplab_model.json text eol=lf
+/database/flower_data.sql text eol=lf

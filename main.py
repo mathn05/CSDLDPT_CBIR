@@ -12,15 +12,18 @@ def main():
     mode.add_argument("--app", action="store_true", help="Mở giao diện truy vấn")
     mode.add_argument("--index", action="store_true", help="Lập chỉ mục và đồng bộ PostgreSQL")
     mode.add_argument("--search", type=Path, metavar="ẢNH", help="Truy vấn một ảnh từ dòng lệnh")
+    parser.add_argument("--migrate", action="store_true", help="Chuyển 7 bảng sang 2 bảng sau khi sao lưu")
     args = parser.parse_args()
+    if args.migrate and not args.index:
+        parser.error("--migrate requires --index")
 
     if args.index:
         from flower_cbir.services.database import FlowerDatabase
-        from flower_cbir.services.index_dataset import build_or_load_index
+        from flower_cbir.services.index_dataset import build_index
 
-        data = build_or_load_index()
+        data = build_index()
         with closing(FlowerDatabase()) as database:
-            print(database.publish_index(data))
+            print(database.publish_index(data, migrate=args.migrate))
     elif args.search:
         from flower_cbir.services.search import FlowerSearchEngine
 

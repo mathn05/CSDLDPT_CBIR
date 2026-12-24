@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Khảo sát 163 chiều · CBIR hoa</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#193a35;background:#f7f8f4;font:15px/1.55 "Segoe UI",sans-serif}
+main{max-width:1320px;margin:auto;padding:24px 4vw 54px}header,nav,.row,.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:1px solid #cedbd2;padding-bottom:15px}
+.brand{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}button,select,input{font:inherit;border:1px solid #b9cbc1;background:white;color:inherit;border-radius:7px;padding:7px 12px}
+button{cursor:pointer;font-weight:600}button:hover{background:#e1ede4}button.on{background:#145c4f;color:white;border-color:#145c4f}
+h1,h2,p{margin:0}h1{font:normal clamp(26px,3.2vw,40px)/1.15 Georgia,serif;margin:20px 0 9px}h2{font-size:19px;margin:22px 0 8px}
+.small,footer{color:#50695f;font-size:13px}footer{margin-top:24px;overflow-wrap:anywhere}
+.preview{display:grid;grid-template-columns:150px 1fr;gap:22px;margin:20px 0;align-items:center}
+img{width:150px;height:150px;object-fit:contain;background:#e2ebe1;border-radius:10px}
+#name{width:min(315px,100%);font-weight:600}#numbers{margin:10px 0 4px;font-size:16px}
+code{font-size:13px;color:#39564f}strong{color:#0c5d4a}
+#tip,.note{margin:12px 0;padding:11px 15px;background:#e7efe4;border-left:4px solid #3b7863;border-radius:4px}
+.controls{margin:14px 0}.controls input{min-width:120px;flex:1}#groups{display:flex;gap:5px;flex-wrap:wrap}
+.wrap{overflow:auto;border:1px solid #d3ded6;border-radius:9px;background:white}#scroll{max-height:62vh}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:10px 12px;text-align:right;border-bottom:1px solid #e4ebe4;white-space:nowrap}
+th{background:#e8eee9;color:#305047;position:sticky;top:0;font-size:13px;z-index:1}td:first-child,th:first-child,.meaning{text-align:left}
+.meaning{white-space:normal;min-width:235px}tr:last-child td{border-bottom:0}tbody tr:hover{background:#f3f8ed}
+td.zero{background:#fff5df;color:#935410}td b{font-weight:600}#detail td:first-child{font-weight:bold;color:#226453}
+#detail td small{display:block;color:#62746c;font:12px Consolas,monospace}
+.pill{font-size:13px;background:#ebf0e9;padding:3px 9px;border-radius:5px}
+#explain{margin:10px 0}#stats p{max-width:980px;margin-bottom:13px}
+@media(max-width:750px){main{padding:15px}.preview{display:block}img{float:right;width:86px;height:86px;margin:0 0 8px 8px}.row{display:block}.row button{margin-top:6px}button{font-size:13px;padding:7px}nav{gap:6px}#name{width:100%}}
+</style></head>
+<body><main>
+<header><div class="brand">CBIR &nbsp; / &nbsp; Ảnh hoa</div>
+<nav><button class="on" id="tab1">Tra cứu 163 chiều</button><button id="tab2">Độ thưa và Top-5</button></nav></header>
+<section id="inspect">
+<h1>Đọc vector của một ảnh</h1>
+<p class="small" id="version"></p>
+<div class="preview"><img id="photo" alt="Ảnh hoa trong kho"><div>
+<div class="row"><select id="name" aria-label="Chọn tên ảnh"></select>
+<button id="sparse">H–S thưa nhất</button><button id="dense">H–S ít số 0 nhất</button><button id="extreme">Z-score lớn nhất</button></div>
+<p id="numbers"></p><p id="tip"></p>
+</div></div>
+<div class="controls"><div id="groups"></div><input type="search" id="find" placeholder="Tìm chỉ số Python hoặc tên, ví dụ 124" aria-label="Tìm chiều">
+<label><input type="checkbox" id="zeros" style="min-width:0"> Chỉ số 0 thô</label></div>
+<div class="small" id="explain"></div>
+<div class="wrap" id="scroll">
+<table id="detail"><thead><tr><th>Python · SQL</th><th class="meaning">Ý nghĩa và tên trong mã</th><th>Thô</th><th>So khớp</th><th>Min thô</th><th>Max thô</th><th>% 0 của cột</th></tr></thead><tbody id="rows"></tbody></table>
+</div></section>
+<section hidden id="stats">
+<h1>Độ thưa có làm giảm chất lượng?</h1>
+<p id="overview"></p>
+<div class="wrap"><table><thead><tr><th>Khối · chỉ số Python</th><th>Số chiều</th><th>Số ô 0 thô</th><th>Tỷ lệ 0 thô</th><th>Ảnh có cả khối 0</th><th>Miền thô</th><th>Miền so khớp</th></tr></thead><tbody id="ranges"></tbody></table></div>
+<h2>Thử gộp ô màu H–S</h2>
+<p id="protocol"></p>
+<div class="wrap"><table><thead><tr><th>Cấu hình</th><th>% 0 H–S</th><th>P@1</th><th>P@5</th><th>Hit@5</th></tr></thead><tbody id="benchmark"></tbody></table></div>
+<p class="note" id="result"></p>
+<p class="small">P@1 đo tỷ lệ đúng nhãn ở hạng đầu. P@5 đo tỷ lệ đúng nhãn trong tất cả vị trí Top-5. Hit@5 đo tỷ lệ truy vấn có ít nhất một ảnh đúng nhãn. Nhãn Oxford là tiêu chí tham khảo cho độ giống về thị giác. Phép thử dùng lại kho để chuẩn hóa và đánh giá, chưa đo khả năng tổng quát trên kho độc lập.</p>
+</section>
+<footer id="foot"></footer></main>
+<script>
+const data=/*DATA*/;
+const $=id=>document.getElementById(id), {names,raw,norm,labels,meanings,evaluation:ev}=data;
+const n=raw.length, num=x=>x.toLocaleString('vi-VN'), pc=x=>(100*x).toFixed(2).replace('.',',')+'%';
+const fmt=x=>x===0?'0':(Math.abs(x)<.000001?x.toExponential(4):x.toFixed(6)).replace('.',',');
+const limits=labels.map((_,j)=>{let a=raw.map(r=>r[j]);return [Math.min(...a),Math.max(...a),a.filter(x=>x===0).length]});
+const groups=[['Tất cả',0,163],['F1',0,78],['F2',78,96],['F3',96,124],['F4',124,163]];
+const count0=a=>a.filter(x=>x===0).length, hsZeros=raw.map(r=>count0(r.slice(0,72)));
+let group=0;
+$('version').textContent=num(n)+' ảnh đang hoạt động · Mỗi hàng dưới đây là một chiều của vector. Chỉ số Python bắt đầu từ 0, vector ghép trong truy vấn SQL bắt đầu từ 1.';
+$('foot').textContent='Bản dữ liệu cục bộ · '+data.key.slice(0,12)+' · Ảnh đọc từ dataset/images. Chạy lại công cụ sau khi cập nhật kho.';
+names.forEach((name,i)=>$('name').add(new Option(name,i)));
+groups.forEach((g,i)=>{let b=document.createElement('button');b.textContent=g[0]+' · '+(g[2]-g[1]);b.onclick=()=>{group=i;$('find').value='';render()};$('groups').append(b)});
+function render(){
+ const i=+$('name').value,r=raw[i],z=norm[i],hs=r.slice(0,72),k=hs.indexOf(Math.max(...hs));
+ $('photo').src='../dataset/images/'+encodeURIComponent(names[i]);
+ $('numbers').innerHTML='<strong>'+count0(r)+'/163</strong> số 0 thô &nbsp; · &nbsp; H–S có <strong>'+hsZeros[i]+'/72</strong> ô trống &nbsp; · &nbsp; Tổng H–S = '+fmt(hs.reduce((a,b)=>a+b,0));
+ $('tip').textContent='Ô màu lớn nhất ở chỉ số '+k+' chiếm '+pc(r[k])+' pixel vùng hoa. '+meanings[k]+'.';
+ const [,start,end]=groups[group],q=$('find').value.trim().toLowerCase();
+ [...$('groups').children].forEach((b,j)=>b.classList.toggle('on',group===j));
+ let result=[];
+ for(let j=start;j<end;j++){
+  if($('zeros').checked&&r[j]!==0)continue;
+  if(q&&(/^\d+$/.test(q)?j!==+q:!(labels[j]+' '+meanings[j]).toLowerCase().includes(q)))continue;
+  let [lo,hi,zeros]=limits[j];
+  result.push('<tr><td>'+j+' · '+(j+1)+'</td><td class="meaning">'+meanings[j]+'<small>'+labels[j]+'</small></td>'+
+    '<td class="'+(r[j]===0?'zero':'')+'" title="'+r[j]+'"><b>'+fmt(r[j])+'</b></td><td title="'+z[j]+'">'+fmt(z[j])+'</td><td>'+fmt(lo)+'</td><td>'+fmt(hi)+'</td><td>'+pc(zeros/n)+'</td></tr>');
+ }
+ $('explain').textContent=result.length+' chiều hiển thị · F1, F3 giữ nguyên. F2, F4 dùng Z-score. Min, max và % số 0 tính theo từng cột trên toàn kho.';
+ $('rows').innerHTML=result.join('')||'<tr><td colspan="7">Không có chiều phù hợp. Thử chọn Tất cả và bỏ điều kiện lọc.</td></tr>';
+ $('scroll').scrollTop=0;
+}
+function choose(i,j){$('name').value=i;group=0;$('zeros').checked=false;$('find').value=j??'';render()}
+$('sparse').onclick=()=>choose(hsZeros.indexOf(Math.max(...hsZeros)));
+$('dense').onclick=()=>choose(hsZeros.indexOf(Math.min(...hsZeros)));
+$('extreme').onclick=()=>{let peaks=norm.map(r=>Math.max(...r)),i=peaks.indexOf(Math.max(...peaks));choose(i,norm[i].indexOf(peaks[i]))};
+$('name').onchange=()=>choose(+$('name').value);$('find').oninput=render;$('zeros').onchange=render;
+function switchTab(stats){$('inspect').hidden=stats;$('stats').hidden=!stats;$('tab1').classList.toggle('on',!stats);$('tab2').classList.toggle('on',stats)}
+$('tab1').onclick=()=>switchTab(false);$('tab2').onclick=()=>switchTab(true);
+const blocks=[...groups.slice(1),['H–S',0,72],['V',72,78],['IEP',156,163],groups[0]];
+const row=arr=>'<tr>'+arr.map(x=>'<td>'+x+'</td>').join('')+'</tr>';
+const span=(a,b)=>fmt(a)+' … '+fmt(b);
+$('ranges').innerHTML=blocks.map(([name,l,h])=>{
+ let zz=0,empty=0,lo=Infinity,hi=-Infinity,zlo=Infinity,zhi=-Infinity;
+ for(let i=0;i<n;i++){
+  const a=raw[i].slice(l,h),b=norm[i].slice(l,h),c=count0(a);
+  zz+=c;empty+=Number(c===h-l);lo=Math.min(lo,...a);hi=Math.max(hi,...a);zlo=Math.min(zlo,...b);zhi=Math.max(zhi,...b);
+ }
+ return row([name+' · '+l+'–'+(h-1),h-l,num(zz),pc(zz/(n*(h-l))),empty,span(lo,hi),span(zlo,zhi)]);
+}).join('');
+$('overview').textContent='Trên '+num(n)+' ảnh có '+raw.filter(r=>count0(r)===163).length+' vector thô toàn 0 và '+limits.filter(a=>a[2]===n).length+' chiều luôn bằng 0. H–S và V là hai phần của F1. IEP nằm trong F4. Số 0 được đếm chính xác trước khi làm tròn.';
+$('protocol').textContent='Gộp mỗi cụm 2 × 2 ô liền kề của lưới H–S 12 × 6 thành một ô, giữ nguyên V. Dùng '+ev.q+' truy vấn có nhãn Oxford và có ảnh cùng lớp khác trong kho. Loại chính ảnh hỏi, xếp hạng '+(n-1)+' ảnh còn lại, chỉ tính đúng khi cùng nhãn Oxford đã xác minh nguồn. Trọng số F1–F4 khi kết hợp là '+ev.weights.map(pc).join(' / ')+'.';
+const sparsity=hsZeros.reduce((a,b)=>a+b,0)/(n*72),den=ev.q*5;
+$('benchmark').innerHTML=ev.scores.map(([p1,p5,hit],i)=>row([(i<2?'Chỉ F1':'F1–F4')+' · H–S '+(i%2?'6 × 3':'12 × 6'),pc(i%2?ev.coarse:sparsity),pc(p1/ev.q),num(p5)+' / '+num(den)+' · '+pc(p5/den),pc(hit/ev.q)])).join('');
+$('result').textContent='Khi gộp ô, tỷ lệ số 0 H–S chuyển từ '+pc(sparsity)+' xuống '+pc(ev.coarse)+'. Với cả bốn nhóm, P@5 chuyển từ '+pc(ev.scores[2][1]/den)+' sang '+pc(ev.scores[3][1]/den)+'. Hai cấu hình chỉ cho biết kết quả trên tập đang đo, chưa xác định số ô tối ưu.';
+choose(hsZeros.indexOf(Math.max(...hsZeros)));
+</script></body></html>

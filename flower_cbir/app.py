@@ -26,7 +26,7 @@ def database():
 
 
 @st.cache_resource(max_entries=1)
-def load_engine(version_id):
+def load_engine(gallery_key):
     return FlowerSearchEngine(database().load_index())
 
 
@@ -77,10 +77,8 @@ def show_gallery(engine):
 def show_segmentation(query, source):
     mask, seg = query["mask_binary"], query["segmentation"]
     method = {
-        "final_segmentation_v2": "Mask đã lưu trong kho",
+        "gallery_alpha": "Kênh alpha của ảnh kho đã duyệt",
         "png_alpha": "Kênh alpha của ảnh tải lên",
-        "replacement_ce049a3": "Mask đi kèm ảnh thay thế",
-        "manual_review": "Mask đã chỉnh thủ công",
         "color_refined": "Mask đã tinh chỉnh theo màu",
         "deeplabv3plus_v2_postprocessed": "Mask DeepLabV3+ đã hậu xử lý",
         "deeplabv3plus_v2": "DeepLabV3+ dự đoán trên ảnh truy vấn",
@@ -200,7 +198,7 @@ def main():
     st.title("Truy vấn ảnh hoa theo nội dung")
     try:
         db = database()
-        engine = load_engine(db.active_version())
+        engine = load_engine(db.cache_key())
     except Exception as exc:
         st.error(str(exc))
         return
@@ -224,8 +222,8 @@ def main():
         except (ValueError, OSError) as exc:
             st.error(str(exc))
         return
-    source, filename = upload.getvalue(), upload.name
-    identity = (engine.version_id, hashlib.sha256(source).hexdigest())
+    source = upload.getvalue()
+    identity = (engine.gallery_key, hashlib.sha256(source).hexdigest())
     if st.session_state.get("identity") != identity:
         st.session_state.pop("result", None)
     try:
@@ -233,10 +231,6 @@ def main():
             with st.spinner("Đang trích đặc trưng và xếp hạng…"):
                 result = engine.search(source, weights=weights)
                 st.session_state.update(identity=identity, result=result)
-                info = result["query_info"]
-                db.log_retrieval(filename, info["norm_vector"], result["results"], result["weights"],
-                                 result["timings"]["total_backend_ms"], engine.version_id,
-                                 {"segmentation": info["segmentation"]}, source)
         result = st.session_state.get("result")
         if result is None:
             return

@@ -55,6 +55,7 @@ htmlcov/
 /docs/*.pdf
 /docs/*.pptx
 /docs/kiem_tra_anh_moi.html
+/docs/Demo_163_chieu.html
 /tools/make_feature_figures.py
 
 # Database dumps and temporary files

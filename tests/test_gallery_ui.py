@@ -18,7 +18,7 @@ class GalleryUiTests(unittest.TestCase):
         normalizer = SelectiveNormalizer().fit(vectors)
         index = {
             "raw_features": vectors, "normalized_features": normalizer.transform(vectors),
-            "normalizer": normalizer, "version_id": "test-rgba",
+            "normalizer": normalizer, "gallery_key": "test-rgba",
             "metadata": [{"image_id": i, "image_path": str(p), "filename": p.name,
                           "label_name": p.stem.rsplit("_", 1)[0], "taxon": "Test",
                           "previous_filename": f"image {i}.png", "label_note": "Test",
@@ -27,7 +27,7 @@ class GalleryUiTests(unittest.TestCase):
         }
         with patch("flower_cbir.services.database.FlowerDatabase") as factory:
             db = factory.return_value
-            db.active_version.return_value = index["version_id"]
+            db.cache_key.return_value = index["gallery_key"]
             db.load_index.return_value = index
             app = AppTest.from_file(str(PROJECT_ROOT / "flower_cbir/app.py"), default_timeout=30).run()
             self.assertFalse(app.exception or app.error)
@@ -55,4 +55,4 @@ class GalleryUiTests(unittest.TestCase):
             app.slider[0].set_value(0.75).run()
             self.assertFalse(app.exception or app.error)
             self.assertTrue(app.session_state["result"]["reused_query_features"])
-            db.log_retrieval.assert_called_once()
+            db.log_retrieval.assert_not_called()

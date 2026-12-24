@@ -1,22 +1,19 @@
 import hashlib
 import json
 import os
-import re
-import time
 from pathlib import Path
 from threading import RLock
 
 import numpy as np
 import psycopg
 from psycopg import sql
-from psycopg.types.json import Jsonb
+from PIL import Image
 
-from flower_cbir.core.contract import file_sha256, verify_contract
+from flower_cbir.core.contract import extraction_contract, file_sha256, fingerprint
 from flower_cbir.core.normalization import SelectiveNormalizer
 from flower_cbir.core.schema import validate_features, vector_from_columns
-from flower_cbir.settings import PROJECT_ROOT, load_config, relative_project_path
-
-QUERY_UPLOAD_DIR = Path('flower_cbir/data/query_uploads')
+from flower_cbir.services.gallery import load_gallery_metadata
+from flower_cbir.settings import PROJECT_ROOT, load_config
 
 
 def load_database_config():
@@ -73,204 +70,112 @@ def connect_database(config=None):
     return connection, schema
 
 
-def resolve_dataset_path(stored_path, filename, directory):
-    """Resolve stored relative paths and support galleries moved from another machine."""
-    if stored_path:
-        stored = (PROJECT_ROOT / stored_path).resolve()
-        if stored.is_file():
-            return str(stored)
-    return str((directory / Path(filename).name).resolve())
+def extraction_digest(contract_hash, source_hash, image_hash, vector):
+    """Bind the raw float32 values to the RGB source, the RGBA file and the extractor."""
+    h = hashlib.sha256((contract_hash + source_hash + image_hash).encode('ascii'))
+    h.update(np.asarray(vector, dtype='<f4').tobytes())
+    return h.hexdigest()
 
 
-def require_grouped_normalization(connection, schema):
-    columns = set(connection.execute(
-        'SELECT table_name, column_name FROM information_schema.columns WHERE table_schema=%s',
-        (schema,)
-    ).fetchall())
-    expected = {
-        ('feature_normalization', f'f{group}_{stat}')
-        for group in range(1, 5) for stat in ('means', 'stds')
-    } | {
-        ('normalized_features', f'f{group}_vector')
-        for group in range(1, 5)
-    } | {
-        ('flower_images', 'image_path'),
-        ('flower_images', 'mask_path'),
-    }
-    missing = sorted(expected - columns)
-    if missing:
-        names = ', '.join(f'{table}.{column}' for table, column in missing)
-        raise ValueError(f'Path-based & grouped F1-F4 database columns are required: {names}')
+def gallery_key(rows, metadata_path):
+    """A cache key only. No history is persisted."""
+    labels = file_sha256(metadata_path) if metadata_path.is_file() else None
+    return fingerprint([rows, labels])
 
 
-def _persist_query_upload(query_filename: str, query_source) -> str:
-    safe_name = re.sub(r'[^A-Za-z0-9._-]+', '_', Path(query_filename or 'query.png').name).strip('_') or 'query.png'
-    if Path(safe_name).suffix.lower() not in {'.png', '.jpg', '.jpeg', '.webp'}:
-        safe_name += '.png'
-
-    if isinstance(query_source, (str, Path)):
-        src_path = Path(query_source).resolve()
-        if src_path.is_file():
-            if src_path.is_relative_to(PROJECT_ROOT):
-                return relative_project_path(src_path)
-            query_source = src_path.read_bytes()
-
-    if isinstance(query_source, (bytes, bytearray)) and len(query_source) > 0:
-        payload = bytes(query_source)
-        digest = hashlib.sha256(payload).hexdigest()[:12]
-        upload_dir = PROJECT_ROOT / QUERY_UPLOAD_DIR
-        upload_dir.mkdir(parents=True, exist_ok=True)
-        dest = upload_dir / f'{int(time.time() * 1000)}_{digest}_{safe_name}'
-        dest.write_bytes(payload)
-        return relative_project_path(dest)
-
-    return safe_name
+def current_layout(conn, schema):
+    return conn.execute("""
+        SELECT EXISTS (
+            SELECT 1 FROM information_schema.columns
+            WHERE table_schema = %s AND table_name = 'flower_features'
+              AND column_name = 'extraction_sha256'
+        )
+    """, (schema,)).fetchone()[0]
 
 
 class FlowerDatabase:
-    """Read a verified active snapshot and publish all path-based gallery tables atomically."""
+    """One current row per image. Rebuild the normalization once per gallery load."""
 
     def __init__(self, config=None):
         self.lock = RLock()
         self.conn, self.schema = connect_database(config)
         try:
-            self.conn.execute(sql.SQL('SET search_path TO {}').format(sql.Identifier(self.schema)))
+            self.conn.execute(sql.SQL('SET search_path TO {}, pg_catalog').format(sql.Identifier(self.schema)))
+            if self.conn.execute('SELECT current_schema()').fetchone()[0] != self.schema:
+                raise ValueError('The configured PostgreSQL schema must exist.')
         except Exception:
             self.conn.close()
             raise
 
-    def active_version(self):
+    def cache_key(self):
         with self.lock:
-            exists = self.conn.execute('SELECT to_regclass(%s)', (self.schema + '.cbir_index_versions',)).fetchone()[0]
-            if not exists:
-                return None
-            row = self.conn.execute('SELECT version_id FROM cbir_index_versions WHERE active').fetchone()
-            return row[0] if row else None
+            if not current_layout(self.conn, self.schema):
+                raise ValueError('Chưa có kho hai bảng. Xem phần cài đặt hoặc nâng cấp trong README.')
+            rows = self.conn.execute("""
+                SELECT i.image_id, i.filename, i.source_pixel_sha256, f.extraction_sha256
+                FROM flower_images i LEFT JOIN flower_features f USING (image_id)
+                ORDER BY i.filename
+            """).fetchall()
+        directory = PROJECT_ROOT / load_config()['dataset']['image_dir']
+        return gallery_key(rows, directory.parent / 'metadata.json')
 
     def load_index(self):
-        if self.active_version() is None:
-            raise ValueError('PostgreSQL has no verified extraction contract. Run python main.py --index to synchronize it.')
-        with self.lock, self.conn.transaction():
-            self.conn.execute('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY')
-            require_grouped_normalization(self.conn, self.schema)
-
-            version_id, normalization_id, contract, manifest, normalization = self.conn.execute('''
-                SELECT version_id, normalization_id, contract, manifest, normalizer
-                FROM cbir_index_versions WHERE active
-            ''').fetchone()
-            saved_stats = self.conn.execute('''
-                SELECT f1_means || f2_means || f3_means || f4_means,
-                       f1_stds || f2_stds || f3_stds || f4_stds
-                FROM feature_normalization WHERE normalization_id=%s
-            ''', (normalization_id,)).fetchone()
-
-            rows = self.conn.execute('''
-                SELECT i.image_id, i.filename, i.image_path, i.mask_path,
+        with self.lock:
+            if not current_layout(self.conn, self.schema):
+                raise ValueError('Expected the two-table schema. See README for setup and migration.')
+            # One SELECT reads a consistent statement snapshot, even during publication.
+            rows = self.conn.execute("""
+                SELECT i.image_id, i.filename, i.source_pixel_sha256, f.extraction_sha256,
                        f.hs_histogram, f.v_histogram, f.lab_mean, f.lab_std, f.lbp_histogram,
-                       f.circularity, f.solidity, f.aspect_ratio, f.rotated_extent, f.radial_spectrum, f.iap, f.iep,
-                       n.f1_vector || n.f2_vector || n.f3_vector || n.f4_vector,
-                       e.raw_vector, e.normalized_vector, e.metadata
-                FROM cbir_index_entries e
-                JOIN flower_images i ON i.image_id = e.image_id
-                LEFT JOIN flower_features f ON f.image_id = i.image_id
-                LEFT JOIN normalized_features n ON n.image_id = i.image_id AND n.normalization_id = %s
-                WHERE e.version_id = %s
+                       f.circularity, f.solidity, f.aspect_ratio, f.rotated_extent,
+                       f.radial_spectrum, f.iap, f.iep
+                FROM flower_images i LEFT JOIN flower_features f USING (image_id)
                 ORDER BY i.filename
-            ''', (normalization_id, version_id)).fetchall()
-
-        verify_contract(contract)
-        if not rows or len(rows) != manifest['summary']['total_images'] or any(
-                any(value is None for value in row[:19]) for row in rows):
-            raise ValueError('Every active gallery image must have file paths, raw features, and normalized features.')
-        if len({row[0] for row in rows}) != len(rows):
-            raise ValueError('Duplicate feature vectors for the same image.')
-
-        normalizer = SelectiveNormalizer.from_dict(normalization)
-        if saved_stats is None or not np.array_equal(np.asarray(saved_stats[0], np.float32), normalizer.mean) or not np.array_equal(
-                np.asarray(saved_stats[1], np.float32), normalizer.std):
-            raise ValueError('Normalization table differs from the immutable version.')
-
-        histogram_dims = np.r_[0:78, 96:124]
-        if not np.array_equal(normalizer.mean[histogram_dims], np.zeros(106, np.float32)) or not np.array_equal(
-                normalizer.std[histogram_dims], np.ones(106, np.float32)):
-            raise ValueError('Stored normalization is incompatible: F1/F3 histograms must remain unchanged.')
-
-        raw = np.asarray([vector_from_columns(row[4:16]) for row in rows], dtype=np.float32)
-        normalized = np.asarray([row[16] for row in rows], dtype=np.float32)
+            """).fetchall()
+        config = load_config()
+        directory = PROJECT_ROOT / config['dataset']['image_dir']
+        names = {row[1] for row in rows}
+        if (len(rows) != config['dataset']['expected_count'] or any(row[3] is None for row in rows)
+                or names != {p.name for p in directory.glob('*.png')}):
+            raise ValueError('Gallery and database differ or are incomplete. Run python main.py --index.')
+        metadata_path = directory.parent / 'metadata.json'
+        sources = {}
+        if metadata_path.is_file():
+            _, sources = load_gallery_metadata(directory.parent, names)
+        contract = extraction_contract()
+        contract_hash = fingerprint(contract)
+        raw = np.stack([vector_from_columns(row[4:]) for row in rows])
         validate_features(raw)
-        if not np.array_equal(raw, np.asarray([row[17] for row in rows], np.float32)) or not np.array_equal(
-                normalized, np.asarray([row[18] for row in rows], np.float32)):
-            raise ValueError('Gallery tables differ from their immutable extraction version.')
-        if not np.array_equal(normalizer.transform(raw), normalized):
-            raise ValueError('Normalizer does not reproduce PostgreSQL vectors exactly.')
-
-        dataset = load_config()['dataset']
-        image_dir = PROJECT_ROOT / dataset['image_dir']
-        mask_dir = PROJECT_ROOT / dataset['mask_dir']
         metadata = []
-        for row in rows:
-            identity, filename, image_path, mask_path = row[:4]
-            entry_meta = row[19]
-            if entry_meta['filename'] != filename:
-                raise ValueError('Image metadata differs from the immutable extraction version.')
-            resolved_img = resolve_dataset_path(image_path, filename, image_dir)
-            resolved_msk = resolve_dataset_path(mask_path, Path(filename).stem + '.png', mask_dir)
-            record = {
-                **entry_meta,
-                'image_id': identity,
-                'filename': filename,
-                'image_path': resolved_img,
-                'mask_path': resolved_msk,
-            }
-            for kind in ('image', 'mask'):
-                if file_sha256(record[kind + '_path']) != record[kind + '_sha256']:
-                    raise ValueError(f'{filename}: source {kind} file changed after index publication.')
-            metadata.append(record)
-
+        for row, vector in zip(rows, raw):
+            identity, name, source_hash, checksum = row[:4]
+            source = sources.get(name, {})
+            if source and source['source_pixel_sha256'] != source_hash:
+                raise ValueError(f'{name}: metadata changed. Re-index the gallery.')
+            path = directory / name
+            image_hash = file_sha256(path)
+            if extraction_digest(contract_hash, source_hash, image_hash, vector) != checksum:
+                raise ValueError(f'{name}: image, vector or extractor changed. Run python main.py --index.')
+            with Image.open(path) as png:
+                pixels = np.asarray(png.convert('RGB'))
+            metadata.append({
+                **source, 'image_id': identity, 'filename': name, 'image_path': str(path),
+                'source_pixel_sha256': source_hash, 'image_sha256': image_hash,
+                'pixel_sha256': hashlib.sha256(pixels.tobytes()).hexdigest(),
+            })
+        normalizer = SelectiveNormalizer(epsilon=config['epsilon']).fit(raw)
         return {
             'metadata': metadata,
             'raw_features': raw,
-            'normalized_features': normalized,
+            'normalized_features': normalizer.transform(raw),
             'normalizer': normalizer,
-            'version_id': version_id,
+            'gallery_key': gallery_key([row[:4] for row in rows], metadata_path),
             'contract': contract,
-            'manifest': manifest,
-            'normalization_id': normalization_id,
         }
 
-    def publish_index(self, data):
+    def publish_index(self, data, *, migrate=False):
         from flower_cbir.services.index_store import publish_index
-        return publish_index(self, data)
-
-    def log_retrieval(self, query_filename, query_norm_vec, top5_results, weights, execution_ms,
-                      version_id=None, query_context=None, query_source=None):
-        vector = query_norm_vec.tolist() if query_norm_vec is not None else []
-        stored_query_path = _persist_query_upload(query_filename, query_source)
-        context = {'original_filename': query_filename, **(query_context or {})}
-        stored_top5 = []
-        for item in top5_results[:5]:
-            entry = dict(item)
-            if entry.get('image_path'):
-                entry['image_path'] = relative_project_path(entry['image_path'])
-            if entry.get('mask_path'):
-                entry['mask_path'] = relative_project_path(entry['mask_path'])
-            stored_top5.append(entry)
-
-        with self.lock, self.conn.transaction():
-            self.conn.execute('''
-                INSERT INTO retrieval_history
-                    (query_image_path, query_features, top5_results, execution_ms, created_at,
-                     index_version, weights, query_context)
-                VALUES (%s, %s, %s, %s, CURRENT_TIMESTAMP, %s, %s, %s)
-            ''', (
-                stored_query_path,
-                vector,
-                Jsonb(stored_top5),
-                execution_ms,
-                version_id,
-                list(weights),
-                Jsonb(context),
-            ))
+        return publish_index(self, data, migrate=migrate)
 
     def close(self):
         with self.lock:
